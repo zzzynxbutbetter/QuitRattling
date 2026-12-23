@@ -1,0 +1,10 @@
+.xmake/
+.cache/
+.vs/
+.vscode/
+.claude/
+build/
+vsxmake*/
+compile_commands.json
+*.log
+*.zip
