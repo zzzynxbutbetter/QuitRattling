@@ -40,16 +40,31 @@ Close Fallout 4 first. The build installs to `$XSE_FO4_MODS_PATH/QuitRattling/F4
 
 ```
 src/
-  main.cpp  — F4SEPlugin_Query / Load / Preload; logs the runtime
-  pch.h     — F4SE/F4SE.h, RE/Fallout.h, REX/REX.h
+  main.cpp        — F4SE entry, messages, player update hook
+  Settings        — QuitRattling.ini
+  Sounds          — the descriptors in QuitRattling.esl and playback
+  Actors          — per-actor movement state; player and nearby NPCs each frame
+  GearShuffle     — cloth movement and worn-gear rattle
+  Foliage         — mesh list, nearby plant scan, rustle and trunk hits
+  Impact          — wall bumps: ray, collision material
+tools/
+  foliage-picker/       — web page to flag meshes and sounds into data/foliage_picks.json
+  build_plugin_data.py  — picks to QuitRattling.esl, mesh list and ini in the MO2 mod folder
 ```
+
+Run `python tools/build_plugin_data.py` after changing the picks; `xmake build` only installs the DLL.
+The `.esl` must be enabled in MO2 or the plugin stays idle.
 
 ---
 
 ## CommonLibF4 APIs Used in This Project
 
-Library: Dear-Modding-FO4/commonlibf4 (submodule `extern/commonlibf4`). Add entries here as features
-use them.
+Library: Dear-Modding-FO4/commonlibf4 (submodule `extern/commonlibf4`).
+
+- `BSAudioManager::GetSoundHandle`, `BSSoundHandle`: playback.
+- `TES::ForEachReferenceInRange`, `ProcessLists::highActorHandles`: nearby plants and actors.
+- `bhkPickData`, `TESObjectCELL::Pick`: wall ray.
+- `BSSimpleList` iterators don't compile for value types; walk the nodes (see `Foliage.cpp`).
 
 ---
 

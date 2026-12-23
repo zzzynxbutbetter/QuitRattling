@@ -22,7 +22,7 @@ short comments describing *what*/*how*; the *why* lives in **one small file per 
 | [MultiRuntime](docs/architecture/MultiRuntime.md) | NG/AE address mapping without those executables |
 | [KnownGaps](docs/architecture/KnownGaps.md) | Phases, risks and open questions |
 
-## Features (all planned, none implemented)
+## Features (built unless marked planned; none confirmed in game)
 
 | File | Covers |
 |---|---|

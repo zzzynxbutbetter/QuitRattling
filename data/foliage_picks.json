@@ -1,0 +1,6698 @@
+{
+  "meshes": {
+    "dlc03\\landscape\\plants\\anglerplant01.nif": {
+      "density": "low",
+      "forms": [
+        "DLCCoast.esm|04403D"
+      ],
+      "height": 49,
+      "overhead": false,
+      "radius": 47,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\anglerplant02.nif": {
+      "density": "low",
+      "forms": [
+        "DLCCoast.esm|04403E"
+      ],
+      "height": 48,
+      "overhead": false,
+      "radius": 46,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\aster01.nif": {
+      "angle": 177,
+      "boxX": -4,
+      "boxY": -3,
+      "density": "low",
+      "forms": [
+        "DLCCoast.esm|013381"
+      ],
+      "height": 88,
+      "length": 114,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 74
+    },
+    "dlc03\\landscape\\plants\\blight01.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|00A2B3"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\bramble01.nif": {
+      "density": "high",
+      "forms": [
+        "DLCCoast.esm|003C4F",
+        "DLCCoast.esm|003C42"
+      ],
+      "height": 63,
+      "overhead": false,
+      "radius": 83,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\bramble02.nif": {
+      "density": "high",
+      "forms": [
+        "DLCCoast.esm|003C50",
+        "DLCCoast.esm|003C43"
+      ],
+      "height": 69,
+      "overhead": false,
+      "radius": 93,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\bramble03.nif": {
+      "density": "high",
+      "forms": [
+        "DLCCoast.esm|003C51",
+        "DLCCoast.esm|003C4E"
+      ],
+      "height": 93,
+      "overhead": false,
+      "radius": 147,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\bramble04.nif": {
+      "density": "high",
+      "forms": [
+        "DLCCoast.esm|003C52",
+        "DLCCoast.esm|003C44"
+      ],
+      "height": 92,
+      "overhead": false,
+      "radius": 161,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\creosote01.nif": {
+      "density": "high",
+      "forms": [
+        "DLCCoast.esm|003C45"
+      ],
+      "height": 458,
+      "overhead": false,
+      "radius": 268,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\creosote02.nif": {
+      "density": "high",
+      "forms": [
+        "DLCCoast.esm|003C46"
+      ],
+      "height": 530,
+      "overhead": false,
+      "radius": 429,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\creosote03.nif": {
+      "density": "high",
+      "forms": [
+        "DLCCoast.esm|003C47"
+      ],
+      "height": 354,
+      "overhead": false,
+      "radius": 268,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\dlc03bloodleaf01.nif": {
+      "density": "low",
+      "forms": [
+        "DLCCoast.esm|01683E"
+      ],
+      "height": 24,
+      "overhead": false,
+      "radius": 94,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\dlc03bloodleaf02.nif": {
+      "angle": 5,
+      "boxX": 6,
+      "boxY": 8,
+      "density": "low",
+      "forms": [
+        "DLCCoast.esm|016842"
+      ],
+      "height": 30,
+      "length": 313,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 177
+    },
+    "dlc03\\landscape\\plants\\floradlc03sapbucket01.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|04DCB5"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\hollyshrub01.nif": {
+      "density": "high",
+      "forms": [
+        "DLCCoast.esm|003C55",
+        "DLCCoast.esm|003C4A"
+      ],
+      "height": 93,
+      "overhead": false,
+      "radius": 147,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\hollyshrub02.nif": {
+      "density": "high",
+      "forms": [
+        "DLCCoast.esm|003C56",
+        "DLCCoast.esm|003C4B"
+      ],
+      "height": 168,
+      "overhead": false,
+      "radius": 177,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\hollyshrub03.nif": {
+      "density": "high",
+      "forms": [
+        "DLCCoast.esm|003C57",
+        "DLCCoast.esm|003C4C"
+      ],
+      "height": 152,
+      "overhead": false,
+      "radius": 289,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\hollyshrub04.nif": {
+      "angle": 122,
+      "boxX": -32,
+      "boxY": 74,
+      "density": "high",
+      "forms": [
+        "DLCCoast.esm|003C58",
+        "DLCCoast.esm|003C4D"
+      ],
+      "height": 168,
+      "length": 476,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 314
+    },
+    "dlc03\\landscape\\plants\\kelppile01.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|0026F7"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\kelppile02.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|0026F8"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\kelppile03.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|0026F9"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\kelppile04_rowboat.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|0026FA"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\kelppile05_corner.nif": {
+      "density": "low",
+      "forms": [
+        "DLCCoast.esm|0026FB"
+      ],
+      "height": 23,
+      "overhead": false,
+      "radius": 129,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\kelppile06_dock01.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|0026FC"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\kelppile06_dock02.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|002700"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\kelppile06_railing.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|0026FD"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\kelppile07.nif": {
+      "density": "low",
+      "forms": [
+        "DLCCoast.esm|0026FE"
+      ],
+      "height": 26,
+      "overhead": false,
+      "radius": 135,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\kelppile08_trashclump01.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|002BFC"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\kelppile08_trashclump02.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|0026FF"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\kelppile08_trashclump03.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|002C12"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\kelppile09_lg.nif": {
+      "density": "low",
+      "forms": [
+        "DLCCoast.esm|002BB5"
+      ],
+      "height": 20,
+      "overhead": false,
+      "radius": 153,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\kelppile10_sm01.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|002C43"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\sapling01.nif": {
+      "density": "low",
+      "forms": [
+        "DLCCoast.esm|003C5E"
+      ],
+      "height": 165,
+      "overhead": false,
+      "radius": 85,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\sapling02.nif": {
+      "density": "high",
+      "forms": [
+        "DLCCoast.esm|003C5F"
+      ],
+      "height": 166,
+      "overhead": false,
+      "radius": 97,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\sapling03.nif": {
+      "density": "high",
+      "forms": [
+        "DLCCoast.esm|003C60"
+      ],
+      "height": 164,
+      "overhead": false,
+      "radius": 102,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\sapling04.nif": {
+      "density": "high",
+      "forms": [
+        "DLCCoast.esm|003C61"
+      ],
+      "height": 168,
+      "overhead": false,
+      "radius": 118,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\treefern01_dlc03.nif": {
+      "density": "high",
+      "forms": [
+        "DLCCoast.esm|003C5B",
+        "DLCCoast.esm|003C59",
+        "DLCCoast.esm|003C53",
+        "DLCCoast.esm|003C48"
+      ],
+      "height": 79,
+      "overhead": false,
+      "radius": 94,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\plants\\treefern02_dlc03.nif": {
+      "density": "high",
+      "forms": [
+        "DLCCoast.esm|003C5D",
+        "DLCCoast.esm|003C5A",
+        "DLCCoast.esm|003C54",
+        "DLCCoast.esm|003C49"
+      ],
+      "height": 79,
+      "overhead": false,
+      "radius": 118,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc03\\landscape\\trees\\treebeachpine01.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|0024FC"
+      ],
+      "height": 1214,
+      "overhead": true,
+      "radius": 56,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 34
+    },
+    "dlc03\\landscape\\trees\\treebeachpine02.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|0025A4"
+      ],
+      "height": 1009,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 25
+    },
+    "dlc03\\landscape\\trees\\treebeachpinelog01.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|0072E0"
+      ],
+      "height": 180,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 444
+    },
+    "dlc03\\landscape\\trees\\treebeachpinestump02.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|0072DF"
+      ],
+      "height": 200,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 18
+    },
+    "dlc03\\landscape\\trees\\treepineroots01.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|0281D2",
+        "DLCCoast.esm|0281BB"
+      ],
+      "overhead": false,
+      "radius": 266,
+      "shape": "cylinder",
+      "snap": true,
+      "trunk": false
+    },
+    "dlc03\\landscape\\trees\\treepineroots02.nif": {
+      "angle": 77,
+      "boxX": 10,
+      "boxY": -92,
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|0281D4",
+        "DLCCoast.esm|0281BE"
+      ],
+      "length": 208,
+      "overhead": false,
+      "shape": "box",
+      "snap": true,
+      "trunk": false,
+      "width": 100
+    },
+    "dlc03\\landscape\\trees\\treepineroots03.nif": {
+      "angle": 112,
+      "boxX": -4,
+      "boxY": -88,
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|0281D5",
+        "DLCCoast.esm|0281BF"
+      ],
+      "length": 203,
+      "overhead": false,
+      "shape": "box",
+      "snap": true,
+      "trunk": false,
+      "width": 118
+    },
+    "dlc03\\landscape\\trees\\treepineroots04.nif": {
+      "angle": 10,
+      "boxX": 39,
+      "boxY": -97,
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|0281D6",
+        "DLCCoast.esm|0281BC"
+      ],
+      "length": 321,
+      "overhead": false,
+      "shape": "box",
+      "snap": true,
+      "trunk": false,
+      "width": 206
+    },
+    "dlc03\\landscape\\trees\\treepineroots05.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|0281D7",
+        "DLCCoast.esm|0281BD"
+      ],
+      "overhead": false,
+      "radius": 240,
+      "shape": "cylinder",
+      "snap": true,
+      "trunk": false
+    },
+    "dlc03\\landscape\\trees\\treepinesmall01.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|005436",
+        "DLCCoast.esm|004F4C"
+      ],
+      "height": 786,
+      "overhead": true,
+      "radius": 405,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 113
+    },
+    "dlc03\\landscape\\trees\\treepinesmall02.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|004F4D"
+      ],
+      "height": 886,
+      "overhead": true,
+      "radius": 416,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 27
+    },
+    "dlc03\\landscape\\trees\\treepinesmall03.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|004F4E"
+      ],
+      "height": 780,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 77
+    },
+    "dlc03\\landscape\\trees\\treeredpinedead01.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|001B5A"
+      ],
+      "height": 1774,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 48
+    },
+    "dlc03\\landscape\\trees\\treeredpinedead02.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|0024FA"
+      ],
+      "height": 1688,
+      "overhead": true,
+      "radius": 85,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 41
+    },
+    "dlc03\\landscape\\trees\\treeredpinefallen01.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|00443D"
+      ],
+      "height": 283,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 307
+    },
+    "dlc03\\landscape\\trees\\treeredpinefull01.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|005434",
+        "DLCCoast.esm|001B58"
+      ],
+      "height": 1817,
+      "overhead": true,
+      "radius": 390,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 79
+    },
+    "dlc03\\landscape\\trees\\treeredpinehalf01.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|001B59"
+      ],
+      "height": 1817,
+      "overhead": true,
+      "radius": 390,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 79
+    },
+    "dlc03\\landscape\\trees\\treeredpinehalf02.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|0024F9"
+      ],
+      "height": 1971,
+      "overhead": true,
+      "radius": 390,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 79
+    },
+    "dlc03\\landscape\\trees\\treeredpinehalf03.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|0024FB"
+      ],
+      "height": 1779,
+      "overhead": true,
+      "radius": 92,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 43
+    },
+    "dlc03\\landscape\\trees\\treeredpinehero01.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|002519"
+      ],
+      "height": 1986,
+      "overhead": true,
+      "radius": 386,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 121
+    },
+    "dlc03\\landscape\\trees\\treeredpinelog01.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|006C88"
+      ],
+      "height": 180,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 444
+    },
+    "dlc03\\landscape\\trees\\treeredpinestump01.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|006C8A"
+      ],
+      "height": 243,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 42
+    },
+    "dlc03\\landscape\\trees\\treeredpinestump02.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|006C8C"
+      ],
+      "height": 200,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 18
+    },
+    "dlc03\\setdressing\\quest\\fogcondensor\\fogcondensorjugflora01.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|048BA6"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "dlc04\\landscape\\grass\\dlc04_largegrasscluster01.nif": {
+      "density": "low",
+      "forms": [
+        "DLCNukaWorld.esm|011AD2"
+      ],
+      "height": 124,
+      "overhead": false,
+      "radius": 412,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc04\\landscape\\grass\\dlc04_largegrasscluster02.nif": {
+      "density": "none",
+      "forms": [
+        "DLCNukaWorld.esm|011AD8"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "dlc04\\landscape\\grass\\grassmoundhalves05_dlc04.nif": {
+      "density": "none",
+      "forms": [
+        "DLCNukaWorld.esm|055965"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "dlc04\\landscape\\grass\\grassmoundhalves06_dlc04.nif": {
+      "density": "none",
+      "forms": [
+        "DLCNukaWorld.esm|055966"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "dlc04\\landscape\\grass\\grassmoundhalves07_dlc04.nif": {
+      "density": "none",
+      "forms": [
+        "DLCNukaWorld.esm|055967"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "dlc04\\landscape\\grass\\grassmoundhalves08_dlc04.nif": {
+      "density": "none",
+      "forms": [
+        "DLCNukaWorld.esm|055968"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "dlc04\\landscape\\plants\\alder_bush01.nif": {
+      "density": "high",
+      "forms": [
+        "DLCNukaWorld.esm|00BE3A"
+      ],
+      "height": 126,
+      "overhead": false,
+      "radius": 115,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc04\\landscape\\plants\\alder_bush02.nif": {
+      "density": "low",
+      "forms": [
+        "DLCNukaWorld.esm|00BE3F"
+      ],
+      "height": 79,
+      "overhead": false,
+      "radius": 120,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc04\\landscape\\plants\\alder_bush03.nif": {
+      "density": "high",
+      "forms": [
+        "DLCNukaWorld.esm|00BE41"
+      ],
+      "height": 171,
+      "overhead": false,
+      "radius": 116,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc04\\landscape\\plants\\alder_bush04.nif": {
+      "density": "high",
+      "forms": [
+        "DLCNukaWorld.esm|00BE43"
+      ],
+      "height": 141,
+      "overhead": false,
+      "radius": 155,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc04\\landscape\\plants\\blastedforestvinescluster02.nif": {
+      "density": "none",
+      "forms": [
+        "DLCNukaWorld.esm|027778"
+      ],
+      "height": 612,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 65
+    },
+    "dlc04\\landscape\\plants\\blastedforestvinescorner01.nif": {
+      "density": "none",
+      "forms": [
+        "DLCNukaWorld.esm|027779"
+      ],
+      "height": 26,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 149
+    },
+    "dlc04\\landscape\\plants\\blastedforestvinescorner02.nif": {
+      "density": "none",
+      "forms": [
+        "DLCNukaWorld.esm|02777A"
+      ],
+      "height": 24,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 68
+    },
+    "dlc04\\landscape\\plants\\blastedforestvineshanging03.nif": {
+      "density": "none",
+      "forms": [
+        "DLCNukaWorld.esm|02777B"
+      ],
+      "height": 97,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 277
+    },
+    "dlc04\\landscape\\plants\\briar_bushl01.nif": {
+      "density": "high",
+      "forms": [
+        "DLCNukaWorld.esm|00AEEA"
+      ],
+      "height": 176,
+      "overhead": false,
+      "radius": 128,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc04\\landscape\\plants\\briar_bushm01.nif": {
+      "density": "high",
+      "forms": [
+        "DLCNukaWorld.esm|00A3FB"
+      ],
+      "height": 123,
+      "overhead": false,
+      "radius": 103,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc04\\landscape\\plants\\briar_bushs01.nif": {
+      "density": "high",
+      "forms": [
+        "DLCNukaWorld.esm|00AEE9"
+      ],
+      "height": 105,
+      "overhead": false,
+      "radius": 71,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc04\\landscape\\plants\\briar_groupl01.nif": {
+      "density": "high",
+      "forms": [
+        "DLCNukaWorld.esm|00AEEB"
+      ],
+      "height": 264,
+      "overhead": false,
+      "radius": 356,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc04\\landscape\\plants\\briar_groupm01.nif": {
+      "angle": 178,
+      "boxX": 17,
+      "boxY": -2,
+      "density": "high",
+      "forms": [
+        "DLCNukaWorld.esm|00A3FA"
+      ],
+      "height": 155,
+      "length": 453,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 256
+    },
+    "dlc04\\landscape\\plants\\briar_groups01.nif": {
+      "angle": 174,
+      "boxX": 7,
+      "boxY": 8,
+      "density": "high",
+      "forms": [
+        "DLCNukaWorld.esm|00A3FF"
+      ],
+      "height": 189,
+      "length": 346,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 166
+    },
+    "dlc04\\landscape\\plants\\briar_treel01.nif": {
+      "density": "high",
+      "forms": [
+        "DLCNukaWorld.esm|00AEE6"
+      ],
+      "height": 215,
+      "overhead": false,
+      "radius": 148,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc04\\landscape\\plants\\briar_treem01.nif": {
+      "angle": 8,
+      "boxX": 7,
+      "boxY": -14,
+      "density": "high",
+      "forms": [
+        "DLCNukaWorld.esm|00AEE7"
+      ],
+      "height": 76,
+      "length": 284,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 180
+    },
+    "dlc04\\landscape\\plants\\briar_trees01.nif": {
+      "density": "high",
+      "forms": [
+        "DLCNukaWorld.esm|00AEE8"
+      ],
+      "height": 67,
+      "overhead": false,
+      "radius": 103,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc04\\landscape\\plants\\briar_vinesm01.nif": {
+      "density": "none",
+      "forms": [
+        "DLCNukaWorld.esm|01DBFF"
+      ],
+      "height": 194,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 90
+    },
+    "dlc04\\landscape\\plants\\briar_viness01.nif": {
+      "density": "none",
+      "forms": [
+        "DLCNukaWorld.esm|01E2D8"
+      ],
+      "height": 187,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 68
+    },
+    "dlc04\\landscape\\plants\\feverblossomplant01.nif": {
+      "density": "high",
+      "forms": [
+        "DLCNukaWorld.esm|01CD23"
+      ],
+      "height": 107,
+      "overhead": false,
+      "radius": 67,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc04\\landscape\\plants\\feverblossomplant02.nif": {
+      "density": "high",
+      "forms": [
+        "DLCNukaWorld.esm|01CD25"
+      ],
+      "height": 87,
+      "overhead": false,
+      "radius": 73,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "dlc04\\setdressing\\amphitheaterprops\\dlc04_amphitheaterpropshrub01.nif": {
+      "density": "none",
+      "forms": [
+        "DLCNukaWorld.esm|02D436"
+      ],
+      "height": 106,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 25
+    },
+    "dlc04\\setdressing\\amphitheaterprops\\dlc04_amphitheaterpropshrub02.nif": {
+      "density": "none",
+      "forms": [
+        "DLCNukaWorld.esm|02D435"
+      ],
+      "height": 61,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 29
+    },
+    "dlc06\\props\\pipboycrate\\dlc06pipboycrate01.nif": {
+      "density": "none",
+      "forms": [
+        "DLCworkshop03.esm|004BD2"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\forest\\blastedforestleafpile01.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|1BCE55"
+      ],
+      "height": 23,
+      "overhead": false,
+      "radius": 170,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\forest\\blastedforestleafpile02.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|1BCE57"
+      ],
+      "height": 11,
+      "overhead": false,
+      "radius": 82,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\forest\\blastedforestleafpile03.nif": {
+      "angle": 88,
+      "boxX": -2,
+      "boxY": -3,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|1BE3CB"
+      ],
+      "height": 12,
+      "length": 201,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 79
+    },
+    "landscape\\forest\\forestcliff_l01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|23CE1F",
+        "Fallout4.esm|0372BD"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\forest\\forestcliff_l02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|23CE1C",
+        "Fallout4.esm|0372BF"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\forest\\forestcliff_l03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|23CE19",
+        "Fallout4.esm|0372C8"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\forest\\forestgroundcover_l01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|037290"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\forest\\forestgroundcover_l02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0372A9"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\forest\\forestroots01.nif": {
+      "angle": 104,
+      "boxX": 4,
+      "boxY": 1,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0372D4"
+      ],
+      "length": 120,
+      "overhead": false,
+      "shape": "box",
+      "snap": true,
+      "trunk": false,
+      "width": 57
+    },
+    "landscape\\forest\\forestroots02.nif": {
+      "angle": 91,
+      "boxX": 0,
+      "boxY": 10,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0372D6"
+      ],
+      "length": 107,
+      "overhead": false,
+      "shape": "box",
+      "snap": true,
+      "trunk": false,
+      "width": 26
+    },
+    "landscape\\forest\\forestroots03.nif": {
+      "angle": 107,
+      "boxX": 2,
+      "boxY": 3,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|03A053"
+      ],
+      "length": 86,
+      "overhead": false,
+      "shape": "box",
+      "snap": true,
+      "trunk": false,
+      "width": 31
+    },
+    "landscape\\forest\\forestroots04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|03A054"
+      ],
+      "overhead": false,
+      "radius": 26,
+      "shape": "cylinder",
+      "snap": true,
+      "trunk": false
+    },
+    "landscape\\forest\\forestroots05.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|03A055"
+      ],
+      "overhead": false,
+      "radius": 30,
+      "shape": "cylinder",
+      "snap": true,
+      "trunk": false
+    },
+    "landscape\\forest\\leafpile01.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|0585A8"
+      ],
+      "height": 23,
+      "overhead": false,
+      "radius": 170,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\forest\\leafpile02.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|0585AA"
+      ],
+      "height": 11,
+      "overhead": false,
+      "radius": 82,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\forest\\leafpile03.nif": {
+      "angle": 88,
+      "boxX": -2,
+      "boxY": -3,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|0585AB"
+      ],
+      "height": 12,
+      "length": 201,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 79
+    },
+    "landscape\\forest\\leafpile04.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|05A480"
+      ],
+      "height": 12,
+      "overhead": false,
+      "radius": 117,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\grass\\driedgrasscluster01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|18C341"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\grass\\driedgrasscluster03.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|18C342"
+      ],
+      "height": 40,
+      "overhead": false,
+      "radius": 61,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\grass\\driedgrasscluster04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|18C343"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\grass\\driedgrasscluster05.nif": {
+      "angle": 176,
+      "boxX": 1,
+      "boxY": -2,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|18C344"
+      ],
+      "height": 30,
+      "length": 73,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 24
+    },
+    "landscape\\grass\\driedgrasscluster06.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|18C345"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\grass\\driedgrassshapes02.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|18C350"
+      ],
+      "height": 51,
+      "overhead": false,
+      "radius": 48,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\grass\\largegrasscluster01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1855AA"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\grass\\prewargrassclump01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1AAE16"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\grass\\prewargrassclump02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1AAE17"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\beachgrassblufflarge.nif": {
+      "angle": 172,
+      "boxX": -3,
+      "boxY": -3,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|133848"
+      ],
+      "height": 64,
+      "length": 430,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 199
+    },
+    "landscape\\plants\\beachgrassbluffmed.nif": {
+      "angle": 172,
+      "boxX": -5,
+      "boxY": -1,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|133849"
+      ],
+      "height": 60,
+      "length": 223,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 137
+    },
+    "landscape\\plants\\beachgrassbluffmed02.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|13384A"
+      ],
+      "height": 90,
+      "overhead": false,
+      "radius": 146,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\beachgrassbluffsmall.nif": {
+      "angle": 6,
+      "boxX": 1,
+      "boxY": -8,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|13384B"
+      ],
+      "height": 60,
+      "length": 180,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 111
+    },
+    "landscape\\plants\\beachgrassbluffsmall02.nif": {
+      "angle": 178,
+      "boxX": -1,
+      "boxY": -3,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|13384C"
+      ],
+      "height": 72,
+      "length": 144,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 91
+    },
+    "landscape\\plants\\blastedforestfungalgroundcluster01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|12550D"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\blastedforestfungalgroundcluster02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|125504"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\blastedforestfungalgroundcluster03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1BE3C9"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\blastedforestfungalgroundcluster04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1BE3CA"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\blastedforestfungalgroundwedges01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|125505"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\blastedforestfungalgroundwedges02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|125506"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\blastedforestfungalgroundwedges03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1BE3C8"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\blastedforestfungaltreecluster01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|125507"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\blastedforestfungaltreecluster02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|125508"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\blastedforestfungaltreecluster03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|12550C"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\blastedforestfungaltreecluster04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|12550B"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\blastedforestfungaltreecluster05.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|12550A"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\blastedforestfungaltreecluster06.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|125509"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\blastedforestgroundroots01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|13C37A"
+      ],
+      "overhead": false,
+      "radius": 186,
+      "shape": "cylinder",
+      "snap": true,
+      "trunk": false
+    },
+    "landscape\\plants\\blastedforestgroundroots02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|13C37B"
+      ],
+      "overhead": false,
+      "radius": 239,
+      "shape": "cylinder",
+      "snap": true,
+      "trunk": false
+    },
+    "landscape\\plants\\blastedforestgroundrootsradial01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|13C37C"
+      ],
+      "overhead": false,
+      "radius": 288,
+      "shape": "cylinder",
+      "snap": true,
+      "trunk": false
+    },
+    "landscape\\plants\\blastedforestvinescluster01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|123DD1"
+      ],
+      "height": 612,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 67
+    },
+    "landscape\\plants\\blastedforestvineshanging01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|123DD2"
+      ],
+      "height": 94,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 38
+    },
+    "landscape\\plants\\blastedforestvineshanging02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|123DD3"
+      ],
+      "height": 109,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 30
+    },
+    "landscape\\plants\\bloodleaf01.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|1C0E6B"
+      ],
+      "height": 24,
+      "overhead": false,
+      "radius": 94,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\bloodleaf02.nif": {
+      "angle": 5,
+      "boxX": 6,
+      "boxY": 8,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|1C0E6C"
+      ],
+      "height": 30,
+      "length": 313,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 177
+    },
+    "landscape\\plants\\bosexpplanter01.nif": {
+      "angle": 90,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|1EE1FD"
+      ],
+      "height": 39,
+      "length": 122,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 50
+    },
+    "landscape\\plants\\bostonbean01.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|1BCEAC"
+      ],
+      "height": 70,
+      "overhead": false,
+      "radius": 53,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\bostonbean02.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|1BCEB0"
+      ],
+      "height": 87,
+      "overhead": false,
+      "radius": 55,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\boxwoodrnd01.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|1728D0"
+      ],
+      "height": 67,
+      "overhead": false,
+      "radius": 82,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\boxwoodstr01.nif": {
+      "angle": 2,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|1728D1"
+      ],
+      "height": 77,
+      "length": 190,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 76
+    },
+    "landscape\\plants\\boxwoodtall01.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|1728D2"
+      ],
+      "height": 137,
+      "overhead": false,
+      "radius": 47,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\bramble01.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|13384D"
+      ],
+      "height": 63,
+      "overhead": false,
+      "radius": 83,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\bramble02.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|13384E"
+      ],
+      "height": 69,
+      "overhead": false,
+      "radius": 93,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\bramble03.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|13384F"
+      ],
+      "height": 93,
+      "overhead": false,
+      "radius": 147,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\bramble04.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|133850"
+      ],
+      "height": 92,
+      "overhead": false,
+      "radius": 157,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\cattails01.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|133851"
+      ],
+      "height": 196,
+      "overhead": false,
+      "radius": 158,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\cattails02.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|133852"
+      ],
+      "height": 178,
+      "overhead": false,
+      "radius": 144,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\chargenprivethedge01.nif": {
+      "angle": 1,
+      "boxX": -8,
+      "boxY": -1,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|117F7A"
+      ],
+      "height": 270,
+      "length": 560,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 194
+    },
+    "landscape\\plants\\cornstalk01.nif": {
+      "angle": 77,
+      "boxX": 12,
+      "boxY": 60,
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|0450F7",
+        "Fallout4.esm|0E7744"
+      ],
+      "height": 182,
+      "length": 207,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 66
+    },
+    "landscape\\plants\\cornstalk01hulkdebris.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|23D8FB"
+      ],
+      "height": 182,
+      "overhead": false,
+      "radius": 42,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\cornstalk02.nif": {
+      "angle": 84,
+      "boxX": 8,
+      "boxY": 63,
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|04512B",
+        "Fallout4.esm|0E7745"
+      ],
+      "height": 173,
+      "length": 193,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 66
+    },
+    "landscape\\plants\\cornstalk02hulkdebris.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|23D8FC"
+      ],
+      "height": 173,
+      "overhead": false,
+      "radius": 31,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\creosote01.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|18BA4F"
+      ],
+      "height": 458,
+      "overhead": false,
+      "radius": 268,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\creosote02.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|18BA50"
+      ],
+      "height": 530,
+      "overhead": false,
+      "radius": 429,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\creosote03.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|18BA51"
+      ],
+      "height": 354,
+      "overhead": false,
+      "radius": 268,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\deadflower01.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|054BAB",
+        "Fallout4.esm|0498CC"
+      ],
+      "height": 33,
+      "overhead": false,
+      "radius": 21,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\deadshrub01.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|133853"
+      ],
+      "height": 207,
+      "overhead": false,
+      "radius": 149,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\deadshrub01obscurance.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|188845"
+      ],
+      "height": 243,
+      "overhead": false,
+      "radius": 162,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\deadshrub02.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|133854"
+      ],
+      "height": 274,
+      "overhead": false,
+      "radius": 160,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\deadshrub03.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|133855"
+      ],
+      "height": 166,
+      "overhead": false,
+      "radius": 163,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\deadshrub04.nif": {
+      "angle": 6,
+      "boxX": -4,
+      "boxY": 7,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|133856"
+      ],
+      "height": 65,
+      "length": 369,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 239
+    },
+    "landscape\\plants\\deadshrub05.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|133857"
+      ],
+      "height": 180,
+      "overhead": false,
+      "radius": 199,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\deadshrub06.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|133858"
+      ],
+      "height": 281,
+      "overhead": false,
+      "radius": 237,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\deadshrubgs01.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|0F40EF"
+      ],
+      "height": 160,
+      "overhead": false,
+      "radius": 237,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\deadshrubgs02.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|0F40F1"
+      ],
+      "height": 159,
+      "overhead": false,
+      "radius": 188,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\deadshrubgs03.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|0F40F3"
+      ],
+      "height": 126,
+      "overhead": false,
+      "radius": 167,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\farmplot01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|197516",
+        "Fallout4.esm|1921E9",
+        "Fallout4.esm|18E437",
+        "Fallout4.esm|18E434"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\farmplot01short.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1E387A",
+        "Fallout4.esm|0648EF",
+        "DLCNukaWorld.esm|0108B9",
+        "DLCNukaWorld.esm|00DA71"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\farmplot02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1921EC",
+        "Fallout4.esm|18E435"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\farmplot02short.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0648F3",
+        "DLCNukaWorld.esm|0108BA",
+        "DLCNukaWorld.esm|00DA6E"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\farmplot03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|066F05",
+        "Fallout4.esm|0648EC"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\farmplot03short.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0648F5"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\fern01.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|0E34EA"
+      ],
+      "height": 79,
+      "overhead": false,
+      "radius": 94,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\fern02.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|0E34EB"
+      ],
+      "height": 79,
+      "overhead": false,
+      "radius": 118,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\floracarrot01.nif": {
+      "angle": 71,
+      "boxX": 14,
+      "boxY": 42,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|0F5D8F"
+      ],
+      "height": 41,
+      "length": 135,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 40
+    },
+    "landscape\\plants\\floramutfruit01.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|09D107"
+      ],
+      "height": 142,
+      "overhead": false,
+      "radius": 121,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\floramutfruit02wild.nif": {
+      "angle": 80,
+      "boxX": -14,
+      "boxY": 19,
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|0A2958"
+      ],
+      "height": 115,
+      "length": 279,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 177
+    },
+    "landscape\\plants\\foothillsshrublarge01.nif": {
+      "angle": 92,
+      "boxX": 6,
+      "boxY": 0,
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|195CC4",
+        "DLCCoast.esm|005477"
+      ],
+      "height": 272,
+      "length": 1236,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 565
+    },
+    "landscape\\plants\\foothillsshrubmedium01.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|195CC5",
+        "DLCCoast.esm|005479"
+      ],
+      "height": 280,
+      "overhead": false,
+      "radius": 437,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\foothillsshrubsmall01.nif": {
+      "angle": 90,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|195CC6",
+        "DLCCoast.esm|00547B"
+      ],
+      "height": 224,
+      "length": 687,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 379
+    },
+    "landscape\\plants\\forsythia01.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|133859"
+      ],
+      "height": 294,
+      "overhead": false,
+      "radius": 118,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\forsythia02.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|13385A"
+      ],
+      "height": 360,
+      "overhead": false,
+      "radius": 179,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\forsythia03.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|13385B"
+      ],
+      "height": 330,
+      "overhead": false,
+      "radius": 227,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\fungusbrain01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1C0FCE"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\fungusbrain02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1C0FCF"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\fungusbrain03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1C0FC7"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\gourdvine01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0EF24A"
+      ],
+      "overhead": false,
+      "radius": 113,
+      "shape": "cylinder",
+      "snap": true,
+      "trunk": false
+    },
+    "landscape\\plants\\greenhsplanter01carrot.nif": {
+      "angle": 90,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|100CA3"
+      ],
+      "height": 61,
+      "length": 179,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 73
+    },
+    "landscape\\plants\\greenhsplanter01corn.nif": {
+      "angle": 89,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|100C90"
+      ],
+      "height": 182,
+      "length": 180,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 79
+    },
+    "landscape\\plants\\greenhsplanter01empty.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|100C92"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\greenhsplanter01gourd.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|100CA2"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\greenhsplanter01melon.nif": {
+      "angle": 85,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|100CA1"
+      ],
+      "length": 185,
+      "overhead": false,
+      "shape": "box",
+      "snap": true,
+      "trunk": false,
+      "width": 94
+    },
+    "landscape\\plants\\greenhsplanter01mutfruit.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|100CAB"
+      ],
+      "height": 130,
+      "overhead": false,
+      "radius": 119,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\greenhsplanter01tato.nif": {
+      "angle": 90,
+      "boxX": -3,
+      "boxY": 0,
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|100C9A"
+      ],
+      "height": 127,
+      "length": 179,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 79
+    },
+    "landscape\\plants\\hedgerow01.nif": {
+      "angle": 168,
+      "boxX": -12,
+      "boxY": -2,
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|1A8924",
+        "Fallout4.esm|13385C"
+      ],
+      "height": 155,
+      "length": 422,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 223
+    },
+    "landscape\\plants\\hedgerow02.nif": {
+      "angle": 177,
+      "boxX": -16,
+      "boxY": -10,
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|1A8921",
+        "Fallout4.esm|13385D"
+      ],
+      "height": 158,
+      "length": 697,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 275
+    },
+    "landscape\\plants\\hedgerow03.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|1A891E",
+        "Fallout4.esm|13385E"
+      ],
+      "height": 203,
+      "overhead": false,
+      "radius": 425,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\hedgerow04.nif": {
+      "angle": 175,
+      "boxX": -28,
+      "boxY": 39,
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|13385F"
+      ],
+      "height": 304,
+      "length": 830,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 377
+    },
+    "landscape\\plants\\hedgerowgs01.nif": {
+      "angle": 165,
+      "boxX": -13,
+      "boxY": 1,
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|0F40EA"
+      ],
+      "height": 162,
+      "length": 427,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 232
+    },
+    "landscape\\plants\\hedgerowgs02.nif": {
+      "angle": 177,
+      "boxX": -16,
+      "boxY": -10,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|0F40ED"
+      ],
+      "height": 162,
+      "length": 701,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 275
+    },
+    "landscape\\plants\\hedgerowgs03.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|0F40F5"
+      ],
+      "height": 136,
+      "overhead": false,
+      "radius": 115,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\hollyshrub01.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|133861"
+      ],
+      "height": 93,
+      "overhead": false,
+      "radius": 147,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\hollyshrub01prewar.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|1776F7"
+      ],
+      "height": 93,
+      "overhead": false,
+      "radius": 147,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\hollyshrub02.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|133862"
+      ],
+      "height": 168,
+      "overhead": false,
+      "radius": 177,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\hollyshrub02prewar.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|1776F8"
+      ],
+      "height": 168,
+      "overhead": false,
+      "radius": 177,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\hollyshrub03.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|133863"
+      ],
+      "height": 152,
+      "overhead": false,
+      "radius": 289,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\hollyshrub03prewar.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|1776F9"
+      ],
+      "height": 152,
+      "overhead": false,
+      "radius": 289,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\hollyshrub04.nif": {
+      "angle": 122,
+      "boxX": -32,
+      "boxY": 74,
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|133864"
+      ],
+      "height": 168,
+      "length": 476,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 314
+    },
+    "landscape\\plants\\hollyshrub04prewar.nif": {
+      "angle": 122,
+      "boxX": -32,
+      "boxY": 74,
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|1776FA"
+      ],
+      "height": 168,
+      "length": 476,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 314
+    },
+    "landscape\\plants\\hollyshrubsmall01trimmed.nif": {
+      "angle": 177,
+      "boxX": 6,
+      "boxY": 96,
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|133871"
+      ],
+      "height": 71,
+      "length": 142,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 92
+    },
+    "landscape\\plants\\hubflower01.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|1C0E69"
+      ],
+      "height": 126,
+      "overhead": false,
+      "radius": 121,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\hubflower02.nif": {
+      "angle": 173,
+      "boxX": -1,
+      "boxY": 5,
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|1C0E66"
+      ],
+      "height": 127,
+      "length": 424,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 215
+    },
+    "landscape\\plants\\inshydroplant01.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|18936F"
+      ],
+      "height": 24,
+      "overhead": false,
+      "radius": 30,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\inshydroplant02.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|189370"
+      ],
+      "height": 23,
+      "overhead": false,
+      "radius": 26,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\inshydroplant03.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|189371"
+      ],
+      "height": 19,
+      "overhead": false,
+      "radius": 13,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\inshydroplant04.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|189372"
+      ],
+      "height": 13,
+      "overhead": false,
+      "radius": 7,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\instituteboxwoodrnd01.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|1D63B1"
+      ],
+      "height": 67,
+      "overhead": false,
+      "radius": 82,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\instituteevergreen01.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|045093"
+      ],
+      "height": 354,
+      "overhead": false,
+      "radius": 45,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\instituteevergreen02.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|062A03"
+      ],
+      "height": 1167,
+      "overhead": false,
+      "radius": 111,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\kelpanim01.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|0F00A6"
+      ],
+      "height": 357,
+      "overhead": false,
+      "radius": 68,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\kelpanim02.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|15CEEF"
+      ],
+      "height": 357,
+      "overhead": false,
+      "radius": 147,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\marshberry01.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|117DEF"
+      ],
+      "height": 21,
+      "overhead": false,
+      "radius": 267,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\marshberry02.nif": {
+      "angle": 165,
+      "boxX": 7,
+      "boxY": -25,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|117DF3"
+      ],
+      "height": 19,
+      "length": 738,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 348
+    },
+    "landscape\\plants\\marshshrub01.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|13386F"
+      ],
+      "height": 81,
+      "overhead": false,
+      "radius": 131,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\marshshrub02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|133870"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\melonvine01.nif": {
+      "angle": 120,
+      "boxX": 18,
+      "boxY": -4,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0FAFE7"
+      ],
+      "length": 241,
+      "overhead": false,
+      "shape": "box",
+      "snap": true,
+      "trunk": false,
+      "width": 160
+    },
+    "landscape\\plants\\melonvinewarwick01.nif": {
+      "angle": 120,
+      "boxX": 18,
+      "boxY": -4,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|106A40"
+      ],
+      "length": 241,
+      "overhead": false,
+      "shape": "box",
+      "snap": true,
+      "trunk": false,
+      "width": 160
+    },
+    "landscape\\plants\\mulchmoundround01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|17FDD3"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\mulchmoundstr01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|17FDD4"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\mulchmoundstr02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|17FDD9"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\prewarflower01.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|05E18B",
+        "Fallout4.esm|058C78"
+      ],
+      "height": 32,
+      "overhead": false,
+      "radius": 20,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\privethedgepostwar01.nif": {
+      "angle": 8,
+      "boxX": -8,
+      "boxY": -22,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|048287",
+        "DLCCoast.esm|03DC8E"
+      ],
+      "height": 305,
+      "length": 650,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 417
+    },
+    "landscape\\plants\\privethedgepostwar02.nif": {
+      "angle": 10,
+      "boxX": 10,
+      "boxY": -44,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|04828A",
+        "DLCCoast.esm|03DC8F"
+      ],
+      "height": 286,
+      "length": 770,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 357
+    },
+    "landscape\\plants\\privethedgepostwar03.nif": {
+      "angle": 9,
+      "boxX": 46,
+      "boxY": -13,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|048291",
+        "DLCCoast.esm|03DC8D"
+      ],
+      "height": 288,
+      "length": 515,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 323
+    },
+    "landscape\\plants\\razorgrainplant01.nif": {
+      "angle": 53,
+      "boxX": 15,
+      "boxY": 21,
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|0E004B"
+      ],
+      "height": 133,
+      "length": 181,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 106
+    },
+    "landscape\\plants\\razorgrainplant02.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|0E0063"
+      ],
+      "height": 174,
+      "overhead": false,
+      "radius": 147,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\rosebush01.nif": {
+      "angle": 0,
+      "boxX": 7,
+      "boxY": 8,
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|148EEF"
+      ],
+      "height": 88,
+      "length": 100,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 49
+    },
+    "landscape\\plants\\rosebush01white.nif": {
+      "angle": 0,
+      "boxX": 7,
+      "boxY": 8,
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|14EBB8"
+      ],
+      "height": 88,
+      "length": 100,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 49
+    },
+    "landscape\\plants\\rosebush02.nif": {
+      "angle": 31,
+      "boxX": 17,
+      "boxY": 1,
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|148EF3"
+      ],
+      "height": 108,
+      "length": 187,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 120
+    },
+    "landscape\\plants\\rosebush02white.nif": {
+      "angle": 31,
+      "boxX": 17,
+      "boxY": 1,
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|14EBB9"
+      ],
+      "height": 108,
+      "length": 187,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 120
+    },
+    "landscape\\plants\\seaweed01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0BAD0F"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\seaweed01_tree.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1BE434"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\seaweed02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0BDAEE"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\seaweed02_tree.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1BE433"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\seaweed03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0BDAEF"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\seaweed03_tree.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1BE432"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\seaweedvine01.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|0BAD0D"
+      ],
+      "height": 11,
+      "overhead": false,
+      "radius": 72,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\seaweedvine02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0BB7C9"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\seaweedvine03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0BFA41"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\shrubgrouplarge04.nif": {
+      "angle": 177,
+      "boxX": -1,
+      "boxY": -13,
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|133865"
+      ],
+      "height": 168,
+      "length": 907,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 593
+    },
+    "landscape\\plants\\shrubgrouplarge05.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|133866"
+      ],
+      "height": 177,
+      "overhead": false,
+      "radius": 436,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\shrubgroupmedium02.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|133867"
+      ],
+      "height": 168,
+      "overhead": false,
+      "radius": 397,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\shrubgroupmedium03.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|133868"
+      ],
+      "height": 149,
+      "overhead": false,
+      "radius": 352,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\shrubgroupsmall01.nif": {
+      "angle": 176,
+      "boxX": 2,
+      "boxY": -3,
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|133869"
+      ],
+      "height": 168,
+      "length": 705,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 323
+    },
+    "landscape\\plants\\smarshmoss01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|10CBE2"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\smarshmoss02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|10CBE3"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\smarshmoss03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|10CBE4"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\smarshmoss04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|10FA77"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\smarshmosswall01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|111F7D"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\smarshmosswall02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|111F80"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\switchnodechildren\\wastelandfungusstalk01_1.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|23FA04"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\tarberryfloatplant01.nif": {
+      "angle": 39,
+      "boxX": 21,
+      "boxY": 31,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|066544",
+        "Fallout4.esm|0E004E"
+      ],
+      "length": 147,
+      "overhead": false,
+      "shape": "box",
+      "snap": true,
+      "trunk": false,
+      "width": 84
+    },
+    "landscape\\plants\\tarberryfloatplant02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|066548",
+        "Fallout4.esm|0E004D"
+      ],
+      "overhead": false,
+      "radius": 147,
+      "shape": "cylinder",
+      "snap": true,
+      "trunk": false
+    },
+    "landscape\\plants\\tarberryplant01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|06654C",
+        "Fallout4.esm|0D9821"
+      ],
+      "overhead": false,
+      "radius": 262,
+      "shape": "cylinder",
+      "snap": true,
+      "trunk": false
+    },
+    "landscape\\plants\\tatogroupdead.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|087907"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\tatoplant01.nif": {
+      "angle": 67,
+      "boxX": 16,
+      "boxY": 45,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|088FAC"
+      ],
+      "height": 111,
+      "length": 132,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 67
+    },
+    "landscape\\plants\\tatoplant02.nif": {
+      "angle": 59,
+      "boxX": 4,
+      "boxY": 26,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|088FAD"
+      ],
+      "height": 104,
+      "length": 145,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 65
+    },
+    "landscape\\plants\\treefern01.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|133872",
+        "Fallout4.esm|13386A"
+      ],
+      "height": 79,
+      "overhead": false,
+      "radius": 94,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\treefern02.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|133875",
+        "Fallout4.esm|13386B"
+      ],
+      "height": 79,
+      "overhead": false,
+      "radius": 118,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\vault81planter01carrot01.nif": {
+      "angle": 90,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|1994AD"
+      ],
+      "height": 41,
+      "length": 122,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 50
+    },
+    "landscape\\plants\\vault81planter01corn01.nif": {
+      "angle": 89,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|1994AF"
+      ],
+      "height": 124,
+      "length": 123,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 54
+    },
+    "landscape\\plants\\vault81planter01melon01.nif": {
+      "angle": 85,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1994B0"
+      ],
+      "length": 126,
+      "overhead": false,
+      "shape": "box",
+      "snap": true,
+      "trunk": false,
+      "width": 64
+    },
+    "landscape\\plants\\vinecreepercorner01.nif": {
+      "angle": 44,
+      "boxX": -26,
+      "boxY": 28,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020E41",
+        "Fallout4.esm|047E39"
+      ],
+      "height": 248,
+      "length": 186,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 101
+    },
+    "landscape\\plants\\vinecreepercorner02.nif": {
+      "angle": 44,
+      "boxX": -26,
+      "boxY": 27,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020E44",
+        "Fallout4.esm|047E3A"
+      ],
+      "height": 134,
+      "length": 179,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 96
+    },
+    "landscape\\plants\\vinecreeperlarge01.nif": {
+      "angle": 0,
+      "boxX": -6,
+      "boxY": -2,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020E47",
+        "Fallout4.esm|047E3B"
+      ],
+      "height": 464,
+      "length": 222,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 4
+    },
+    "landscape\\plants\\vinecreeperlarge02.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": -2,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020E4A",
+        "Fallout4.esm|047E3C"
+      ],
+      "height": 179,
+      "length": 450,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 5
+    },
+    "landscape\\plants\\vinecreeperlarge03.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": -2,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020E4D",
+        "Fallout4.esm|047E3D"
+      ],
+      "height": 88,
+      "length": 377,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 5
+    },
+    "landscape\\plants\\vinecreepermed01.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": -2,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020E50",
+        "Fallout4.esm|047E3E"
+      ],
+      "height": 72,
+      "length": 295,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 3
+    },
+    "landscape\\plants\\vinecreepermed02.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": -3,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020E62",
+        "Fallout4.esm|047E3F"
+      ],
+      "height": 103,
+      "length": 432,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 5
+    },
+    "landscape\\plants\\vinecreepermed03.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": -3,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020EAF",
+        "Fallout4.esm|048BAB"
+      ],
+      "height": 314,
+      "length": 285,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 6
+    },
+    "landscape\\plants\\vinecreepersmall01.nif": {
+      "angle": 0,
+      "boxX": 18,
+      "boxY": -1,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020EDC",
+        "Fallout4.esm|048BAC"
+      ],
+      "height": 260,
+      "length": 138,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 1
+    },
+    "landscape\\plants\\vinecreepersmall02.nif": {
+      "angle": 0,
+      "boxX": -15,
+      "boxY": -1,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020EEB",
+        "Fallout4.esm|048BAD"
+      ],
+      "height": 269,
+      "length": 173,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 2
+    },
+    "landscape\\plants\\vinecreepersmall03.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": -1,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020EEE",
+        "Fallout4.esm|048BAE"
+      ],
+      "height": 65,
+      "length": 296,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 2
+    },
+    "landscape\\plants\\vinecreeperxsmall01.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020EFA",
+        "Fallout4.esm|048BAF"
+      ],
+      "height": 54,
+      "length": 140,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 0
+    },
+    "landscape\\plants\\vinecreeperxsmall02.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020F09",
+        "Fallout4.esm|048BB0"
+      ],
+      "height": 71,
+      "length": 136,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 0
+    },
+    "landscape\\plants\\vineground01.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020E38",
+        "Fallout4.esm|04C901"
+      ],
+      "height": 131,
+      "overhead": false,
+      "radius": 258,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\vineground02.nif": {
+      "angle": 15,
+      "boxX": -35,
+      "boxY": -17,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020E3B",
+        "Fallout4.esm|04C902"
+      ],
+      "height": 167,
+      "length": 558,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 306
+    },
+    "landscape\\plants\\vineground03.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|020E3E",
+        "Fallout4.esm|05C21E"
+      ],
+      "height": 108,
+      "overhead": false,
+      "radius": 339,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\vinehanging01.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020DF6",
+        "Fallout4.esm|020B8C",
+        "Fallout4.esm|0457C2"
+      ],
+      "height": 22,
+      "overhead": false,
+      "radius": 101,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\vinehanging02.nif": {
+      "angle": 14,
+      "boxX": 6,
+      "boxY": 4,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020B99",
+        "Fallout4.esm|0457C3"
+      ],
+      "height": 58,
+      "length": 194,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 118
+    },
+    "landscape\\plants\\vinehanging03.nif": {
+      "angle": 19,
+      "boxX": -25,
+      "boxY": -9,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020CD1",
+        "Fallout4.esm|0457C4"
+      ],
+      "height": 13,
+      "length": 190,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 119
+    },
+    "landscape\\plants\\vinehanging04.nif": {
+      "angle": 179,
+      "boxX": 99,
+      "boxY": -3,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020D35",
+        "Fallout4.esm|048BB1"
+      ],
+      "height": 162,
+      "length": 249,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 40
+    },
+    "landscape\\plants\\vinehanging05.nif": {
+      "angle": 176,
+      "boxX": 29,
+      "boxY": 0,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020D3F",
+        "Fallout4.esm|048BB2"
+      ],
+      "height": 140,
+      "length": 347,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 61
+    },
+    "landscape\\plants\\vinehanging06.nif": {
+      "angle": 176,
+      "boxX": 0,
+      "boxY": 5,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020D4A",
+        "Fallout4.esm|048BB3"
+      ],
+      "height": 25,
+      "length": 376,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 65
+    },
+    "landscape\\plants\\vinehanging07.nif": {
+      "angle": 6,
+      "boxX": 12,
+      "boxY": 15,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020D4F",
+        "Fallout4.esm|04D320"
+      ],
+      "height": 17,
+      "length": 172,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 66
+    },
+    "landscape\\plants\\vinehanging08.nif": {
+      "angle": 11,
+      "boxX": 15,
+      "boxY": 2,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020D55",
+        "Fallout4.esm|04D322"
+      ],
+      "height": 25,
+      "length": 118,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 49
+    },
+    "landscape\\plants\\vinehanging09.nif": {
+      "angle": 0,
+      "boxX": -1,
+      "boxY": 15,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020D63",
+        "Fallout4.esm|05C229"
+      ],
+      "height": 133,
+      "length": 346,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 79
+    },
+    "landscape\\plants\\vinehanging10.nif": {
+      "angle": 174,
+      "boxX": -6,
+      "boxY": 9,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|23A66B"
+      ],
+      "height": 21,
+      "length": 222,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 128
+    },
+    "landscape\\plants\\vinehanging11.nif": {
+      "angle": 0,
+      "boxX": -3,
+      "boxY": -17,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|23A66F"
+      ],
+      "height": 13,
+      "length": 325,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 186
+    },
+    "landscape\\plants\\vinehanginglarge01.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|048BB4"
+      ],
+      "height": 44,
+      "overhead": false,
+      "radius": 96,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\vinehanginglarge02.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020E25",
+        "Fallout4.esm|048BB5"
+      ],
+      "height": 53,
+      "overhead": false,
+      "radius": 124,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\vinehanginglarge03.nif": {
+      "angle": 1,
+      "boxX": -6,
+      "boxY": -1,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020E2C",
+        "Fallout4.esm|05C221"
+      ],
+      "height": 111,
+      "length": 412,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 83
+    },
+    "landscape\\plants\\vineshrub01.nif": {
+      "angle": 7,
+      "boxX": -5,
+      "boxY": 62,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020E2F",
+        "Fallout4.esm|05C223"
+      ],
+      "height": 300,
+      "length": 661,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 354
+    },
+    "landscape\\plants\\vinetree01.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020E32",
+        "Fallout4.esm|059AA1"
+      ],
+      "height": 339,
+      "overhead": false,
+      "radius": 51,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\vinetree02.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|020E35",
+        "Fallout4.esm|059AAE"
+      ],
+      "height": 182,
+      "overhead": false,
+      "radius": 92,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\wastelandfungusstalk01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1C0FC8"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\wastelandfungusstalk02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1C0FC9"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\wastelandfungusstalk03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1C0FCA"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\wastelandfungusstalk04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1C0FCB"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\wastelandfungusstalk05.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1C0FCC"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\wastelandfungusstalk06.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1C0FCD"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\wildcarrotplant01.nif": {
+      "angle": 177,
+      "boxX": -10,
+      "boxY": 0,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|1C400C"
+      ],
+      "height": 64,
+      "length": 145,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 70
+    },
+    "landscape\\plants\\wildcornstalk01.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|1C4014"
+      ],
+      "height": 180,
+      "overhead": false,
+      "radius": 90,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\wildgourdvine01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1C400A"
+      ],
+      "overhead": false,
+      "radius": 86,
+      "shape": "cylinder",
+      "snap": true,
+      "trunk": false
+    },
+    "landscape\\plants\\wildmelonvine01.nif": {
+      "angle": 120,
+      "boxX": -7,
+      "boxY": 8,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1F24B5",
+        "Fallout4.esm|1C4009"
+      ],
+      "length": 196,
+      "overhead": false,
+      "shape": "box",
+      "snap": true,
+      "trunk": false,
+      "width": 129
+    },
+    "landscape\\plants\\wildrazorgrain01.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|1C400B"
+      ],
+      "height": 109,
+      "overhead": false,
+      "radius": 49,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\wildtatoplant01.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|1C4008"
+      ],
+      "height": 106,
+      "overhead": false,
+      "radius": 84,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\plants\\wildtatoplant02.nif": {
+      "angle": 0,
+      "boxX": 22,
+      "boxY": -14,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|1C4BEF"
+      ],
+      "height": 100,
+      "length": 125,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 76
+    },
+    "landscape\\trees\\blastedforestburntbranch01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1CCDA0"
+      ],
+      "overhead": false,
+      "radius": 134,
+      "shape": "cylinder",
+      "snap": true,
+      "trunk": false
+    },
+    "landscape\\trees\\blastedforestburntbranchpile01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1CCDA1"
+      ],
+      "overhead": false,
+      "radius": 132,
+      "shape": "cylinder",
+      "snap": true,
+      "trunk": false
+    },
+    "landscape\\trees\\blastedforestburntbranchpile02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1CCDA2"
+      ],
+      "overhead": false,
+      "radius": 150,
+      "shape": "cylinder",
+      "snap": true,
+      "trunk": false
+    },
+    "landscape\\trees\\blastedforestburnttreefallen01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|121553"
+      ],
+      "height": 290,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 542
+    },
+    "landscape\\trees\\blastedforestburnttreefallen02_bottom.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|121554"
+      ],
+      "height": 124,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 140
+    },
+    "landscape\\trees\\blastedforestburnttreefallen02_top.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|12154B"
+      ],
+      "height": 55,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 89
+    },
+    "landscape\\trees\\blastedforestburnttreefallen03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|12154C"
+      ],
+      "height": 118,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 61
+    },
+    "landscape\\trees\\blastedforestburnttreestump01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|12154D"
+      ],
+      "height": 400,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 52
+    },
+    "landscape\\trees\\blastedforestburnttreestump02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|12154E"
+      ],
+      "height": 309,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 26
+    },
+    "landscape\\trees\\blastedforestburnttreestump03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|121552"
+      ],
+      "height": 212,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 36
+    },
+    "landscape\\trees\\blastedforestburnttreeupright01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|121551"
+      ],
+      "height": 1178,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 44
+    },
+    "landscape\\trees\\blastedforestburnttreeupright02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|121550"
+      ],
+      "height": 820,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 39
+    },
+    "landscape\\trees\\blastedforestburnttreeupright03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|12154F"
+      ],
+      "height": 656,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 32
+    },
+    "landscape\\trees\\blastedforestdestroyedtreefallen01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1236AE"
+      ],
+      "height": 167,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 353
+    },
+    "landscape\\trees\\blastedforestdestroyedtreefallen02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1236AF"
+      ],
+      "height": 150,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 323
+    },
+    "landscape\\trees\\blastedforestdestroyedtreefallen03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1236B0"
+      ],
+      "height": 151,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 208
+    },
+    "landscape\\trees\\blastedforestdestroyedtreestump01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1236B1"
+      ],
+      "height": 560,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 37
+    },
+    "landscape\\trees\\blastedforestdestroyedtreestump02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1236B2"
+      ],
+      "height": 176,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 51
+    },
+    "landscape\\trees\\blastedforestdestroyedtreestump03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1236B3"
+      ],
+      "height": 169,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 39
+    },
+    "landscape\\trees\\blastedforestdestroyedtreeupright01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1236B4"
+      ],
+      "height": 1609,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 72
+    },
+    "landscape\\trees\\blastedforestdestroyedtreeupright02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1236B5"
+      ],
+      "height": 1335,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 78
+    },
+    "landscape\\trees\\blastedforestdestroyedtreeupright03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1236B6"
+      ],
+      "height": 846,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 44
+    },
+    "landscape\\trees\\blastedforestfungaltreelarge01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|13C377"
+      ],
+      "height": 1514,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 107
+    },
+    "landscape\\trees\\blastedforestfungaltreemedium01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|13C378"
+      ],
+      "height": 1399,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 89
+    },
+    "landscape\\trees\\blastedforestfungaltreesmall01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|13C379"
+      ],
+      "height": 1041,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 96
+    },
+    "landscape\\trees\\cedar01.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|1A97DC"
+      ],
+      "height": 122,
+      "overhead": false,
+      "radius": 74,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\trees\\cedar02.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|1A97DD"
+      ],
+      "height": 118,
+      "overhead": false,
+      "radius": 107,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\trees\\cedar03.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|1A97DE"
+      ],
+      "height": 155,
+      "overhead": false,
+      "radius": 122,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\trees\\chargen\\treeelmforestprewar01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|06164A"
+      ],
+      "height": 2110,
+      "overhead": true,
+      "radius": 115,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 72
+    },
+    "landscape\\trees\\chargen\\treeelmforestprewar01green.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|06164B"
+      ],
+      "height": 2110,
+      "overhead": true,
+      "radius": 115,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 72
+    },
+    "landscape\\trees\\chargen\\treeelmforestprewar02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|06164C"
+      ],
+      "height": 1918,
+      "overhead": true,
+      "radius": 83,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 48
+    },
+    "landscape\\trees\\chargen\\treeelmforestprewar02green.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|06164D"
+      ],
+      "height": 1918,
+      "overhead": true,
+      "radius": 83,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 48
+    },
+    "landscape\\trees\\chargen\\treeelmfreeprewar01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|06164E"
+      ],
+      "height": 2118,
+      "overhead": true,
+      "radius": 235,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 102
+    },
+    "landscape\\trees\\chargen\\treeelmfreeprewar01green.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|06164F"
+      ],
+      "height": 2118,
+      "overhead": true,
+      "radius": 235,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 102
+    },
+    "landscape\\trees\\chargen\\treemapleprewar01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|052037"
+      ],
+      "height": 1441,
+      "overhead": true,
+      "radius": 48,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 29
+    },
+    "landscape\\trees\\chargen\\treemapleprewar01green.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|06163A"
+      ],
+      "height": 1441,
+      "overhead": true,
+      "radius": 48,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 29
+    },
+    "landscape\\trees\\chargen\\treemapleprewar01orange.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|061639"
+      ],
+      "height": 1441,
+      "overhead": true,
+      "radius": 48,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 29
+    },
+    "landscape\\trees\\chargen\\treemapleprewar02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|06163B"
+      ],
+      "height": 1327,
+      "overhead": true,
+      "radius": 48,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 25
+    },
+    "landscape\\trees\\chargen\\treemapleprewar02green.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|06163D"
+      ],
+      "height": 1327,
+      "overhead": true,
+      "radius": 48,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 25
+    },
+    "landscape\\trees\\chargen\\treemapleprewar02orange.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|06163C"
+      ],
+      "height": 1327,
+      "overhead": true,
+      "radius": 48,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 25
+    },
+    "landscape\\trees\\chargen\\treemapleprewar03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|06163E"
+      ],
+      "height": 1272,
+      "overhead": true,
+      "radius": 30,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 18
+    },
+    "landscape\\trees\\chargen\\treemapleprewar03green.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|061640"
+      ],
+      "height": 1272,
+      "overhead": true,
+      "radius": 30,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 18
+    },
+    "landscape\\trees\\chargen\\treemapleprewar03orange.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|06163F"
+      ],
+      "height": 1272,
+      "overhead": true,
+      "radius": 30,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 18
+    },
+    "landscape\\trees\\chargen\\treemapleprewar04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|061644"
+      ],
+      "height": 486,
+      "overhead": true,
+      "radius": 16,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 7
+    },
+    "landscape\\trees\\chargen\\treemapleprewar04green.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|061646"
+      ],
+      "height": 486,
+      "overhead": true,
+      "radius": 16,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 7
+    },
+    "landscape\\trees\\chargen\\treemapleprewar04orange.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|061645"
+      ],
+      "height": 486,
+      "overhead": true,
+      "radius": 16,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 7
+    },
+    "landscape\\trees\\chargen\\treemapleprewar05.nif": {
+      "angle": 60,
+      "boxX": -2,
+      "boxY": -5,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|061647"
+      ],
+      "height": 388,
+      "length": 34,
+      "overhead": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 4,
+      "width": 19
+    },
+    "landscape\\trees\\chargen\\treemapleprewar05green.nif": {
+      "angle": 60,
+      "boxX": -2,
+      "boxY": -5,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|061649"
+      ],
+      "height": 388,
+      "length": 34,
+      "overhead": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 4,
+      "width": 19
+    },
+    "landscape\\trees\\chargen\\treemapleprewar05orange.nif": {
+      "angle": 60,
+      "boxX": -2,
+      "boxY": -5,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|061648"
+      ],
+      "height": 388,
+      "length": 34,
+      "overhead": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 4,
+      "width": 19
+    },
+    "landscape\\trees\\chargen\\treemapleprewar06.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0D04F2",
+        "Fallout4.esm|061641"
+      ],
+      "height": 638,
+      "overhead": true,
+      "radius": 16,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 8
+    },
+    "landscape\\trees\\chargen\\treemapleprewar06green.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|061643"
+      ],
+      "height": 638,
+      "overhead": true,
+      "radius": 16,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 8
+    },
+    "landscape\\trees\\chargen\\treemapleprewar06orange.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|061642"
+      ],
+      "height": 638,
+      "overhead": true,
+      "radius": 16,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 8
+    },
+    "landscape\\trees\\driftwood01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0ADEAF"
+      ],
+      "height": 42,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 56
+    },
+    "landscape\\trees\\driftwood02.nif": {
+      "angle": 1,
+      "boxX": -1,
+      "boxY": 6,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0AF0DE"
+      ],
+      "length": 238,
+      "overhead": false,
+      "shape": "box",
+      "snap": true,
+      "trunk": false,
+      "width": 51
+    },
+    "landscape\\trees\\emblgshort01_grassmound.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1A97E7"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\trees\\embsmthin01_grassmound.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1A97E8"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\trees\\embsmthin01_half_grassmound.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1A97E9"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\trees\\embsmthin02_grassmound.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1A97EA"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\trees\\embsmthin02_half_grassmound.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1A97EB"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\trees\\embsmthin03_grassmound.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1A97EC"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\trees\\embsmthin03_half_grassmound.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1A97ED"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\trees\\embsmthin04_grassmound.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1A97EE"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\trees\\embsmthin04_half_grassmound.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1A97EF"
+      ],
+      "overhead": false,
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\trees\\sapling01.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|1A97D8"
+      ],
+      "height": 165,
+      "overhead": false,
+      "radius": 85,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\trees\\sapling02.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|1A97D9"
+      ],
+      "height": 166,
+      "overhead": false,
+      "radius": 97,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\trees\\sapling03.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|1A97DA"
+      ],
+      "height": 164,
+      "overhead": false,
+      "radius": 102,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\trees\\sapling04.nif": {
+      "density": "high",
+      "forms": [
+        "Fallout4.esm|1A97DB"
+      ],
+      "height": 168,
+      "overhead": false,
+      "radius": 118,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\trees\\treeblasted01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|038599"
+      ],
+      "height": 918,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 43
+    },
+    "landscape\\trees\\treeblasted01lichen.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0A7206"
+      ],
+      "height": 918,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 42
+    },
+    "landscape\\trees\\treeblasted01lichenfx.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0A7207"
+      ],
+      "height": 918,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 42
+    },
+    "landscape\\trees\\treeblasted02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0393CD"
+      ],
+      "height": 864,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 30
+    },
+    "landscape\\trees\\treeblasted02lichen.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0A7208"
+      ],
+      "height": 864,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 31
+    },
+    "landscape\\trees\\treeblasted02lichenfx.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0A7209"
+      ],
+      "height": 864,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 31
+    },
+    "landscape\\trees\\treeblasted03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|039BF1"
+      ],
+      "height": 445,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 39
+    },
+    "landscape\\trees\\treeblasted04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|049532"
+      ],
+      "height": 1280,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 33
+    },
+    "landscape\\trees\\treeblasted05.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|03E08D"
+      ],
+      "height": 890,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 26
+    },
+    "landscape\\trees\\treeblastedm01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|06FA34"
+      ],
+      "height": 213,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 23
+    },
+    "landscape\\trees\\treeblastedm02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0713E3"
+      ],
+      "height": 362,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 15
+    },
+    "landscape\\trees\\treeblastedm03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0713E2"
+      ],
+      "height": 325,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 13
+    },
+    "landscape\\trees\\treeblastedm04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0713E1"
+      ],
+      "height": 418,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 11
+    },
+    "landscape\\trees\\treeblastedm04lichen.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0A7403"
+      ],
+      "height": 418,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 11
+    },
+    "landscape\\trees\\treeblastedm04lichenfx.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0A7404"
+      ],
+      "height": 418,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 11
+    },
+    "landscape\\trees\\treebranchgs01.nif": {
+      "angle": 0,
+      "boxX": -1,
+      "boxY": 1,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0F35C8"
+      ],
+      "length": 428,
+      "overhead": false,
+      "shape": "box",
+      "snap": true,
+      "trunk": false,
+      "width": 50
+    },
+    "landscape\\trees\\treebranchpile01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0516A3"
+      ],
+      "overhead": false,
+      "radius": 235,
+      "shape": "cylinder",
+      "snap": true,
+      "trunk": false
+    },
+    "landscape\\trees\\treebranchpile02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|05325A"
+      ],
+      "overhead": false,
+      "radius": 255,
+      "shape": "cylinder",
+      "snap": true,
+      "trunk": false
+    },
+    "landscape\\trees\\treebranchpile03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|05325E"
+      ],
+      "overhead": false,
+      "radius": 327,
+      "shape": "cylinder",
+      "snap": true,
+      "trunk": false
+    },
+    "landscape\\trees\\treecluster01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1C2291",
+        "Fallout4.esm|1A97E1",
+        "Fallout4.esm|1A97DF"
+      ],
+      "height": 782,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 147
+    },
+    "landscape\\trees\\treecluster02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1A97E6",
+        "Fallout4.esm|1A97E5",
+        "Fallout4.esm|1A97E3",
+        "Fallout4.esm|1A97E0",
+        "Fallout4.esm|0787EF"
+      ],
+      "height": 690,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 328
+    },
+    "landscape\\trees\\treedriftwoodlog03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0AF0DB"
+      ],
+      "height": 23,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 26
+    },
+    "landscape\\trees\\treedriftwoodstump01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0ADEB6"
+      ],
+      "height": 93,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 24
+    },
+    "landscape\\trees\\treeelmforest01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0D9CA8"
+      ],
+      "height": 2110,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 70
+    },
+    "landscape\\trees\\treeelmforest01institute.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1EB148"
+      ],
+      "height": 2110,
+      "overhead": true,
+      "radius": 115,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 72
+    },
+    "landscape\\trees\\treeelmforest02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0D9CA9"
+      ],
+      "height": 1918,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 48
+    },
+    "landscape\\trees\\treeelmforest02institute.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1EB149"
+      ],
+      "height": 1918,
+      "overhead": true,
+      "radius": 83,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 48
+    },
+    "landscape\\trees\\treeelmfree01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0D9CA7"
+      ],
+      "height": 2118,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 105
+    },
+    "landscape\\trees\\treeelmfree01institute.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1EB147"
+      ],
+      "height": 2118,
+      "overhead": true,
+      "radius": 235,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 102
+    },
+    "landscape\\trees\\treeelmundergrowth01.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|0D9CAA"
+      ],
+      "height": 222,
+      "overhead": false,
+      "radius": 166,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\trees\\treeelmundergrowth02.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|0D9CAB"
+      ],
+      "height": 321,
+      "overhead": false,
+      "radius": 205,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\trees\\treefallenbranch01.nif": {
+      "angle": 173,
+      "boxX": 75,
+      "boxY": 16,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|02B8DB"
+      ],
+      "length": 577,
+      "note": "stick snap",
+      "overhead": false,
+      "shape": "box",
+      "snap": true,
+      "trunk": false,
+      "width": 175
+    },
+    "landscape\\trees\\treefallenbranch02.nif": {
+      "angle": 10,
+      "boxX": 72,
+      "boxY": -7,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|053262"
+      ],
+      "length": 423,
+      "note": "stick snap",
+      "overhead": false,
+      "shape": "box",
+      "snap": true,
+      "trunk": false,
+      "width": 133
+    },
+    "landscape\\trees\\treefallensmarsh01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|10C66C"
+      ],
+      "height": 25,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 167
+    },
+    "landscape\\trees\\treefallensmarsh04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|10BFDF"
+      ],
+      "height": 147,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 204
+    },
+    "landscape\\trees\\treegs01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0F35CC"
+      ],
+      "height": 911,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 23
+    },
+    "landscape\\trees\\treegs02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0F4791"
+      ],
+      "height": 911,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 33
+    },
+    "landscape\\trees\\treehero01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|03A28B"
+      ],
+      "height": 2098,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 130
+    },
+    "landscape\\trees\\treelog01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0AF0D0",
+        "Fallout4.esm|0299B3"
+      ],
+      "height": 35,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 446
+    },
+    "landscape\\trees\\treelog02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0ADEC3",
+        "Fallout4.esm|02A620"
+      ],
+      "height": 15,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 245
+    },
+    "landscape\\trees\\treeloggs01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0F2543"
+      ],
+      "height": 36,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 446
+    },
+    "landscape\\trees\\treeloggs02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0F290C"
+      ],
+      "height": 32,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 116
+    },
+    "landscape\\trees\\treeloggs03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0F290F"
+      ],
+      "height": 18,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 251
+    },
+    "landscape\\trees\\treeloggs05.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0F35CA"
+      ],
+      "height": 290,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 70
+    },
+    "landscape\\trees\\treeloggs06.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0F478F"
+      ],
+      "height": 68,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 96
+    },
+    "landscape\\trees\\treemapleblasted01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|04D93B"
+      ],
+      "height": 1175,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 50
+    },
+    "landscape\\trees\\treemapleblasted02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0503B6"
+      ],
+      "height": 1104,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 100
+    },
+    "landscape\\trees\\treemapleblasted02lichen.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0A7405"
+      ],
+      "height": 1104,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 100
+    },
+    "landscape\\trees\\treemapleblasted02lichenfx.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0A7406"
+      ],
+      "height": 1104,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 100
+    },
+    "landscape\\trees\\treemapleblasted03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0521BB"
+      ],
+      "height": 286,
+      "overhead": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 60
+    },
+    "landscape\\trees\\treemapleblasted04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0531AE"
+      ],
+      "height": 1265,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 17
+    },
+    "landscape\\trees\\treemapleblasted05.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0531B3"
+      ],
+      "height": 698,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 28
+    },
+    "landscape\\trees\\treemapleblasted06.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0531BC"
+      ],
+      "height": 513,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 49
+    },
+    "landscape\\trees\\treemapleblasted07.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|03E08F"
+      ],
+      "height": 1116,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 102
+    },
+    "landscape\\trees\\treemapleforest1.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|04A073"
+      ],
+      "height": 1425,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 33
+    },
+    "landscape\\trees\\treemapleforest2.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|04A074"
+      ],
+      "height": 1659,
+      "note": "stick snap",
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 36
+    },
+    "landscape\\trees\\treemapleforest3.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|04A075"
+      ],
+      "height": 1823,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 27
+    },
+    "landscape\\trees\\treemapleforest4.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|04A076"
+      ],
+      "height": 1487,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 23
+    },
+    "landscape\\trees\\treemapleforest5.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|04A071"
+      ],
+      "height": 1262,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 17
+    },
+    "landscape\\trees\\treemapleforest6.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|04A072"
+      ],
+      "height": 1223,
+      "overhead": true,
+      "radius": 24,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 11
+    },
+    "landscape\\trees\\treemapleforest7.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|03E0D1"
+      ],
+      "height": 1551,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 35
+    },
+    "landscape\\trees\\treemapleforestsmall1.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|06C6D0"
+      ],
+      "height": 636,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 15
+    },
+    "landscape\\trees\\treemapleforestsmall2.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|06C6D2"
+      ],
+      "height": 697,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 13
+    },
+    "landscape\\trees\\treemapleforestsmall3.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|06C6D4"
+      ],
+      "height": 556,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 12
+    },
+    "landscape\\trees\\treemapleinstitute01green.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1EB14A"
+      ],
+      "height": 1441,
+      "overhead": true,
+      "radius": 48,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 29
+    },
+    "landscape\\trees\\treemapleinstitute01orange.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1EB14B"
+      ],
+      "height": 1441,
+      "overhead": true,
+      "radius": 48,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 29
+    },
+    "landscape\\trees\\treemapleinstitute02green.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1EB14C"
+      ],
+      "height": 1327,
+      "overhead": true,
+      "radius": 48,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 25
+    },
+    "landscape\\trees\\treemapleinstitute02orange.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1EB14D"
+      ],
+      "height": 1327,
+      "overhead": true,
+      "radius": 48,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 25
+    },
+    "landscape\\trees\\treemapleinstitute03green.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1EB14E"
+      ],
+      "height": 1272,
+      "overhead": true,
+      "radius": 30,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 18
+    },
+    "landscape\\trees\\treemapleinstitute03orange.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1EB14F"
+      ],
+      "height": 1272,
+      "overhead": true,
+      "radius": 30,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 18
+    },
+    "landscape\\trees\\treemapleinstitute04green.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1EB150"
+      ],
+      "height": 486,
+      "overhead": true,
+      "radius": 16,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 7
+    },
+    "landscape\\trees\\treemapleinstitute04orange.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1EB151"
+      ],
+      "height": 486,
+      "overhead": true,
+      "radius": 16,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 7
+    },
+    "landscape\\trees\\treemapleinstitute05green.nif": {
+      "angle": 60,
+      "boxX": -2,
+      "boxY": -5,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1EB152"
+      ],
+      "height": 388,
+      "length": 34,
+      "overhead": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 4,
+      "width": 19
+    },
+    "landscape\\trees\\treemapleinstitute05orange.nif": {
+      "angle": 60,
+      "boxX": -2,
+      "boxY": -5,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1EB153"
+      ],
+      "height": 388,
+      "length": 34,
+      "overhead": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 4,
+      "width": 19
+    },
+    "landscape\\trees\\treemapleinstitute06green.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1EB154"
+      ],
+      "height": 638,
+      "overhead": true,
+      "radius": 16,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 8
+    },
+    "landscape\\trees\\treemapleinstitute06orange.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1EB155"
+      ],
+      "height": 638,
+      "overhead": true,
+      "radius": 16,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 8
+    },
+    "landscape\\trees\\treeroots01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|052A19"
+      ],
+      "overhead": false,
+      "radius": 266,
+      "shape": "cylinder",
+      "snap": true,
+      "trunk": false
+    },
+    "landscape\\trees\\treeroots02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|052A1E"
+      ],
+      "overhead": false,
+      "radius": 204,
+      "shape": "cylinder",
+      "snap": true,
+      "trunk": false
+    },
+    "landscape\\trees\\treeroots03.nif": {
+      "angle": 75,
+      "boxX": 33,
+      "boxY": -96,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|052A20"
+      ],
+      "length": 211,
+      "overhead": false,
+      "shape": "box",
+      "snap": true,
+      "trunk": false,
+      "width": 135
+    },
+    "landscape\\trees\\treeroots04.nif": {
+      "angle": 12,
+      "boxX": 45,
+      "boxY": -102,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0542F4"
+      ],
+      "length": 336,
+      "overhead": false,
+      "shape": "box",
+      "snap": true,
+      "trunk": false,
+      "width": 221
+    },
+    "landscape\\trees\\treeroots05.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|055D13"
+      ],
+      "overhead": false,
+      "radius": 240,
+      "shape": "cylinder",
+      "snap": true,
+      "trunk": false
+    },
+    "landscape\\trees\\treesmarsh01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|109182"
+      ],
+      "height": 1051,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 58
+    },
+    "landscape\\trees\\treesmarsh02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|10918D"
+      ],
+      "height": 1108,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 65
+    },
+    "landscape\\trees\\treesmarsh03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|10A2C0"
+      ],
+      "height": 774,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 48
+    },
+    "landscape\\trees\\treesmarsh04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|10FA79"
+      ],
+      "height": 1206,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 58
+    },
+    "landscape\\trees\\treesmarsh05.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1103D3"
+      ],
+      "height": 728,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 61
+    },
+    "landscape\\trees\\treesmarshroots01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1103D6"
+      ],
+      "height": 30,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 39
+    },
+    "landscape\\trees\\treesmarshroots02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1103D9"
+      ],
+      "height": 42,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 106
+    },
+    "landscape\\trees\\treestump01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|032464"
+      ],
+      "height": 93,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 25
+    },
+    "landscape\\trees\\treestump02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0ADEB8",
+        "Fallout4.esm|032936"
+      ],
+      "height": 64,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 15
+    },
+    "landscape\\trees\\treestump03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0ADEBA",
+        "Fallout4.esm|033F54"
+      ],
+      "height": 56,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 24
+    },
+    "landscape\\trees\\treestump04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0ADEBC",
+        "Fallout4.esm|045618"
+      ],
+      "height": 63,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 38
+    },
+    "landscape\\trees\\treestumpgs01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0F2541"
+      ],
+      "height": 96,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 24
+    },
+    "landscape\\trees\\treestumpsmarsh01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|106FBD"
+      ],
+      "height": 212,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 53
+    },
+    "landscape\\trees\\treestumpsmarsh02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|109180"
+      ],
+      "height": 256,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 47
+    },
+    "landscape\\trees\\treestumpsmarsh03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|109184"
+      ],
+      "height": 185,
+      "overhead": false,
+      "snap": false,
+      "trunk": true,
+      "trunkRadius": 45
+    }
+  },
+  "sounds": {
+    "Fallout4.esm|03491E": {
+      "edid": "ITMGenericClothingUpX",
+      "files": [
+        "sound\\fx\\itm\\itm_clothing_up_01.xwm",
+        "sound\\fx\\itm\\itm_clothing_up_02.xwm"
+      ],
+      "formID": "03491E",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "clothMove"
+      ]
+    },
+    "Fallout4.esm|03491F": {
+      "edid": "ITMGenericClothingDownX",
+      "files": [
+        "sound\\fx\\itm\\itm_clothing_down_01.xwm",
+        "sound\\fx\\itm\\itm_clothing_down_02.xwm"
+      ],
+      "formID": "03491F",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "clothMove"
+      ]
+    },
+    "Fallout4.esm|034921": {
+      "edid": "ITMGenericUpX",
+      "files": [
+        "sound\\fx\\itm\\generic\\itm_generic_up_01.xwm",
+        "sound\\fx\\itm\\generic\\itm_generic_up_02.xwm",
+        "sound\\fx\\itm\\generic\\itm_generic_up_03.xwm"
+      ],
+      "formID": "034921",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "clothMove"
+      ]
+    },
+    "Fallout4.esm|03A515": {
+      "edid": "FSTPlayerDirtLeavesRun",
+      "files": [
+        "sound\\fx\\fst\\player\\dirtleaves\\fst_player_dirtleaves_walk_01.xwm",
+        "sound\\fx\\fst\\player\\dirtleaves\\fst_player_dirtleaves_walk_02.xwm",
+        "sound\\fx\\fst\\player\\dirtleaves\\fst_player_dirtleaves_walk_03.xwm",
+        "sound\\fx\\fst\\player\\dirtleaves\\fst_player_dirtleaves_walk_04.xwm",
+        "sound\\fx\\fst\\player\\dirtleaves\\fst_player_dirtleaves_walk_05.xwm",
+        "sound\\fx\\fst\\player\\dirtleaves\\fst_player_dirtleaves_walk_06.xwm"
+      ],
+      "formID": "03A515",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "rustleLight"
+      ]
+    },
+    "Fallout4.esm|03A519": {
+      "edid": "FSTPlayerDirtLeavesWalk",
+      "files": [
+        "sound\\fx\\fst\\player\\dirtleaves\\fst_player_dirtleaves_walk_03.xwm",
+        "sound\\fx\\fst\\player\\dirtleaves\\fst_player_dirtleaves_walk_01.xwm",
+        "sound\\fx\\fst\\player\\dirtleaves\\fst_player_dirtleaves_walk_02.xwm",
+        "sound\\fx\\fst\\player\\dirtleaves\\fst_player_dirtleaves_walk_04.xwm",
+        "sound\\fx\\fst\\player\\dirtleaves\\fst_player_dirtleaves_walk_05.xwm",
+        "sound\\fx\\fst\\player\\dirtleaves\\fst_player_dirtleaves_walk_06.xwm"
+      ],
+      "formID": "03A519",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "rustleLight",
+        "leavesAbove"
+      ]
+    },
+    "Fallout4.esm|03A51B": {
+      "edid": "FSTPlayerDirtLeavesSneak",
+      "files": [
+        "sound\\fx\\fst\\player\\dirtleaves\\fst_player_dirtleaves_sneak_02.xwm",
+        "sound\\fx\\fst\\player\\dirtleaves\\fst_player_dirtleaves_sneak_01.xwm",
+        "sound\\fx\\fst\\player\\dirtleaves\\fst_player_dirtleaves_sneak_03.xwm",
+        "sound\\fx\\fst\\player\\dirtleaves\\fst_player_dirtleaves_sneak_04.xwm"
+      ],
+      "formID": "03A51B",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "rustleLight",
+        "leavesAbove"
+      ]
+    },
+    "Fallout4.esm|03C7B9": {
+      "edid": "ITMGenericDown",
+      "files": [
+        "sound\\fx\\itm\\generic\\itm_generic_down_02.xwm",
+        "sound\\fx\\itm\\generic\\itm_generic_down_01.xwm"
+      ],
+      "formID": "03C7B9",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "clothMove"
+      ]
+    },
+    "Fallout4.esm|03CEC2": {
+      "edid": "PHYGenericMetalSmallL",
+      "files": [
+        "sound\\fx\\phy\\generic\\phy_generic_metal_small_l_02.xwm",
+        "sound\\fx\\phy\\generic\\phy_generic_metal_small_l_03.xwm",
+        "sound\\fx\\phy\\generic\\phy_generic_metal_small_l_01.xwm"
+      ],
+      "formID": "03CEC2",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "gearMetal"
+      ]
+    },
+    "Fallout4.esm|0464F2": {
+      "edid": "FSTPlayerBushCollisionTestSneak",
+      "files": [
+        "sound\\fx\\fst\\player\\fst_player_bushcollisiontest_sneak_01.xwm",
+        "sound\\fx\\fst\\player\\fst_player_bushcollisiontest_sneak_02.xwm",
+        "sound\\fx\\fst\\player\\fst_player_bushcollisiontest_sneak_03.xwm",
+        "sound\\fx\\fst\\player\\fst_player_bushcollisiontest_sneak_04.xwm"
+      ],
+      "formID": "0464F2",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "rustleLight",
+        "leavesAbove"
+      ]
+    },
+    "Fallout4.esm|047890": {
+      "edid": "FSTPlayerBushCollisionTestSprint",
+      "files": [
+        "sound\\fx\\fst\\player\\fst_player_bushcollisiontest_sprint_01.xwm",
+        "sound\\fx\\fst\\player\\fst_player_bushcollisiontest_sprint_02.xwm",
+        "sound\\fx\\fst\\player\\fst_player_bushcollisiontest_sprint_03.xwm",
+        "sound\\fx\\fst\\player\\fst_player_bushcollisiontest_sprint_04.xwm"
+      ],
+      "formID": "047890",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "rustleHeavy"
+      ]
+    },
+    "Fallout4.esm|05CEF5": {
+      "edid": "PHYGenericMetalMediumH",
+      "files": [
+        "sound\\fx\\phy\\generic\\phy_generic_metal_medium_h_02.xwm",
+        "sound\\fx\\phy\\generic\\phy_generic_metal_medium_h_03.xwm",
+        "sound\\fx\\phy\\generic\\phy_generic_metal_medium_h_01.xwm"
+      ],
+      "formID": "05CEF5",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "hitMetal"
+      ]
+    },
+    "Fallout4.esm|05CEF6": {
+      "edid": "PHYGenericMetalMediumL",
+      "files": [
+        "sound\\fx\\phy\\generic\\phy_generic_metal_medium_l_01.xwm",
+        "sound\\fx\\phy\\generic\\phy_generic_metal_medium_l_02.xwm",
+        "sound\\fx\\phy\\generic\\phy_generic_metal_medium_l_03.xwm"
+      ],
+      "formID": "05CEF6",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "hitMetal"
+      ]
+    },
+    "Fallout4.esm|05CEFA": {
+      "edid": "PHYGenericMetalLargeL",
+      "files": [
+        "sound\\fx\\phy\\generic\\phy_generic_metal_large_l_03.xwm",
+        "sound\\fx\\phy\\generic\\phy_generic_metal_large_l_01.xwm",
+        "sound\\fx\\phy\\generic\\phy_generic_metal_large_l_02.xwm"
+      ],
+      "formID": "05CEFA",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "hitMetal"
+      ]
+    },
+    "Fallout4.esm|079AF0": {
+      "edid": "PHYBodyMediumWoodL",
+      "files": [
+        "sound\\fx\\phy\\body\\phy_body_medium_wood_l_01.xwm",
+        "sound\\fx\\phy\\body\\phy_body_medium_wood_l_02.xwm",
+        "sound\\fx\\phy\\body\\phy_body_medium_wood_l_03.xwm"
+      ],
+      "formID": "079AF0",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "hitWood"
+      ]
+    },
+    "Fallout4.esm|096449": {
+      "edid": "PHYBodyMetalMediumL",
+      "files": [
+        "sound\\fx\\phy\\body\\phy_body_metal_medium_l_02.xwm",
+        "sound\\fx\\phy\\body\\phy_body_metal_medium_l_03.xwm",
+        "sound\\fx\\phy\\body\\phy_body_metal_medium_l_01.xwm"
+      ],
+      "formID": "096449",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "hitMetal"
+      ]
+    },
+    "Fallout4.esm|1526AC": {
+      "edid": "WPNEquipDown",
+      "files": [
+        "sound\\fx\\wpn\\equipdown\\wpn_equipdown_01.wav",
+        "sound\\fx\\wpn\\equipdown\\wpn_equipdown_02.wav",
+        "sound\\fx\\wpn\\equipdown\\wpn_equipdown_03.wav"
+      ],
+      "formID": "1526AC",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "gearLeather"
+      ]
+    },
+    "Fallout4.esm|19DDF6": {
+      "edid": "FSTNPCBushCollisionTestSprint",
+      "files": [
+        "sound\\fx\\fst\\player\\fst_player_bushcollisiontest_sprint_01.xwm",
+        "sound\\fx\\fst\\player\\fst_player_bushcollisiontest_sprint_02.xwm",
+        "sound\\fx\\fst\\player\\fst_player_bushcollisiontest_sprint_03.xwm",
+        "sound\\fx\\fst\\player\\fst_player_bushcollisiontest_sprint_04.xwm"
+      ],
+      "formID": "19DDF6",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "rustleHeavy"
+      ]
+    },
+    "Fallout4.esm|19DDF7": {
+      "edid": "FSTNPCBushCollisionTestWalk",
+      "files": [
+        "sound\\fx\\fst\\player\\fst_player_bushcollisiontest_sneak_01.xwm",
+        "sound\\fx\\fst\\player\\fst_player_bushcollisiontest_sneak_02.xwm",
+        "sound\\fx\\fst\\player\\fst_player_bushcollisiontest_sneak_03.xwm",
+        "sound\\fx\\fst\\player\\fst_player_bushcollisiontest_sneak_04.xwm"
+      ],
+      "formID": "19DDF7",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "rustleLight",
+        "leavesAbove"
+      ]
+    },
+    "Fallout4.esm|19DE05": {
+      "edid": "PHYBushCollisionTESTLAYER2Dxx",
+      "files": [
+        "sound\\fx\\fst\\player\\fst_player_bushcollisiontest_sneak_01.xwm",
+        "sound\\fx\\fst\\player\\fst_player_bushcollisiontest_sneak_02.xwm",
+        "sound\\fx\\fst\\player\\fst_player_bushcollisiontest_sneak_03.xwm",
+        "sound\\fx\\fst\\player\\fst_player_bushcollisiontest_sneak_04.xwm"
+      ],
+      "formID": "19DE05",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "rustleLight",
+        "leavesAbove"
+      ]
+    },
+    "Fallout4.esm|223D07": {
+      "edid": "ITMFloraBloodLeafHarvest",
+      "files": [
+        "sound\\fx\\itm\\flora\\itm_flora_blood_leaf_harvest_01.xwm",
+        "sound\\fx\\itm\\flora\\itm_flora_blood_leaf_harvest_02.xwm"
+      ],
+      "formID": "223D07",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "stickSnap"
+      ]
+    },
+    "sound\\fx\\fst\\npc\\fst_npc_bushcollisiontest_sneak_01.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\npc\\fst_npc_bushcollisiontest_sneak_01.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "rustleLight",
+        "leavesAbove"
+      ]
+    },
+    "sound\\fx\\fst\\npc\\fst_npc_bushcollisiontest_sneak_02.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\npc\\fst_npc_bushcollisiontest_sneak_02.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "rustleLight",
+        "leavesAbove"
+      ]
+    },
+    "sound\\fx\\fst\\npc\\fst_npc_bushcollisiontest_sneak_03.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\npc\\fst_npc_bushcollisiontest_sneak_03.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "rustleLight",
+        "leavesAbove"
+      ]
+    },
+    "sound\\fx\\fst\\npc\\fst_npc_bushcollisiontest_sneak_04.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\npc\\fst_npc_bushcollisiontest_sneak_04.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "rustleLight",
+        "leavesAbove"
+      ]
+    },
+    "sound\\fx\\fst\\npc\\fst_npc_bushcollisiontest_sprint_01.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\npc\\fst_npc_bushcollisiontest_sprint_01.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "rustleHeavy"
+      ]
+    },
+    "sound\\fx\\fst\\npc\\fst_npc_bushcollisiontest_sprint_02.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\npc\\fst_npc_bushcollisiontest_sprint_02.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "rustleHeavy"
+      ]
+    },
+    "sound\\fx\\fst\\npc\\fst_npc_bushcollisiontest_sprint_03.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\npc\\fst_npc_bushcollisiontest_sprint_03.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "rustleHeavy"
+      ]
+    },
+    "sound\\fx\\fst\\npc\\fst_npc_bushcollisiontest_sprint_04.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\npc\\fst_npc_bushcollisiontest_sprint_04.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "rustleHeavy"
+      ]
+    },
+    "sound\\fx\\fst\\player\\stonesolid\\fst_conc_sprint_player_3rd_02.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\stonesolid\\fst_conc_sprint_player_3rd_02.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitConcrete"
+      ]
+    },
+    "sound\\fx\\fst\\player\\stonesolid\\fst_conc_sprint_player_3rd_04.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\stonesolid\\fst_conc_sprint_player_3rd_04.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitConcrete"
+      ]
+    },
+    "sound\\fx\\fst\\player\\stonesolid\\fst_conc_sprint_player_3rd_05.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\stonesolid\\fst_conc_sprint_player_3rd_05.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitConcrete"
+      ]
+    },
+    "sound\\fx\\fst\\player\\stonesolid\\fst_conc_sprint_player_3rd_06.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\stonesolid\\fst_conc_sprint_player_3rd_06.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitConcrete"
+      ]
+    },
+    "sound\\fx\\fst\\player\\stonesolid\\run\\fst_player_stonesolid_run_01.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\stonesolid\\run\\fst_player_stonesolid_run_01.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitConcrete"
+      ]
+    },
+    "sound\\fx\\fst\\player\\stonesolid\\run\\fst_player_stonesolid_run_02.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\stonesolid\\run\\fst_player_stonesolid_run_02.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitConcrete"
+      ]
+    },
+    "sound\\fx\\fst\\player\\stonesolid\\run\\fst_player_stonesolid_run_03.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\stonesolid\\run\\fst_player_stonesolid_run_03.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitConcrete"
+      ]
+    },
+    "sound\\fx\\fst\\player\\stonesolid\\run\\fst_player_stonesolid_run_04.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\stonesolid\\run\\fst_player_stonesolid_run_04.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitConcrete"
+      ]
+    },
+    "sound\\fx\\fst\\player\\stonesolid\\run\\fst_player_stonesolid_run_05.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\stonesolid\\run\\fst_player_stonesolid_run_05.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitConcrete"
+      ]
+    },
+    "sound\\fx\\fst\\player\\stonesolid\\run\\fst_player_stonesolid_run_06.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\stonesolid\\run\\fst_player_stonesolid_run_06.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitConcrete"
+      ]
+    },
+    "sound\\fx\\fst\\player\\stonesolid\\sprint\\fst_player_stonesolid_sprint_01.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\stonesolid\\sprint\\fst_player_stonesolid_sprint_01.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitConcrete"
+      ]
+    },
+    "sound\\fx\\fst\\player\\stonesolid\\sprint\\fst_player_stonesolid_sprint_02.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\stonesolid\\sprint\\fst_player_stonesolid_sprint_02.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitConcrete"
+      ]
+    },
+    "sound\\fx\\fst\\player\\stonesolid\\sprint\\fst_player_stonesolid_sprint_03.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\stonesolid\\sprint\\fst_player_stonesolid_sprint_03.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitConcrete"
+      ]
+    },
+    "sound\\fx\\fst\\player\\stonesolid\\sprint\\fst_player_stonesolid_sprint_04.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\stonesolid\\sprint\\fst_player_stonesolid_sprint_04.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitConcrete"
+      ]
+    },
+    "sound\\fx\\fst\\player\\stonesolid\\sprint\\fst_player_stonesolid_sprint_05.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\stonesolid\\sprint\\fst_player_stonesolid_sprint_05.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitConcrete"
+      ]
+    },
+    "sound\\fx\\fst\\player\\stonesolid\\sprint\\fst_player_stonesolid_sprint_06.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\stonesolid\\sprint\\fst_player_stonesolid_sprint_06.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitConcrete"
+      ]
+    },
+    "sound\\fx\\fst\\player\\wood\\fst_player_wood_run_01.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\wood\\fst_player_wood_run_01.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitWood"
+      ]
+    },
+    "sound\\fx\\fst\\player\\wood\\fst_player_wood_run_02.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\wood\\fst_player_wood_run_02.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitWood"
+      ]
+    },
+    "sound\\fx\\fst\\player\\wood\\fst_player_wood_run_03.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\wood\\fst_player_wood_run_03.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitWood"
+      ]
+    },
+    "sound\\fx\\fst\\player\\wood\\fst_player_wood_run_04.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\wood\\fst_player_wood_run_04.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitWood"
+      ]
+    },
+    "sound\\fx\\fst\\player\\wood\\fst_player_wood_run_05.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\wood\\fst_player_wood_run_05.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitWood"
+      ]
+    },
+    "sound\\fx\\fst\\player\\wood\\fst_player_wood_run_06.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\wood\\fst_player_wood_run_06.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitWood"
+      ]
+    },
+    "sound\\fx\\fst\\player\\wood\\fst_player_wood_sprint_01.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\wood\\fst_player_wood_sprint_01.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitWood"
+      ]
+    },
+    "sound\\fx\\fst\\player\\wood\\fst_player_wood_sprint_02.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\wood\\fst_player_wood_sprint_02.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitWood"
+      ]
+    },
+    "sound\\fx\\fst\\player\\wood\\fst_player_wood_sprint_03.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\wood\\fst_player_wood_sprint_03.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitWood"
+      ]
+    },
+    "sound\\fx\\fst\\player\\wood\\fst_player_wood_sprint_04.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\wood\\fst_player_wood_sprint_04.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitWood"
+      ]
+    },
+    "sound\\fx\\fst\\player\\wood\\fst_player_wood_sprint_05.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\wood\\fst_player_wood_sprint_05.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitWood"
+      ]
+    },
+    "sound\\fx\\fst\\player\\wood\\fst_player_wood_sprint_06.xwm": {
+      "edid": "",
+      "files": [
+        "sound\\fx\\fst\\player\\wood\\fst_player_wood_sprint_06.xwm"
+      ],
+      "formID": "",
+      "plugin": "",
+      "roles": [
+        "hitWood"
+      ]
+    }
+  }
+}

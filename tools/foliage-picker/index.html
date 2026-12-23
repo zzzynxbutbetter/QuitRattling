@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quit Rattling foliage picker</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: flex; flex-direction: column; background: #16181a; color: #ddd; font: 14px system-ui, sans-serif; }
+  header { display: flex; gap: 8px; align-items: center; padding: 8px 12px; border-bottom: 1px solid #333; }
+  main { flex: 1; display: flex; min-height: 0; }
+  #side { width: 46%; max-width: 560px; display: flex; flex-direction: column; border-right: 1px solid #333; }
+  #filters { display: flex; gap: 6px; padding: 8px; flex-wrap: wrap; }
+  #list { flex: 1; overflow: auto; }
+  #detail { flex: 1; display: flex; flex-direction: column; min-width: 0; padding: 12px; gap: 10px; overflow: hidden auto; }
+  button, input, select { background: #23272a; color: #ddd; border: 1px solid #454a4f; border-radius: 4px; padding: 5px 9px; font: inherit; }
+  button { cursor: pointer; }
+  button.on { background: #2f6b45; border-color: #57b37a; }
+  button.no.on { background: #6b2f2f; border-color: #b35757; }
+  #search { flex: 1; min-width: 140px; }
+  .row { padding: 5px 10px; border-bottom: 1px solid #262a2d; cursor: pointer; display: flex; gap: 8px; }
+  .row.sel { background: #2b3a4a; }
+  .row .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dim { color: #8a9096; font-size: 12px; white-space: nowrap; }
+  .tag { font-size: 12px; color: #7fd6a0; white-space: nowrap; }
+  .line { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  canvas { width: 100%; min-width: 0; flex: 1; min-height: 320px; background: #202428; border-radius: 6px; touch-action: none; }
+  input[type=number] { width: 80px; }
+  #status { margin-left: auto; }
+  h2 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+  #grid { flex: 1; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; padding: 8px; align-content: start; }
+  .tile { border: 2px solid #2c3135; border-radius: 6px; padding: 4px; cursor: pointer; user-select: none; background: #202428; }
+  .tile.done { border-color: #57b37a; }
+  .tile.sel { outline: 2px solid #6ea8ff; }
+  .tile img { width: 100%; aspect-ratio: 1; display: block; }
+  .tile div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+  .tile .tag { min-height: 16px; }
+  #bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding: 8px 12px; border-bottom: 1px solid #333; }
+  [hidden] { display: none !important; }
+  main.sheet #side { width: 100%; max-width: none; border: 0; }
+  main.sheet #list, main.sheet #detail { display: none; }
+  main:not(.sheet) #grid { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <button id="tabMeshes">Plants</button>
+  <button id="tabSounds">Sounds</button>
+  <button id="viewGrid">Grid</button>
+  <button id="viewList">3D list</button>
+  <button id="undo" title="Ctrl+Z">Undo</button>
+  <span id="counts" class="dim"></span>
+  <span id="status" class="dim">Loading game data…</span>
+</header>
+<div id="bar"></div>
+<main>
+  <div id="side">
+    <div id="filters">
+      <input id="search" placeholder="Search (space = and, | = or)">
+      <select id="show"><option value="all">All</option><option value="todo">Not flagged</option><option value="yes">Flagged in</option><option value="no">Rejected</option></select>
+      <select id="sort"><option value="placed">Most placed</option><option value="name">Name</option></select>
+    </div>
+    <div id="list"></div>
+    <div id="grid"></div>
+  </div>
+  <div id="detail"></div>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...children) => {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+};
+// [id, label, key]
+const ROLES = [["rustleLight", "Rustle: low", "1"], ["rustleHeavy", "Rustle: high", "2"], ["leavesAbove", "Leaves above", "3"],
+               ["stickSnap", "Stick snap", "4"], ["hitConcrete", "Hit: concrete", "5"], ["hitMetal", "Hit: metal", "6"],
+               ["hitWood", "Hit: wood / trunk", "7"], ["gearLeather", "Gear: leather", "8"],
+               ["gearMetal", "Gear: metal", "9"], ["clothMove", "Cloth movement", "c"]];
+// A search is substrings joined by |.
+const SEARCHES = [["Foliage", "bush|foliage|leaf|leaves|plant|shrub|brush|grass|branch|twig|rustle"],
+                  ["Wood", "wood|tree|branch|trunk"], ["Concrete", "concrete|stone|brick|rock"], ["Metal hits", "phygenericmetal|phybodymetal|phymetal"],
+                  ["Gear: leather", "componentsleather|componentsrubber|wpnequipdown|itmgenericupx|itmgenericdown|phybodysmall|packlayer|npchumangetup|npchumanidlesit"],
+                  ["Gear: metal", "componentsgears|componentsmetallight|componentssprings|componentsscrews|genericmetalsmall|phychain|metalcantin|ammosmall|toolsmall|armormechanist_move|packlayer|pistol10mmreloada|pistol10mmreloadb|handmaderiflepipeareloadb|minigunreloadb"],
+                  ["All", ""]];
+// What one mesh does. Each preset sets all four, so a single key or click finishes a mesh.
+const PRESETS = [
+  { key: "1", label: "Low rustle", set: { density: "low", trunk: false, overhead: false, snap: false } },
+  { key: "2", label: "High rustle", set: { density: "high", trunk: false, overhead: false, snap: false } },
+  { key: "3", label: "Trunk", set: { density: "none", trunk: true, overhead: false, snap: false } },
+  { key: "4", label: "Trunk + leaves above", set: { density: "none", trunk: true, overhead: true, snap: false } },
+  { key: "5", label: "Stick snap", set: { density: "none", trunk: false, overhead: false, snap: true } },
+  { key: "0", label: "Nothing", set: { density: "none", trunk: false, overhead: false, snap: false } },
+];
+const BOX_KEYS = ["boxX", "boxY", "length", "width", "angle"];
+const shapeOf = (pick, item) => pick?.shape ?? (item.elongated ? "box" : "cylinder");
+const hasArea = pick => pick.density === "low" || pick.density === "high" || !!pick.overhead || !!pick.snap;
+const reviewed = pick => pick?.density !== undefined && pick.trunk !== undefined;
+const tags = pick => !pick ? "" : [pick.density === "low" && "low", pick.density === "high" && "HIGH", pick.trunk && "trunk",
+  pick.shape === "box" && "box", pick.overhead && "leaves↑", pick.snap && "snap", reviewed(pick) && pick.density === "none" && !pick.trunk && !pick.snap && "nothing",
+  pick.density !== undefined && !reviewed(pick) && "trunk?"].filter(Boolean).join(" ");
+
+// Picks saved by the first version of this page used use/density numbers and four roles.
+function migrate() {
+  for (const pick of Object.values(picks.meshes)) {
+    if (!("use" in pick) && typeof pick.density !== "number") continue;
+    if (pick.use === true) pick.density = pick.density > 0.5 ? "high" : "low";
+    else if (pick.use === false) pick.density = "none";
+    else delete pick.density;
+    if (/stick snap/i.test(pick.note || "")) pick.snap = true;
+    delete pick.use;
+  }
+  const renamed = { bushLight: "rustleLight", treeLight: "rustleLight", bushHeavy: "rustleHeavy", treeHeavy: "rustleHeavy" };
+  for (const pick of Object.values(picks.sounds)) if (pick.roles) pick.roles = [...new Set(pick.roles.map(r => renamed[r] || r))];
+}
+let catalog, picks, tab = "meshes", current = null, shown = [], view3d = false, brush = PRESETS[0];
+const searches = { meshes: "", sounds: SEARCHES[0][1] };
+
+function addBoxes() {
+  let added = 0;
+  for (const item of catalog.meshes) {
+    const pick = picks.meshes[item.model];
+    if (!pick || pick.shape || !hasArea(pick)) continue;
+    const byHand = pick.radius !== undefined && Math.abs(pick.radius - item.radius) > 1;
+    pick.shape = item.elongated && !byHand ? "box" : "cylinder";
+    if (pick.shape === "box") { Object.assign(pick, item.box); delete pick.radius; }
+    added++;
+  }
+  return added;
+}
+
+const keyOf = item => tab === "meshes" ? item.model : item.id;
+const pickOf = item => picks[tab][keyOf(item)];
+const soundName = s => s.edid || s.files[0].replace("sound\\fx\\", "");
+const nameOf = item => tab === "meshes" ? item.model.replace(/^.*?landscape\\/, "") : soundName(item);
+const stateOf = pick => {
+  if (tab === "meshes") return !reviewed(pick) ? "todo" : (pick.density !== "none" || pick.trunk || pick.snap ? "yes" : "no");
+  return !pick ? "todo" : (pick.use === false ? "no" : (pick.roles?.length ? "yes" : "todo"));
+};
+
+async function get(url) {
+  const response = await fetch(url);
+  const body = await response.json();
+  if (!response.ok) throw new Error(body.error);
+  return body;
+}
+
+let saveChain = Promise.resolve();
+function save() {
+  const body = JSON.stringify(picks);
+  saveChain = saveChain.then(async () => {
+    const response = await fetch("/api/picks", { method: "POST", headers: { "Content-Type": "application/json" }, body });
+    if (!response.ok) throw new Error(response.status);
+    $("status").textContent = "Saved to data/foliage_picks.json";
+  }).catch(e => $("status").textContent = "NOT SAVED: " + e.message + " (is the server still running?)");
+}
+
+const history = [];
+function remember() {
+  history.push(JSON.stringify(picks));
+  if (history.length > 100) history.shift();
+}
+
+function writePick(item, change) {
+  const info = tab === "meshes"
+    ? { forms: item.forms.map(f => `${f.plugin}|${f.formID}`) }
+    : { edid: item.edid, plugin: item.plugin, formID: item.formID, files: item.files };
+  const pick = { ...pickOf(item), ...info, ...change };
+  if (tab === "meshes") {
+    // Sizes ship with the pick so the plugin never has to open the mesh.
+    const rustles = pick.density === "low" || pick.density === "high";
+    const area = hasArea(pick), box = area && shapeOf(pick, item) === "box";
+    if (area) pick.shape = shapeOf(pick, item);
+    for (const key of BOX_KEYS) pick[key] = box ? pick[key] ?? item.box[key] : undefined;
+    pick.radius = area && !box ? pick.radius ?? item.radius : undefined;
+    pick.height = rustles || pick.overhead || pick.trunk ? pick.height ?? item.height : undefined;
+    pick.trunkRadius = pick.trunk ? pick.trunkRadius ?? item.trunkRadius : undefined;
+  }
+  const empty = tab === "meshes"
+    ? ["density", "trunk", "overhead", "snap", "shape", "note"].every(k => pick[k] === undefined)
+    : pick.use === undefined && !pick.roles?.length && !pick.note;
+  if (empty) delete picks[tab][keyOf(item)]; else picks[tab][keyOf(item)] = pick;
+}
+
+function changed() {
+  save();
+  view3d || tab === "sounds" ? renderRows() : renderTiles();
+  renderCounts();
+}
+
+function setPick(item, change) {
+  remember();
+  writePick(item, change);
+  changed();
+}
+
+function undo() {
+  if (!history.length) return;
+  picks = JSON.parse(history.pop());
+  changed();
+  if (current && (view3d || tab === "sounds")) select(current);
+}
+
+function renderCounts() {
+  const count = name => Object.values(picks[name]).filter(p => p.roles?.length).length;
+  const before = tab;
+  tab = "meshes";
+  const done = catalog.meshes.filter(m => reviewed(pickOf(m))).length;
+  tab = before;
+  $("counts").textContent = `${done} of ${catalog.meshes.length} plants flagged · ${count("sounds")} sounds picked`;
+}
+
+function matches(text, query) {
+  return query.toLowerCase().split(/\s+/).filter(Boolean).every(word => word.split("|").filter(Boolean).some(alt => text.includes(alt)));
+}
+
+function renderList() {
+  const query = $("search").value, show = $("show").value;
+  shown = catalog[tab].filter(item => {
+    if (show !== "all" && stateOf(pickOf(item)) !== show) return false;
+    const text = (tab === "meshes" ? item.model + " " + item.forms.map(f => f.edid).join(" ") : item.edid + " " + item.files.join(" ")).toLowerCase();
+    return matches(text, query);
+  });
+  if (tab === "meshes" && $("sort").value === "placed") shown.sort((a, b) => (b.placed + b.grouped) - (a.placed + a.grouped));
+  else shown.sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
+  view3d || tab === "sounds" ? renderRows() : renderTiles();
+  renderBar();
+}
+
+const LIMIT = 800;
+function renderRows() {
+  const rows = shown.slice(0, LIMIT).map(item => {
+    const pick = pickOf(item), state = stateOf(pick);
+    const tag = tab === "meshes" ? tags(pick) : state === "no" ? "✕" : (pick?.roles || []).join(" ");
+    const meta = tab === "meshes" ? `${item.placed} + ${item.grouped}` : `${item.files.length > 1 ? item.files.length + " variants" : ""}${item.edid ? "" : " file only"}`;
+    const row = el("div", { className: "row" + (item === current ? " sel" : ""), title: tab === "meshes" ? item.model : item.files.join("\n") },
+      el("span", { className: "name", textContent: nameOf(item) }), el("span", { className: "tag", textContent: tag }), el("span", { className: "dim", textContent: meta }));
+    row.onclick = () => select(item);
+    return row;
+  });
+  if (shown.length > LIMIT) rows.push(el("div", { className: "row dim", textContent: `${shown.length - LIMIT} more; narrow the search.` }));
+  if (!shown.length) rows.push(el("div", { className: "row dim", textContent: "Nothing matches." }));
+  $("list").replaceChildren(...rows);
+}
+
+const player = new Audio();
+let variant = 0;
+function play(item, index) {
+  variant = ((index % item.files.length) + item.files.length) % item.files.length;
+  player.src = "/sound?p=" + encodeURIComponent(item.files[variant]);
+  player.play().catch(e => $("status").textContent = "Could not play: " + e.message);
+  document.querySelectorAll("[data-variant]").forEach(b => b.classList.toggle("on", +b.dataset.variant === variant));
+}
+
+function select(item) {
+  current = item;
+  renderRows();
+  document.querySelector(".row.sel")?.scrollIntoView({ block: "nearest" });
+  if (tab === "meshes") meshDetail(item); else soundDetail(item);
+}
+
+function step(delta) {
+  const index = Math.max(0, Math.min(shown.indexOf(current) + delta, shown.length - 1, LIMIT - 1));
+  return shown[index];
+}
+
+// In the 3D list a preset finishes the mesh and moves on to the next one.
+function applyPreset(preset) {
+  brush = preset;
+  if (view3d && current) {
+    const next = step(1);
+    setPick(current, preset.set);
+    select(next);
+  }
+  renderBar();
+}
+
+const same = (pick, set) => Object.entries(set).every(([k, v]) => pick?.[k] === v);
+let anchor = null, armed = false;
+
+function paint(item, range) {
+  remember();
+  if (range && anchor !== null && shown.includes(anchor)) {
+    const [from, to] = [shown.indexOf(anchor), shown.indexOf(item)].sort((a, b) => a - b);
+    shown.slice(from, to + 1).forEach(m => writePick(m, brush.set));
+  } else {
+    // Painting a tile that already matches clears it.
+    writePick(item, same(pickOf(item), brush.set) ? { density: undefined, trunk: undefined, overhead: undefined, snap: undefined } : brush.set);
+  }
+  anchor = item;
+  changed();
+}
+
+function renderBar() {
+  const bar = $("bar");
+  if (tab === "sounds") {
+    bar.replaceChildren(el("span", { className: "dim", textContent: "Search for:" }), ...SEARCHES.map(([label, query]) =>
+      toggle(label, $("search").value === query, () => { $("search").value = query; renderList(); })));
+    return;
+  }
+  const rest = shown.filter(m => !reviewed(pickOf(m)));
+  const all = el("button", { textContent: armed ? `Click again: ${brush.label} on ${rest.length}` : `Apply to all ${rest.length} unflagged shown`, disabled: !rest.length });
+  all.onclick = () => {
+    if (!armed) { armed = true; renderBar(); setTimeout(() => { armed = false; renderBar(); }, 4000); return; }
+    armed = false;
+    remember();
+    rest.forEach(m => writePick(m, brush.set));
+    changed();
+    renderBar();
+  };
+  bar.replaceChildren(...PRESETS.map(preset => toggle(`${preset.key}  ${preset.label}`, preset === brush, () => applyPreset(preset))), all,
+    el("span", { className: "dim", textContent: view3d ? "A number flags this mesh and moves on" : "Pick a brush, click tiles · Shift+click a range · right-click for 3D" }));
+}
+
+const tiles = new Map();
+function tile(item) {
+  if (!tiles.has(item.model)) {
+    const node = el("div", { className: "tile", title: item.model }, el("img", { alt: "" }),
+      el("div", { textContent: nameOf(item).replace(/^.*\\/, "").replace(".nif", "") }), el("div", { className: "tag" }),
+      el("div", { className: "dim", textContent: `${item.height} tall · ${item.placed + item.grouped} placed` }));
+    node.onclick = e => paint(item, e.shiftKey);
+    node.oncontextmenu = e => { e.preventDefault(); setView(true); select(item); };
+    node.item = item;
+    tiles.set(item.model, node);
+    observer.observe(node);
+  }
+  const node = tiles.get(item.model), pick = picks.meshes[item.model];
+  node.classList.toggle("done", reviewed(pick));
+  node.querySelector(".tag").textContent = tags(pick);
+  return node;
+}
+
+function renderTiles() {
+  const nodes = shown.map(tile);
+  if (nodes.length !== $("grid").children.length || nodes.some((n, i) => $("grid").children[i] !== n)) $("grid").replaceChildren(...nodes);
+  renderBar();
+}
+
+// Thumbnails are drawn one at a time, only for tiles that have scrolled into view.
+let thumbnails = Promise.resolve();
+const observer = new IntersectionObserver(entries => {
+  for (const { isIntersecting, target } of entries) {
+    if (!isIntersecting) continue;
+    observer.unobserve(target);
+    thumbnails = thumbnails.then(() => thumbnail(target)).catch(e => target.title = target.item.model + "\n" + e.message);
+  }
+}, { rootMargin: "300px" });
+
+function setView(list) {
+  view3d = list;
+  document.querySelector("main").classList.toggle("sheet", tab === "meshes" && !view3d);
+  $("viewGrid").classList.toggle("on", !view3d);
+  $("viewList").classList.toggle("on", view3d);
+  renderList();
+}
+
+function noteBox(item) {
+  const note = el("input", { placeholder: "Note", value: pickOf(item)?.note || "", style: "width:100%" });
+  note.onchange = () => setPick(item, { note: note.value || undefined });
+  return note;
+}
+
+function toggle(label, on, click, className = "") {
+  const button = el("button", { textContent: label, className: className + (on ? " on" : "") });
+  button.onclick = click;
+  return button;
+}
+
+function soundDetail(item) {
+  const pick = pickOf(item);
+  $("detail").replaceChildren(
+    el("h2", { textContent: soundName(item) }),
+    el("div", { className: "dim", textContent: item.formID ? `${item.plugin} ${item.formID}` : "No sound descriptor uses this file, so the plugin can't play it by form ID." }),
+    el("div", { className: "line" }, ...item.files.map((file, i) => {
+      const button = el("button", { textContent: "▶ " + file.split("\\").pop(), title: file });
+      button.dataset.variant = i;
+      button.onclick = () => play(item, i);
+      return button;
+    })),
+    el("div", { className: "line" }, ...ROLES.map(([role, label, key]) => toggle(`${key.toUpperCase()}  ${label}`, pick?.roles?.includes(role), () => toggleRole(item, role))),
+      toggle("N  Reject", pick?.use === false, () => reject(item), "no")),
+    noteBox(item),
+    el("div", { className: "dim", textContent: "↑ ↓ next sound · Space play next variant · 1–9 and C assign · N reject" }));
+}
+
+function toggleRole(item, role) {
+  const roles = new Set(pickOf(item)?.roles);
+  roles.has(role) ? roles.delete(role) : roles.add(role);
+  setPick(item, { roles: [...roles], use: undefined });
+  soundDetail(item);
+}
+
+function reject(item) {
+  const off = pickOf(item)?.use === false;
+  setPick(item, { use: off ? undefined : false, roles: [] });
+  soundDetail(item);
+}
+
+// ---- mesh preview -----------------------------------------------------------------------------
+
+const canvas = el("canvas");
+const gl = canvas.getContext("webgl2", { antialias: true, preserveDrawingBuffer: true });
+function shader(type, source) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, source);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  return s;
+}
+const program = gl.createProgram();
+gl.attachShader(program, shader(gl.VERTEX_SHADER, `#version 300 es
+in vec3 position; in vec2 uv; uniform mat4 matrix; out vec2 v_uv; out vec3 v_pos;
+void main() { v_uv = uv; v_pos = position; gl_Position = matrix * vec4(position, 1); }`));
+gl.attachShader(program, shader(gl.FRAGMENT_SHADER, `#version 300 es
+precision mediump float; in vec2 v_uv; in vec3 v_pos; uniform sampler2D map; uniform vec4 flatColor; out vec4 color;
+void main() {
+  if (flatColor.a > 0.0) { color = flatColor; return; }
+  vec4 t = texture(map, v_uv);
+  if (t.a < 0.35) discard;
+  vec3 n = normalize(cross(dFdx(v_pos), dFdy(v_pos)));
+  color = vec4(t.rgb * (0.65 + 0.55 * abs(dot(n, normalize(vec3(0.4, -0.5, 0.75))))), 1);
+}`));
+gl.linkProgram(program);
+gl.useProgram(program);
+const loc = { position: gl.getAttribLocation(program, "position"), uv: gl.getAttribLocation(program, "uv"),
+              matrix: gl.getUniformLocation(program, "matrix"), flatColor: gl.getUniformLocation(program, "flatColor") };
+
+const textures = new Map();
+function texture(path) {
+  if (!textures.has(path)) {
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([140, 140, 120, 255]));
+    textures.set(path, tex);
+    if (path) {
+      const image = new Image();
+      image.onload = () => {
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        draw();
+        done();
+      };
+      image.onerror = () => done();
+      let done;
+      tex.ready = new Promise(resolve => done = resolve);
+      image.src = "/texture?p=" + encodeURIComponent(path);
+    }
+  }
+  return textures.get(path);
+}
+
+let scene = null, view = { yaw: 0.6, pitch: 0.15, zoom: 1 };
+
+function buffer(data, target = gl.ARRAY_BUFFER) {
+  const b = gl.createBuffer();
+  gl.bindBuffer(target, b);
+  gl.bufferData(target, data, gl.STATIC_DRAW);
+  return b;
+}
+
+function loadScene(shapes) {
+  scene?.shapes.forEach(s => [s.positions, s.uvs, s.indices].forEach(b => gl.deleteBuffer(b)));
+  const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
+  for (const s of shapes) s.positions.forEach((v, i) => { min[i % 3] = Math.min(min[i % 3], v); max[i % 3] = Math.max(max[i % 3], v); });
+  scene = { min, max, shapes: shapes.map(s => ({
+    count: s.indices.length, texture: s.texture,
+    positions: buffer(new Float32Array(s.positions)), uvs: buffer(new Float32Array(s.uvs)),
+    indices: buffer(new Uint16Array(s.indices), gl.ELEMENT_ARRAY_BUFFER) })) };
+}
+
+// Lines: the tagged cylinder, the ground, and a player-height figure beside it (game units).
+function trunkGuide(radius, height) {
+  const lines = [];
+  const top = Math.min(height, 128);
+  for (let i = 0; i < 24; i++) {
+    const a = i / 24 * 2 * Math.PI, b = (i + 1) / 24 * 2 * Math.PI;
+    for (const z of [0, top]) lines.push(radius * Math.cos(a), radius * Math.sin(a), z, radius * Math.cos(b), radius * Math.sin(b), z);
+    if (i % 4 === 0) lines.push(radius * Math.cos(a), radius * Math.sin(a), 0, radius * Math.cos(a), radius * Math.sin(a), top);
+  }
+  return new Float32Array(lines);
+}
+
+const boxCorners = b => {
+  const c = Math.cos(b.angle * Math.PI / 180), s = Math.sin(b.angle * Math.PI / 180);
+  return [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([i, j]) =>
+    [b.boxX + i * b.length / 2 * c - j * b.width / 2 * s, b.boxY + i * b.length / 2 * s + j * b.width / 2 * c]);
+};
+const reachOf = shape => shape.kind === "box" ? Math.max(...boxCorners(shape).map(p => Math.hypot(...p))) : shape.radius;
+
+function guides(shape, yaw) {
+  const { height } = shape, radius = reachOf(shape);
+  const lines = [];
+  if (shape.kind === "box") {
+    boxCorners(shape).forEach(([ax, ay], i, all) => {
+      const [bx, by] = all[(i + 1) % 4];
+      lines.push(ax, ay, 0, bx, by, 0, ax, ay, height, bx, by, height, ax, ay, 0, ax, ay, height);
+    });
+  } else {
+    const ring = z => { for (let i = 0; i < 48; i++) for (const a of [i, i + 1]) lines.push(radius * Math.cos(a / 48 * 2 * Math.PI), radius * Math.sin(a / 48 * 2 * Math.PI), z); };
+    ring(0); ring(height);
+    for (let i = 0; i < 8; i++) { const a = i / 8 * 2 * Math.PI; lines.push(radius * Math.cos(a), radius * Math.sin(a), 0, radius * Math.cos(a), radius * Math.sin(a), height); }
+  }
+  // The figure turns with the camera so it never goes edge-on.
+  const x = radius + 40, c = Math.cos(yaw), s = Math.sin(yaw);
+  const seg = (ax, az, bx, bz) => lines.push(ax * c, ax * s, az, bx * c, bx * s, bz);
+  seg(x - 18, 0, x, 58); seg(x + 18, 0, x, 58); seg(x, 58, x, 100); seg(x - 22, 70, x, 94); seg(x + 22, 70, x, 94);
+  seg(x - 9, 100, x + 9, 100); seg(x + 9, 100, x + 9, 120); seg(x + 9, 120, x - 9, 120); seg(x - 9, 120, x - 9, 100);
+  return new Float32Array(lines);
+}
+
+let shape = { radius: 0, height: 0, trunkRadius: 0 };
+function draw() {
+  if (!scene || !canvas.isConnected) return;
+  render(scene, view, canvas.clientWidth, canvas.clientHeight, shape);
+}
+
+function render(scene, view, width, height, shape) {
+  if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
+  gl.viewport(0, 0, width, height);
+  gl.clearColor(0.125, 0.14, 0.155, 1);
+  gl.enable(gl.DEPTH_TEST);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  const center = [0, 1, 2].map(i => (scene.min[i] + scene.max[i]) / 2);
+  const size = Math.max(shape ? 120 : 20, Math.hypot(...[0, 1, 2].map(i => scene.max[i] - scene.min[i])));
+  // Orthographic, so the guides keep their true shape and size from every angle.
+  // Wide enough that the figure beside a broad cylinder stays in frame.
+  const fit = shape ? Math.max(size * 0.63, (reachOf(shape) + 70) * height / width) : size * 0.52;
+  const halfHeight = fit * view.zoom, halfWidth = halfHeight * width / height;
+  const depth = size * 4 + (shape ? 2 * reachOf(shape) + 200 : 0);
+  const [cy, sy, cp, sp] = [Math.cos(view.yaw), Math.sin(view.yaw), Math.cos(view.pitch), Math.sin(view.pitch)];
+  const right = [cy, sy, 0], up = [-sy * sp, cy * sp, cp], forward = [-sy * cp, cy * cp, -sp];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  // clip = projection * view, column-major
+  const matrix = [];
+  for (let i = 0; i < 3; i++) matrix.push(right[i] / halfWidth, up[i] / halfHeight, forward[i] / depth, 0);
+  matrix.push(-dot(right, center) / halfWidth, -dot(up, center) / halfHeight, -dot(forward, center) / depth, 1);
+  gl.uniformMatrix4fv(loc.matrix, false, matrix);
+  gl.uniform4f(loc.flatColor, 0, 0, 0, 0);
+  for (const s of scene.shapes) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, s.positions);
+    gl.enableVertexAttribArray(loc.position);
+    gl.vertexAttribPointer(loc.position, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, s.uvs);
+    gl.enableVertexAttribArray(loc.uv);
+    gl.vertexAttribPointer(loc.uv, 2, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, s.indices);
+    gl.bindTexture(gl.TEXTURE_2D, texture(s.texture));
+    gl.drawElements(gl.TRIANGLES, s.count, gl.UNSIGNED_SHORT, 0);
+  }
+  if (!shape) return;
+  const lineSet = (lines, r, g, b) => {
+    const lineBuffer = buffer(lines);
+    gl.vertexAttribPointer(loc.position, 3, gl.FLOAT, false, 0, 0);
+    gl.disableVertexAttribArray(loc.uv);
+    gl.uniform4f(loc.flatColor, r, g, b, 1);
+    gl.drawArrays(gl.LINES, 0, lines.length / 3);
+    gl.deleteBuffer(lineBuffer);
+  };
+  lineSet(guides(shape, view.yaw), 0.95, 0.75, 0.25);
+  if (shape.trunk) lineSet(trunkGuide(shape.trunkRadius, shape.height), 0.95, 0.3, 0.25);
+}
+
+async function thumbnail(node) {
+  const shapes = await get("/api/mesh?p=" + encodeURIComponent(node.item.model));
+  const previous = scene;
+  scene = null;                       // keep the 3D view's buffers alive while loading this one
+  loadScene(shapes);
+  const own = scene;
+  scene = previous;
+  await Promise.all(own.shapes.map(s => texture(s.texture).ready));
+  render(own, { yaw: 0.6, pitch: 0.15, zoom: 1 }, 220, 220, null);
+  node.querySelector("img").src = canvas.toDataURL();
+  own.shapes.forEach(s => [s.positions, s.uvs, s.indices].forEach(b => gl.deleteBuffer(b)));
+  draw();
+}
+
+canvas.onpointerdown = e => canvas.setPointerCapture(e.pointerId);
+canvas.onpointermove = e => {
+  if (!canvas.hasPointerCapture(e.pointerId)) return;
+  view.yaw -= e.movementX * 0.01;
+  view.pitch = Math.max(-1.4, Math.min(1.4, view.pitch + e.movementY * 0.01));
+  draw();
+};
+canvas.onwheel = e => { e.preventDefault(); view.zoom = Math.max(0.2, Math.min(5, view.zoom * (e.deltaY > 0 ? 1.12 : 0.89))); draw(); };
+new ResizeObserver(draw).observe(canvas);
+
+const meshCache = new Map();
+async function meshDetail(item, keepView = false) {
+  const pick = pickOf(item);
+  const status = el("div", { className: "dim", textContent: "Loading mesh…" });
+  const kind = shapeOf(pick, item);
+  const field = (label, key) => {
+    const fallback = BOX_KEYS.includes(key) ? item.box[key] : item[key];
+    const signed = ["boxX", "boxY", "angle"].includes(key);
+    const input = el("input", { type: "number", step: 5, value: pick?.[key] ?? fallback, ...(signed ? {} : { min: 0 }) });
+    input.onchange = () => {
+      const value = input.value === "" ? undefined : +input.value;
+      shape[key] = value ?? fallback;
+      setPick(item, { [key]: value });
+      draw();
+    };
+    return el("label", {}, label + " ", input);
+  };
+  const change = set => { setPick(item, set); meshDetail(item, true); };
+  // Touching one flag fills in the others, so the mesh counts as reviewed.
+  const flags = { density: "none", trunk: false, overhead: false, snap: false, ...Object.fromEntries(Object.entries(pick || {}).filter(([, v]) => v !== undefined)) };
+  const one = (key, value) => ({ density: flags.density, trunk: flags.trunk, overhead: flags.overhead, snap: flags.snap, [key]: value });
+  const density = { none: "low", low: "high", high: "none" };
+  shape = { kind, trunk: !!pick?.trunk, radius: pick?.radius ?? item.radius, height: pick?.height ?? item.height,
+            trunkRadius: pick?.trunkRadius ?? item.trunkRadius,
+            ...Object.fromEntries(BOX_KEYS.map(k => [k, pick?.[k] ?? item.box[k]])) };
+  const buttons = el("div", { className: "line", id: "flags" },
+    toggle(`Q  Rustle: ${pick?.density ?? "?"}`, flags.density !== "none", () => change(one("density", density[flags.density]))),
+    toggle("W  Trunk hit", pick?.trunk, () => change(one("trunk", !flags.trunk))),
+    toggle("E  Leaves above", pick?.overhead, () => change(one("overhead", !flags.overhead))),
+    toggle("R  Stick snap", pick?.snap, () => change(one("snap", !flags.snap))),
+    toggle(`T  Shape: ${kind}`, kind === "box", () => change({ shape: kind === "box" ? "cylinder" : "box" })));
+  $("detail").replaceChildren(
+    el("h2", { textContent: item.model }),
+    el("div", { className: "dim", textContent: item.forms.map(f => `${f.type} ${f.edid} (${f.plugin} ${f.formID})`).join(", ") + ` · placed ${item.placed}, grouped ${item.grouped}` }),
+    canvas, buttons,
+    el("div", { className: "line" }, ...(kind === "box"
+      ? [field("Length", "length"), field("Width", "width"), field("Angle", "angle"), field("Offset X", "boxX"), field("Offset Y", "boxY")]
+      : [field("Rustle radius", "radius")]), field("Trunk radius", "trunkRadius"), field("Height", "height")),
+    noteBox(item), status,
+    el("div", { className: "dim", textContent: "Drag to turn, wheel to zoom. Yellow: rustle area (T switches box and cylinder). Red: trunk, when on. ↑ ↓ next" }));
+
+  if (!keepView) { view.zoom = 1; view.pitch = 0.15; }
+  try {
+    if (!meshCache.has(item.model)) meshCache.set(item.model, await get("/api/mesh?p=" + encodeURIComponent(item.model)));
+  } catch (e) {
+    if (current === item) { status.textContent = "Could not load this mesh: " + e.message; scene = null; gl.clear(gl.COLOR_BUFFER_BIT); }
+    return;
+  }
+  if (current !== item || tab !== "meshes") return;
+  const shapes = meshCache.get(item.model);
+  loadScene(shapes);
+  status.textContent = shapes.length ? "" : "This mesh has no drawable geometry.";
+  draw();
+}
+
+function switchTab(name) {
+  searches[tab] = $("search").value;
+  tab = name;
+  current = null;
+  $("search").value = searches[tab];
+  $("sort").hidden = tab !== "meshes";
+  $("tabMeshes").classList.toggle("on", tab === "meshes");
+  $("tabSounds").classList.toggle("on", tab === "sounds");
+  $("detail").replaceChildren(el("div", { className: "dim", textContent: "Pick something from the list." }));
+  setView(view3d);
+}
+
+document.addEventListener("keydown", e => {
+  if (!catalog || /INPUT|SELECT/.test(e.target.tagName)) return;
+  if ((e.ctrlKey || e.metaKey) && e.key === "z") { e.preventDefault(); undo(); return; }
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
+  const key = e.key.toLowerCase();
+  const preset = tab === "meshes" && PRESETS.find(p => p.key === key);
+  if (preset) return applyPreset(preset);
+  if (tab === "meshes" && !view3d) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault();
+    const next = step(e.key === "ArrowDown" ? 1 : -1);
+    if (next) { select(next); if (tab === "sounds") play(next, 0); }
+    return;
+  }
+  if (!current) return;
+  if (tab === "meshes") {
+    const button = $("flags")?.children["qwert".indexOf(key)];
+    if (key.length === 1) button?.click();
+  }
+  else if (key === "n") reject(current);
+  else if (e.key === " ") { e.preventDefault(); e.target.blur?.(); play(current, variant + 1); }
+  else { const role = ROLES.find(r => r[2] === key); if (role) toggleRole(current, role[0]); }
+});
+
+(async () => {
+  try {
+    [catalog, picks] = await Promise.all([get("/api/catalog"), get("/api/picks")]);
+  } catch (e) {
+    $("status").textContent = "Could not load: " + e.message;
+    return;
+  }
+  picks.meshes ??= {};
+  picks.sounds ??= {};
+  migrate();
+  $("viewGrid").onclick = () => { if (tab !== "meshes") switchTab("meshes"); setView(false); };
+  $("viewList").onclick = () => { if (tab !== "meshes") switchTab("meshes"); setView(true); if (current) select(current); };
+  $("undo").onclick = undo;
+  if (addBoxes()) save();
+  $("tabMeshes").onclick = () => switchTab("meshes");
+  $("tabSounds").onclick = () => switchTab("sounds");
+  $("search").oninput = renderList;
+  $("show").onchange = renderList;
+  $("sort").onchange = renderList;
+  $("status").textContent = "";
+  renderCounts();
+  switchTab("meshes");
+})();
+</script>
+</body>
+</html>

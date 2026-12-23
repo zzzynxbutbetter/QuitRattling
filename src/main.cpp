@@ -1,11 +1,63 @@
+#include "Actors.h"
+#include "Foliage.h"
+#include "Settings.h"
+#include "Sounds.h"
+
 namespace
 {
+	// Slot of Actor::Update in the player's vtable, checked against the 1.10.163 executable.
+	constexpr std::size_t kUpdateSlot = 0xCF;
+
+	using Update_t = void(RE::PlayerCharacter*, float);
+	REL::Relocation<Update_t> originalUpdate;
+
+	void PlayerUpdate(RE::PlayerCharacter* a_player, float a_delta)
+	{
+		originalUpdate(a_player, a_delta);
+		Actors::Update(a_delta);
+	}
+
+	void OnMessage(F4SE::MessagingInterface::Message* a_message)
+	{
+		switch (a_message->type) {
+		case F4SE::MessagingInterface::kGameDataReady:
+			{
+				// Sent twice: data is true once the forms exist.
+				static bool installed = false;
+				if (!a_message->data || installed) {
+					return;
+				}
+				installed = true;
+				Settings::Load();
+				const auto sounds = Sounds::Load();
+				const auto meshes = Foliage::Load();
+				REX::INFO("{} sounds, {} plant meshes", sounds, meshes);
+				if (sounds == 0) {
+					REX::WARN("QuitRattling.esl is not enabled; nothing to play");
+					return;
+				}
+				REL::Relocation<std::uintptr_t> vtable{ RE::VTABLE::PlayerCharacter[0] };
+				originalUpdate = vtable.write_vfunc(kUpdateSlot, PlayerUpdate);
+				REX::INFO("Player update hooked");
+				break;
+			}
+		case F4SE::MessagingInterface::kPreLoadGame:
+		case F4SE::MessagingInterface::kNewGame:
+			Actors::Reset();
+			Foliage::Reset();
+			break;
+		default:
+			break;
+		}
+	}
+
 	bool InitPlugin(const F4SE::LoadInterface* a_f4se)
 	{
 		static std::once_flag once;
 		std::call_once(once, [&]() {
 			F4SE::Init(a_f4se);
 			REX::INFO("Loaded on runtime {}", a_f4se->RuntimeVersion().string());
+			F4SE::GetMessagingInterface()->RegisterListener(OnMessage);
 		});
 
 		return true;

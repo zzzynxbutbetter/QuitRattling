@@ -1,20 +1,19 @@
 # KnownGaps
 
-The plugin loads and logs, nothing else. It has not been launched in game.
+Sound playback, cloth and gear, wall bumps and foliage are built. **None of it has been run in game.**
 
 ## Phases
 
-1. **SoundPlayback:** play a vanilla descriptor on any actor with volume control, plus settings and
-   debug logging.
-2. **GearShuffle** for the player (move, jump, land, crouch, turn), then lean.
-3. **ImpactSlide.**
-4. **FoliageRustle:** reference types and precombines first, then the mesh list and overlap.
-5. **NPCNoise:** audible sounds, then detection events and PANPC.
+1. SoundPlayback (built).
+2. GearShuffle (built; lean missing).
+3. ImpactSlide (wall bumps built; stops and slides missing).
+4. FoliageRustle (built; precombine question open).
+5. **NPCNoise:** NPCs already make the sounds; detection events and PANPC are not built.
 6. **Outside testing** on NG/AE.
 
 ## Not yet built
 
-Settings (`TunableRegistry` and F4SE Menu Framework) and a debug overlay, both to be ported from
+In-game settings menu (only `QuitRattling.ini`) and a debug overlay, both to be ported from
 GunsAreHeavy.
 
 ## Risks

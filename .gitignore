@@ -8,3 +8,4 @@ vsxmake*/
 compile_commands.json
 *.log
 *.zip
+__pycache__/

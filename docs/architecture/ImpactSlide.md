@@ -1,7 +1,19 @@
-# ImpactSlide (planned)
+# ImpactSlide (wall bumps built, untested in game; stops and slides planned)
 
-- **Wall bump:** forward speed lost on contact, from the character controller.
+- **Wall bump (player only):** recent speed drops by more than half and a ray from the actor, along the
+  last movement direction, hits within 42 units at chest or hip height. A deliberate stop right in
+  front of a wall can also trigger it (**verify**, tune reach and ratio).
+- **Hit sound by what was hit:** concrete, metal and wood differ. Tree trunks use the wood sounds.
+  Walls go by the hit shape's collision material (`bhkUtilFunctions::GetMaterialForShape`, as
+  `TES::GetMaterialType` uses it), matched by material name; soft ground and flesh are silent, unknown
+  hard materials count as concrete. Trunks come from the mesh flags in FoliageRustle.
+- **Intensity follows impact speed:** the speed lost picks a tier (walk, run, sprint; or L, H for the
+  physics sounds) and scales volume within it. Concrete and wood picks are footstep run and sprint
+  samples, so the walk tier takes the same set's walk samples (not yet judged by ear).
 - **Abrupt stop / direction change:** foot scuff chosen by surface material, like vanilla footsteps.
   GunsAreHeavy's `RaycastUtils` is the reference for surface and obstacle probes.
 - **Sources:** walk-stop descriptors and per-surface jump-down footsteps at low volume. No vanilla
   player slide sounds were found, so convincing slides may need new or edited audio.
+
+The ray setup is GunsAreHeavy's `RaycastUtils`. The material and collision-filter functions have
+1.10.163 IDs only, so wall bumps are off on NG/AE.
