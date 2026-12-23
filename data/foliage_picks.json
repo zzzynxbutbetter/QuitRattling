@@ -6021,6 +6021,40 @@
     }
   },
   "sounds": {
+    "Fallout4.esm|020736": {
+      "edid": "WPNHandmadeRiflePipeAReloadMagIn",
+      "files": [
+        "sound\\fx\\wpn\\handmade\\riflepipea\\reload\\wpn_handmade_riflepipea_reload_magin_01.wav"
+      ],
+      "formID": "020736",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "gearMetal"
+      ]
+    },
+    "Fallout4.esm|0209F5": {
+      "edid": "WPNHandmadePistolRevolverAMagIn",
+      "files": [
+        "sound\\fx\\wpn\\handmade\\pistolrevolvera\\reload\\wpn_handmade_pistolrevolvera_reload_magin_01.wav"
+      ],
+      "formID": "0209F5",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "gearMetal"
+      ]
+    },
+    "Fallout4.esm|021B98": {
+      "edid": "WPNPistol10mmReloadC",
+      "files": [
+        "sound\\fx\\wpn\\pistol10mm\\reload\\wpn_pistol10mm_reload_boltopen_02.wav",
+        "sound\\fx\\wpn\\pistol10mm\\reload\\wpn_pistol10mm_reload_boltopen_01.wav"
+      ],
+      "formID": "021B98",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "gearMetal"
+      ]
+    },
     "Fallout4.esm|03491E": {
       "edid": "ITMGenericClothingUpX",
       "files": [
@@ -6147,6 +6181,17 @@
         "rustleHeavy"
       ]
     },
+    "Fallout4.esm|05A29E": {
+      "edid": "WPNRifleHuntingAReloadMagIn",
+      "files": [
+        "sound\\fx\\wpn\\riflehuntinga\\reload\\wpn_riflehuntinga_reload_magin_01.wav"
+      ],
+      "formID": "05A29E",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "gearMetal"
+      ]
+    },
     "Fallout4.esm|05CEF5": {
       "edid": "PHYGenericMetalMediumH",
       "files": [
@@ -6212,6 +6257,28 @@
         "hitMetal"
       ]
     },
+    "Fallout4.esm|0B8117": {
+      "edid": "WPNShotgunCombatReloadBoltOpen",
+      "files": [
+        "sound\\fx\\wpn\\shotguncombat\\reload\\wpn_shotguncombat_reload_boltopen_01.wav"
+      ],
+      "formID": "0B8117",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "gearMetal"
+      ]
+    },
+    "Fallout4.esm|0BDAE9": {
+      "edid": "WPNHandmadePistolPipeAReloadMagIn",
+      "files": [
+        "sound\\fx\\wpn\\handmade\\pistolpipea\\reload\\wpn_handmade_pistolpipea_reload_magin_01.wav"
+      ],
+      "formID": "0BDAE9",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "gearMetal"
+      ]
+    },
     "Fallout4.esm|0C7D63": {
       "edid": "WPNPistol10mmReloadBoltOpen",
       "files": [
@@ -6224,12 +6291,56 @@
         "gearMetal"
       ]
     },
+    "Fallout4.esm|0C7D6F": {
+      "edid": "WPNHandmadePistolRevolverAReloadMagIn",
+      "files": [
+        "sound\\fx\\wpn\\handmade\\pistolrevolvera\\reload\\wpn_handmade_pistolrevolvera_reload_magin_01.wav"
+      ],
+      "formID": "0C7D6F",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "gearMetal"
+      ]
+    },
     "Fallout4.esm|0C7D72": {
       "edid": "WPNHandmadeRiflePipeAReloadB",
       "files": [
         "sound\\fx\\wpn\\handmade\\riflepipea\\reload\\wpn_handmade_riflepipea_reload_magin_01.wav"
       ],
       "formID": "0C7D72",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "gearMetal"
+      ]
+    },
+    "Fallout4.esm|0D152E": {
+      "edid": "WPNPistolFortyFourReloadBoltClose",
+      "files": [
+        "sound\\fx\\wpn\\pistolfortyfour\\reload\\wpn_pistolfortyfour_reload_boltclose_01.wav"
+      ],
+      "formID": "0D152E",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "gearMetal"
+      ]
+    },
+    "Fallout4.esm|0D1531": {
+      "edid": "WPNPistolFortyFourReloadMagIn",
+      "files": [
+        "sound\\fx\\wpn\\pistolfortyfour\\reload\\wpn_pistolfortyfour_reload_magin_01.wav"
+      ],
+      "formID": "0D1531",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "gearMetal"
+      ]
+    },
+    "Fallout4.esm|16D544": {
+      "edid": "WPNShotgunDoubleBarrelReloadBoltOpen",
+      "files": [
+        "sound\\fx\\wpn\\shotgundoublebarrel\\reload\\wpn_shotgundoublebarrel_reload_boltopen_01.wav"
+      ],
+      "formID": "16D544",
       "plugin": "Fallout4.esm",
       "roles": [
         "gearMetal"
@@ -6279,6 +6390,17 @@
         "leavesAbove"
       ]
     },
+    "Fallout4.esm|1A6E91": {
+      "edid": "WPNRifleSubmachineGunReloadBoltOpen",
+      "files": [
+        "sound\\fx\\wpn\\riflesubmachinegun\\reload\\wpn_riflesubmachinegun_reload_boltopen_01.wav"
+      ],
+      "formID": "1A6E91",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "gearMetal"
+      ]
+    },
     "Fallout4.esm|223D07": {
       "edid": "ITMFloraBloodLeafHarvest",
       "files": [
@@ -6289,6 +6411,17 @@
       "plugin": "Fallout4.esm",
       "roles": [
         "stickSnap"
+      ]
+    },
+    "Fallout4.esm|231FB2": {
+      "edid": "WPNHandmadePistolRevolverEquipUpFast",
+      "files": [
+        "sound\\fx\\wpn\\handmade\\pistolrevolvera\\wpn_handmade_revolverpipea_equipup_fast_01.wav"
+      ],
+      "formID": "231FB2",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "gearMetal"
       ]
     },
     "sound\\fx\\fst\\npc\\fst_npc_bushcollisiontest_sneak_01.xwm": {

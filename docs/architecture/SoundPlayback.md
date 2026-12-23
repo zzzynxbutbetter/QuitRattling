@@ -10,7 +10,8 @@
 
 `tools/build_plugin_data.py` writes `QuitRattling.esl` and the audio it names, under
 `Sound/FX/QuitRattling`. The files are levelled copies of the picked vanilla sounds: the originals
-differ by up to 20 dB and were too quiet to use as they are. One-shots are peak-levelled to -3 dB;
+differ by up to 20 dB and were too quiet to use as they are. One-shots lose their leading silence, so they land on the movement that
+triggered them, and are peak-levelled to -3 dB;
 rustles are built into loops (see FoliageRustle). The mod therefore ships audio derived from the game.
 
 Each role has two `SNDR` records. The player's takes category and output model from

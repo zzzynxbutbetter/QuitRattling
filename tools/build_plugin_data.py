@@ -125,6 +125,12 @@ def loop(clips, settings, seed):
     return PEAK * np.tanh(out / PEAK)  # soft limit
 
 
+def trim_start(clip):
+    """Drop the silence before a sound, so it lands on the movement that triggers it."""
+    first = np.nonzero(np.abs(clip) > 0.05 * np.abs(clip).max())[0][0]
+    return clip[max(first - RATE // 100, 0):]
+
+
 def write_wav(path, samples):
     with wave.open(str(path), "wb") as f:
         f.setnchannels(1)
@@ -147,7 +153,7 @@ def make_audio(out, archives, folder):
         elif name in LOOPS:
             made[name] = [loop(clips, LOOPS[name], seed) for seed in range(3)]
         else:
-            made[name] = [c * (PEAK / np.abs(c).max()) for c in clips]
+            made[name] = [trim_start(c) * (PEAK / np.abs(c).max()) for c in clips]
         for i, samples in enumerate(made[name]):
             write_wav(folder / f"{name}_{i}.wav", samples)
         made[name] = [f"{name}_{i}.wav" for i in range(len(made[name]))]
