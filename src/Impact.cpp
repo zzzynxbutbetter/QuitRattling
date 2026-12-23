@@ -112,7 +112,7 @@ namespace Impact
 	void Update(RE::Actor& a_actor, Actors::State& a_state)
 	{
 		// A bump is coming to a halt from speed with something solid right ahead.
-		if (!REX::FModule::IsRuntimeOG() || a_state.hitCooldown > 0.0F || a_state.inAir || Settings::values.impact <= 0.0F ||
+		if (!REX::FModule::IsRuntimeOG() || a_state.hitCooldown > 0.0F || a_state.inAir || !Settings::values.impactOn ||
 			a_state.peakSpeed < kMinimumSpeed || a_state.slowTime < Actors::State::kStopTime) {
 			return;
 		}
@@ -148,7 +148,7 @@ namespace Impact
 			sound = std::array{ Sound::kHitConcreteWalk, Sound::kHitConcreteRun, Sound::kHitConcreteSprint }[tier];
 			break;
 		}
-		if (Settings::values.debug > 0) {
+		if (Settings::values.debug) {
 			REX::INFO("Bump at {:.0f} units/s into {}, {:.0f} units away", speed, hit.material, hit.distance);
 		}
 		Sounds::Play(sound, a_actor, std::clamp(speed / 450.0F, 0.5F, 1.0F) * Settings::values.impact);

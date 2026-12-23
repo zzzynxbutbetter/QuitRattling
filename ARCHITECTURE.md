@@ -28,5 +28,6 @@ short comments describing *what*/*how*; the *why* lives in **one small file per 
 |---|---|
 | [GearShuffle](docs/architecture/GearShuffle.md) | Worn-gear noise on move, turn, jump, land, crouch, lean |
 | [FoliageRustle](docs/architecture/FoliageRustle.md) | Bush and tree overlap rustle |
+| [Menu](docs/architecture/Menu.md) | F4SE Menu Framework settings page |
 | [NPCNoise](docs/architecture/NPCNoise.md) | NPC sounds, detection events, PANPC compatibility |
 | [ImpactSlide](docs/architecture/ImpactSlide.md) | Wall bumps, abrupt stops, foot scuffs and slides |

@@ -27,6 +27,7 @@ namespace Actors
 		float turned = 0.0F;
 		float turnCooldown = 0.0F;
 		float stride = 0.0F;
+		float strideScale = 1.0F;  // how long the current stride is, redrawn for each
 		float gearRefresh = 0.0F;
 		float metal = 0.0F;  // worn weight of metal armor
 		bool  clothUp = false;

@@ -106,7 +106,7 @@ namespace Actors
 		UpdateActor(*player, a_delta);
 
 		const auto processes = RE::ProcessLists::GetSingleton();
-		if (!processes || Settings::values.npc <= 0.0F) {
+		if (!processes || !Settings::values.npcOn) {
 			return;
 		}
 		const auto origin = player->GetPosition();

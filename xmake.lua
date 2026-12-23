@@ -31,5 +31,6 @@ target(plugin_name)
     -- add src files
     add_files("src/**.cpp")
     add_headerfiles("src/**.h")
-    add_includedirs("src")
+    add_includedirs("src", "extern/F4SEMenuFramework")
+    add_defines("_SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING")  -- from the menu SDK header
     set_pcxxheader("src/pch.h")

@@ -35,9 +35,12 @@ LOOP_SECONDS = 9
 LOOP_VARIANTS = 6
 STRETCH = 0.14  # each piece plays up to this much faster or slower, which shifts its pitch with it
 # Looping roles, and the seconds between the overlapping pieces that make them.
-# For each: seconds between pieces, level (dB RMS), the share of a piece faded at each end, and the
-# frequency below which it is cut, which removes the footfall thud under the leaves.
-LOOPS = {"RustleLight": (0.18, -28, 0.45, 350), "RustleHeavy": (0.13, -21, 0.4, 180)}
+# For each: grain length in seconds, level (dB RMS), and the frequency below which it is cut, which
+# removes the footfall thud under the leaves.
+LOOPS = {"RustleLight": (0.18, -28, 350), "RustleHeavy": (0.13, -21, 180)}
+GRAIN_OVERLAP = 6  # grains sounding at once
+# One-shots with few files are also written played slower and faster.
+SPEEDS = {"ClothUp": (0.93, 1.0, 1.08), "ClothDown": (0.93, 1.0, 1.08)}
 
 # Order fixes each record's form ID and must match the Sound enum in src/Sounds.h.
 SOUNDS = ["ClothUp", "ClothDown", "GearMetal", "RustleLight", "RustleHeavy", "LeavesAbove",
@@ -106,27 +109,41 @@ def resample(samples, speed):
     return np.interp(np.arange(0, len(samples) - 1, speed), np.arange(len(samples)), samples)
 
 
+def envelope(samples, seconds):
+    size = int(RATE * seconds)
+    return np.sqrt(np.convolve(samples ** 2, np.ones(size) / size, "same"))
+
+
+def material(clip, cutoff):
+    """The sustained part of a clip with its hits evened out, and where a grain may start."""
+    clip = high_pass(clip, cutoff)
+    level = envelope(clip, 0.03)
+    top = level.max()
+    return clip / (level + 0.1 * top) ** 0.75, np.nonzero(level > 0.2 * top)[0]
+
+
 def loop(clips, settings, seed):
-    """A seamless loop: the clips, faded at both ends, overlapped around a circle."""
-    hop, level, faded, cutoff = settings
+    """A seamless, even rustle: many short, overlapping grains of the clips laid around a circle, so
+    that no single clip is heard as an event of its own."""
+    length, level, cutoff = settings
     random = np.random.default_rng(seed)
+    sources = [material(clip, cutoff) for clip in clips]
     out = np.zeros(RATE * LOOP_SECONDS)
-    pieces = []
-    for clip in clips:
-        loud = np.nonzero(np.abs(clip) > 0.05 * np.abs(clip).max())[0]
-        piece = high_pass(clip[loud[0]:loud[-1] + 1], cutoff)
-        fade = int(len(piece) * faded)
-        window = np.ones(len(piece))
-        window[:fade] = np.sin(np.linspace(0, np.pi / 2, fade)) ** 2
-        window[len(piece) - fade:] = window[:fade][::-1]
-        pieces.append(piece * window / np.sqrt(np.mean(piece ** 2)))
-    position, order = 0, []
-    while position < len(out):
-        if not order:
-            order = list(random.permutation(len(pieces)))
-        piece = resample(pieces[order.pop()], random.uniform(1 - STRETCH, 1 + STRETCH))
-        np.add.at(out, (position + np.arange(len(piece))) % len(out), piece * random.uniform(0.6, 1.0))
-        position += int(RATE * hop * random.uniform(0.7, 1.3))
+    size = int(RATE * length)
+    window = np.hanning(size)
+    for position in range(0, len(out), size // GRAIN_OVERLAP):
+        clip, starts = sources[random.integers(len(sources))]
+        speed = random.uniform(1 - STRETCH, 1 + STRETCH)
+        start = random.choice(starts)
+        grain = resample(clip[start:start + int(size * speed) + 2], speed)[:size]
+        grain = np.pad(grain, (0, size - len(grain)))
+        jitter = position + random.integers(size // GRAIN_OVERLAP)
+        np.add.at(out, (jitter + np.arange(size)) % len(out), grain * window * random.uniform(0.7, 1.0))
+    # A slow swell, a few dB either way, like brushing through more and less of it.
+    points = 2 * LOOP_SECONDS
+    swell = np.interp(np.arange(len(out)) * points / len(out), np.arange(points + 1),
+                      np.resize(random.uniform(-3, 3, points), points + 1))
+    out *= 10 ** (swell / 20)
     out *= 10 ** (level / 20) / np.sqrt(np.mean(out ** 2))
     return PEAK * np.tanh(out / PEAK)  # soft limit
 
@@ -159,7 +176,8 @@ def make_audio(out, archives, folder):
         elif name in LOOPS:
             made[name] = [loop(clips, LOOPS[name], seed) for seed in range(LOOP_VARIANTS)]
         else:
-            made[name] = [trim_start(c) * (PEAK / np.abs(c).max()) for c in clips]
+            made[name] = [resample(trim_start(c), speed) * (PEAK / np.abs(c).max())
+                          for c in clips for speed in SPEEDS.get(name, (1.0,))]
         for i, samples in enumerate(made[name]):
             write_wav(folder / f"{name}_{i}.wav", samples)
         made[name] = [f"{name}_{i}.wav" for i in range(len(made[name]))]

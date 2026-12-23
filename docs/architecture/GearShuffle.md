@@ -22,7 +22,9 @@ reading of it is from memory, not measured, and the numbers need tuning in game.
   with the square of the rate above it, so slow aiming stays nearly silent. The rate is smoothed, so a
   jerky mouse frame doesn't count.
 - **Traversal:** one rustle per two steps (every step was too busy), landing between footsteps and
-  quieter than them. Volume follows speed. Starting and stopping add one settle.
+  quieter than them. Spacing, strength, pitch and
+  the choice of up or down are random each time, as an exact beat stands out. Cloth files are also
+  written at three speeds. Volume follows speed. Starting and stopping add one settle.
 - **Stance:** crouch and lean play `Up` on rising or leaning out, `Down` on lowering or returning.
 - **Variation:** few files, so jitter pitch and volume and never repeat the last file.
 - **Gear layer:** metal rattle on top for metal armor; other armor adds nothing. Heavier gear is louder

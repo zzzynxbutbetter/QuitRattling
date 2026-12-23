@@ -13,8 +13,7 @@ Sound playback, cloth and gear, wall bumps and foliage are built. **None of it h
 
 ## Not yet built
 
-In-game settings menu (only `QuitRattling.ini`) and a debug overlay, both to be ported from
-GunsAreHeavy.
+A debug overlay, to be ported from GunsAreHeavy.
 
 ## Risks
 

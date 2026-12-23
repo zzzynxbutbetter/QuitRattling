@@ -42,6 +42,7 @@ Close Fallout 4 first. The build installs to `$XSE_FO4_MODS_PATH/QuitRattling/F4
 src/
   main.cpp        — F4SE entry, messages, player update hook
   Settings        — QuitRattling.ini
+  Menu            — F4SE Menu Framework page
   Sounds          — the descriptors in QuitRattling.esl and playback
   Actors          — per-actor movement state; player and nearby NPCs each frame
   GearShuffle     — cloth movement and worn-gear rattle

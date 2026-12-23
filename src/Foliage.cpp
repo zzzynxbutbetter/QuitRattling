@@ -137,7 +137,7 @@ namespace Foliage
 				}
 				return RE::BSContainer::ForEachResult::kContinue;
 			});
-			if (Settings::values.debug > 0) {
+			if (Settings::values.debug) {
 				REX::DEBUG("Scan: {} references, {} listed plants", references, plants.size());
 			}
 		}
@@ -172,17 +172,25 @@ namespace Foliage
 
 		void Play(RE::Actor& a_actor, Sound a_sound, float a_volume)
 		{
-			Sounds::Play(a_sound, a_actor, Actors::Scale(a_actor, a_volume * Settings::values.foliage));
+			Sounds::Play(a_sound, a_actor, Actors::Scale(a_actor, a_volume));
+		}
+
+		void Leaves(RE::Actor& a_actor, float a_volume)
+		{
+			if (Settings::values.leavesOn) {
+				Play(a_actor, Sound::kLeavesAbove, a_volume * Settings::values.leaves);
+			}
 		}
 
 		void HitTrunk(RE::Actor& a_actor, Actors::State& a_state, const Plant& a_plant)
 		{
 			const auto speed = a_state.peakSpeed;
 			const auto sound = speed < 200.0F ? Sound::kHitWoodWalk : speed < 450.0F ? Sound::kHitWoodRun : Sound::kHitWoodSprint;
-			Sounds::Play(sound, a_actor,
-				Actors::Scale(a_actor, std::clamp(speed / 450.0F, 0.5F, 1.0F) * Settings::values.impact));
+			if (Settings::values.trunkOn) {
+				Play(a_actor, sound, std::clamp(speed / 450.0F, 0.5F, 1.0F) * Settings::values.trunk);
+			}
 			if (a_plant.mesh->overhead) {
-				Play(a_actor, Sound::kLeavesAbove, std::clamp(speed / 400.0F, 0.4F, 1.0F));
+				Leaves(a_actor, std::clamp(speed / 400.0F, 0.4F, 1.0F));
 			}
 			a_state.hitCooldown = 0.6F;
 		}
@@ -342,19 +350,19 @@ namespace Foliage
 				deepest = &plant;
 				depth = inside;
 			}
-			if (isNew && mesh.snap && a_state.speed > 40.0F && a_state.snapCooldown <= 0.0F) {
+			if (isNew && mesh.snap && Settings::values.snapOn && a_state.speed > 40.0F && a_state.snapCooldown <= 0.0F) {
 				a_state.snapCooldown = 1.0F;
-				Play(a_actor, Sound::kStickSnap, a_state.sneaking ? 0.6F : 1.0F);
+				Play(a_actor, Sound::kStickSnap, (a_state.sneaking ? 0.6F : 1.0F) * Settings::values.snap);
 			}
 			if (isNew && mesh.overhead && !mesh.trunk && a_state.speed > 60.0F) {
-				Play(a_actor, Sound::kLeavesAbove, 0.5F);
+				Leaves(a_actor, 0.5F);
 			}
 		}
 		a_state.touching = std::move(touching);
 
 		// The rustle lasts as long as the actor is moving inside a plant.
 		float volume = 0.0F;
-		if (deepest && a_state.speed > 25.0F) {
+		if (deepest && Settings::values.foliageOn && a_state.speed > 25.0F) {
 			// Silent at the rim, full from halfway in.
 			const auto edge = std::min(depth * 2.0F, 1.0F);
 			volume = std::clamp(a_state.speed / 400.0F, 0.3F, 1.0F) * edge * edge * (3.0F - 2.0F * edge) *

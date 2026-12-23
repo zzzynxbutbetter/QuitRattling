@@ -63,15 +63,18 @@ namespace GearShuffle
 
 		void Cloth(RE::Actor& a_actor, Sound a_sound, float a_volume)
 		{
+			if (!Settings::values.clothOn) {
+				return;
+			}
 			Sounds::Play(a_sound, a_actor,
-				Actors::Scale(a_actor, a_volume * Settings::values.cloth * Random(0.85F, 1.0F)), Random(0.95F, 1.05F));
+				Actors::Scale(a_actor, a_volume * Settings::values.cloth * Random(0.85F, 1.0F)), Random(0.92F, 1.08F));
 		}
 
 		// Heavier gear is louder and a little lower.
 		void Gear(RE::Actor& a_actor, const Actors::State& a_state, float a_volume)
 		{
 			const auto play = [&](Sound a_sound, float a_weight) {
-				if (a_weight > 0.0F) {
+				if (a_weight > 0.0F && Settings::values.gearOn) {
 					const auto heaviness = std::min(a_weight / 40.0F, 1.0F);
 					Sounds::Play(a_sound, a_actor,
 						Actors::Scale(a_actor, a_volume * Settings::values.gear * (0.6F + 0.4F * heaviness)),
@@ -151,12 +154,14 @@ namespace GearShuffle
 				a_state.stride = stride * 0.75F;
 			}
 			a_state.stride += a_state.moved;
-			if (a_state.stride >= stride) {
-				a_state.stride = std::fmod(a_state.stride, stride);
-				const auto volume = std::clamp(a_state.speed / 500.0F, 0.2F, 0.85F) * quiet;
+			const auto next = stride * a_state.strideScale;
+			if (a_state.stride >= next) {
+				a_state.stride = std::fmod(a_state.stride, next);
+				// Uneven spacing and strength: an exact beat stands out at once.
+				a_state.strideScale = Random(0.7F, 1.45F);
+				const auto volume = std::clamp(a_state.speed / 500.0F, 0.2F, 0.85F) * quiet * Random(0.55F, 1.15F);
 				a_state.turnCooldown = std::max(a_state.turnCooldown, kTurnAfterStep);
-				a_state.clothUp = !a_state.clothUp;
-				Cloth(a_actor, a_state.clothUp ? Sound::kClothUp : Sound::kClothDown, volume);
+				Cloth(a_actor, Random(0.0F, 1.0F) < 0.5F ? Sound::kClothUp : Sound::kClothDown, volume);
 				Gear(a_actor, a_state, volume);
 			}
 		} else if (a_state.moving) {

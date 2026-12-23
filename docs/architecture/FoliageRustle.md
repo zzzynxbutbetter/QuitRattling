@@ -3,15 +3,15 @@
 - **Two loops by mesh:** density `low` or `high` picks the light or heavy loop. It runs while the actor
   moves inside a plant, with volume eased from speed, overlap depth and sneaking, and fades out on
   stopping or leaving. Repeated one-shots sounded like separate events, not movement through leaves.
-- **Loop making:** the picked files, high-passed to drop the footfall thud, faded at both ends and
-  overlapped at random around a circle so there is no seam; six variants each. The light loop is
-  quieter, sparser and more faded than the heavy one. Settings are `LOOPS` in
-  `tools/build_plugin_data.py`.
-- **Variation:** each piece is resampled up to 14% faster or slower, and the playing loop's frequency
-  drifts by up to 7% (**verify** that it takes effect on a playing sound). Resampling shifts pitch and
-  length together and adds no artifacts. A time stretcher (Signalsmith Stretch was considered) would
-  only be needed to change one without the other, and tends to smear noisy sounds like leaves. The
-  plugin can't stretch at run time anyway: the game's audio engine plays the files.
+- **Loop making:** granular. Overlapping the clips whole was heard as one-shots in quick succession, so
+  each loop is built from short Hann-windowed grains, six sounding at once, taken from the sustained
+  parts of clips that are high-passed (no footfall thud) and have their hits evened out. Each grain is
+  resampled up to 14% faster or slower, and a slow swell of a few dB keeps it from being static. Six
+  9 s variants each; the light loop is quieter. Settings are `LOOPS` in `tools/build_plugin_data.py`.
+- **While playing:** the loop's frequency drifts by up to 7% (**verify** that it takes effect).
+  Resampling shifts pitch and length together and adds no artifacts; a time stretcher (Signalsmith
+  Stretch was considered) is only needed to change one without the other and tends to smear noisy
+  sounds. The plugin can't stretch at run time anyway: the game's audio engine plays the files.
 - **Volume:** silent at the rim of the area and full from halfway in, so entering and leaving fade.
   Smaller plants are quieter, by footprint and height times reference scale; `cattails01` and larger
   play at full volume.

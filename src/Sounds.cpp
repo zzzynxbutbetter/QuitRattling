@@ -75,7 +75,7 @@ namespace Sounds
 			handle.SetFrequency(a_pitch);
 		}
 		const bool played = handle.Play();
-		if (Settings::values.debug > 0) {
+		if (Settings::values.debug) {
 			REX::INFO("{} {:08X} volume {:.2f}{}", kNames[std::to_underlying(a_sound)], a_actor.GetFormID(), a_volume,
 				played ? "" : " (Play failed)");
 		}
@@ -87,7 +87,7 @@ namespace Sounds
 			return false;
 		}
 		const bool played = a_handle.FadeInPlay(150);
-		if (Settings::values.debug > 0) {
+		if (Settings::values.debug) {
 			REX::INFO("{} {:08X} loop starts{}", kNames[std::to_underlying(a_sound)], a_actor.GetFormID(),
 				played ? "" : " (failed)");
 		}

@@ -1,5 +1,6 @@
 #include "Actors.h"
 #include "Foliage.h"
+#include "Menu.h"
 #include "Settings.h"
 #include "Sounds.h"
 
@@ -20,6 +21,11 @@ namespace
 	void OnMessage(F4SE::MessagingInterface::Message* a_message)
 	{
 		switch (a_message->type) {
+		// Every plugin has loaded by now, the menu framework among them.
+		case F4SE::MessagingInterface::kPostPostLoad:
+			Settings::Load();
+			Menu::Install();
+			break;
 		case F4SE::MessagingInterface::kGameDataReady:
 			{
 				// Sent twice: data is true once the forms exist.
@@ -28,7 +34,6 @@ namespace
 					return;
 				}
 				installed = true;
-				Settings::Load();
 				const auto sounds = Sounds::Load();
 				const auto meshes = Foliage::Load();
 				REX::INFO("{} sounds, {} plant meshes", sounds, meshes);
