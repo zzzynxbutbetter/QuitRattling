@@ -8,11 +8,16 @@
 
 ## Our own descriptors
 
-`tools/build_plugin_data.py` writes `QuitRattling.esl`: one `SNDR` per role and tier listing the picked
-vanilla files by path, so no audio ships. This also covers files no vanilla descriptor uses, and lets
-the engine choose a variant. Category, output model and pitch/volume variance are copied from
-`FSTNPCBushCollisionTestWalk`, which already plays in 3D for NPCs. Form IDs are `0x800` plus the index
-in `SOUNDS` (script) and `Sound` (`src/Sounds.h`); the two lists must match.
+`tools/build_plugin_data.py` writes `QuitRattling.esl` and the audio it names, under
+`Sound/FX/QuitRattling`. The files are levelled copies of the picked vanilla sounds: the originals
+differ by up to 20 dB and were too quiet to use as they are. One-shots are peak-levelled to -3 dB;
+rustles are built into loops (see FoliageRustle). The mod therefore ships audio derived from the game.
+
+Each role has two `SNDR` records. The player's takes category and output model from
+`FSTPlayerDirtLeavesRun`, which is not positioned in the world (a positioned sound at the player's feet
+pans to one ear on a lean, and stays behind as they move). Everyone else's takes them from
+`FSTNPCBushCollisionTestWalk` and follows the actor. Form IDs are `0x800` (player) and `0x820` (NPC)
+plus the index in `SOUNDS` (script) and `Sound` (`src/Sounds.h`); the two lists must match.
 
 `GetSoundHandle` is called as the engine's own one-shot helpers call it (listener distance, flag
 `0x10`, checked in Ghidra on 1.10.163). Volume is `SetStaticAttenuation` in hundredths of a decibel.

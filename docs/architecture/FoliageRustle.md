@@ -1,7 +1,10 @@
 # FoliageRustle (built, untested in game)
 
-- **Two sounds by mesh:** density `low` or `high` picks the light or heavy set; speed, overlap depth and
-  sneaking set the volume. It plays on brushing in, then again for every stretch moved inside.
+- **Two loops by mesh:** density `low` or `high` picks the light or heavy loop. It runs while the actor
+  moves inside a plant, with volume eased from speed, overlap depth and sneaking, and fades out on
+  stopping or leaving. Repeated one-shots sounded like separate events, not movement through leaves.
+- **Loop making:** the picked files, faded at both ends, overlapped at random around a circle so it has
+  no seam; three variants each. Piece spacing and level are in `tools/build_plugin_data.py`.
 - **Independent per-mesh flags:** solid trunk (wood hit sound within its own radius, moving towards
   it), leaves above (on a trunk hit, or on entering a mesh without a trunk), and stick snap (once per
   entry). A mesh that doesn't rustle can still have a trunk hit.

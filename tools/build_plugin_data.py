@@ -2,25 +2,39 @@
 
     python tools/build_plugin_data.py
 
-Writes QuitRattling.esl (one sound descriptor per role, listing the picked vanilla files by path, so
-no game audio is copied), the mesh list and the settings file into the MO2 mod folder
-$XSE_FO4_MODS_PATH/QuitRattling, or build/plugin-data without that variable.
+Writes the sounds (levelled copies of the picked vanilla files, and loops made from them), a light
+plugin with one descriptor per role, the mesh list and the settings file into the MO2 mod folder
+$XSE_FO4_MODS_PATH/QuitRattling, or build/plugin-data without that variable. Needs ffmpeg and numpy.
 """
 import json
 import os
 import shutil
 import struct
+import subprocess
 import sys
+import tempfile
+import wave
 from pathlib import Path
+
+import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "foliage-picker"))
 from gamedata import Archives, records, subrecords, zstring  # noqa: E402
 from serve import PICKS, PLUGINS, REPO, find_file, game_data_dir  # noqa: E402
 
-# A vanilla footstep descriptor that already plays in 3D for NPCs; its category, output model and
-# pitch/volume variance are copied into every descriptor written here.
-TEMPLATE = "FSTNPCBushCollisionTestWalk"
+# Vanilla footstep descriptors whose category and output model are copied: the player's is not
+# positioned in the world, the NPC one is.
+PLAYER_TEMPLATE = "FSTPlayerDirtLeavesRun"
+NPC_TEMPLATE = "FSTNPCBushCollisionTestWalk"
 FIRST_ID = 0x800
+NPC_OFFSET = 0x20  # an NPC descriptor's ID is the player's plus this
+
+RATE = 44100
+PEAK = 10 ** (-3 / 20)  # every one-shot file is levelled to this
+LOOP_RMS = 10 ** (-20 / 20)
+LOOP_SECONDS = 5
+# Looping roles, and the seconds between the overlapping pieces that make them.
+LOOPS = {"RustleLight": 0.15, "RustleHeavy": 0.13}
 
 # Order fixes each record's form ID and must match the Sound enum in src/Sounds.h.
 SOUNDS = ["ClothUp", "ClothDown", "GearLeather", "GearMetal", "RustleLight", "RustleHeavy", "LeavesAbove",
@@ -69,6 +83,69 @@ def walk_fallbacks(out, archives):
             out[name] = out[other]
 
 
+def decode(data):
+    """Any sound file's bytes as mono float samples."""
+    with tempfile.TemporaryDirectory() as folder:
+        source = Path(folder) / "in"
+        source.write_bytes(data)
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(source), "-f", "f32le", "-ac", "1",
+                              "-ar", str(RATE), "-"], check=True, capture_output=True).stdout
+    return np.frombuffer(raw, np.float32).astype(np.float64)
+
+
+def loop(clips, hop, seed):
+    """A seamless loop: the clips, faded at both ends, overlapped around a circle."""
+    random = np.random.default_rng(seed)
+    out = np.zeros(RATE * LOOP_SECONDS)
+    pieces = []
+    for clip in clips:
+        loud = np.nonzero(np.abs(clip) > 0.05 * np.abs(clip).max())[0]
+        piece = clip[loud[0]:loud[-1] + 1]
+        fade = int(len(piece) * 0.35)
+        window = np.ones(len(piece))
+        window[:fade] = np.sin(np.linspace(0, np.pi / 2, fade)) ** 2
+        window[len(piece) - fade:] = window[:fade][::-1]
+        pieces.append(piece * window / np.sqrt(np.mean(piece ** 2)))
+    position, order = 0, []
+    while position < len(out):
+        if not order:
+            order = list(random.permutation(len(pieces)))
+        piece = pieces[order.pop()]
+        np.add.at(out, (position + np.arange(len(piece))) % len(out), piece * random.uniform(0.6, 1.0))
+        position += int(RATE * hop * random.uniform(0.7, 1.3))
+    out *= LOOP_RMS / np.sqrt(np.mean(out ** 2))
+    return PEAK * np.tanh(out / PEAK)  # soft limit
+
+
+def write_wav(path, samples):
+    with wave.open(str(path), "wb") as f:
+        f.setnchannels(1)
+        f.setsampwidth(2)
+        f.setframerate(RATE)
+        f.writeframes((np.clip(samples, -1, 1) * 32767).astype("<i2").tobytes())
+
+
+def make_audio(out, archives, folder):
+    """Write each role's sounds under Sound/FX/QuitRattling and return their names."""
+    if folder.exists():
+        shutil.rmtree(folder)
+    folder.mkdir(parents=True)
+    made = {}
+    for name in SOUNDS:
+        clips = [decode(archives.read(find_file(archives, f, "sound"))) for f in out[name]]
+        clips = [c for c in clips if len(c) and np.abs(c).max() > 0]
+        if not clips:
+            made[name] = []
+        elif name in LOOPS:
+            made[name] = [loop(clips, LOOPS[name], seed) for seed in range(3)]
+        else:
+            made[name] = [c * (PEAK / np.abs(c).max()) for c in clips]
+        for i, samples in enumerate(made[name]):
+            write_wav(folder / f"{name}_{i}.wav", samples)
+        made[name] = [f"{name}_{i}.wav" for i in range(len(made[name]))]
+    return made
+
+
 def subrecord(kind, value):
     return kind + struct.pack("<H", len(value)) + value
 
@@ -78,29 +155,36 @@ def record(kind, form_id, body, flags=0):
 
 
 def template_fields(data_dir):
+    found = {}
     for _, _, body in records(data_dir / "Fallout4.esm", {b"SNDR"}):
         fields = list(subrecords(body))
-        if zstring(dict(fields).get(b"EDID", b"")) == TEMPLATE:
-            return [(k, v) for k, v in fields if k not in (b"EDID", b"ANAM")]
-    raise SystemExit(f"{TEMPLATE} not found in Fallout4.esm")
+        edid = zstring(dict(fields).get(b"EDID", b""))
+        if edid in (PLAYER_TEMPLATE, NPC_TEMPLATE):
+            found[edid] = [(k, v) for k, v in fields if k not in (b"EDID", b"ANAM", b"LNAM", b"BNAM")]
+    return found[PLAYER_TEMPLATE], found[NPC_TEMPLATE]
 
 
-def plugin(out, template):
+def plugin(made, templates):
     sounds = []
-    for index, name in enumerate(SOUNDS):
-        if not out[name]:
-            continue  # the plugin treats a missing record as a silent role
-        body = subrecord(b"EDID", f"QR_{name}".encode() + b"\0")
-        paths = b"".join(subrecord(b"ANAM", ("data\\" + f.rsplit(".", 1)[0] + ".wav").encode("cp1252") + b"\0")
-                         for f in out[name])
-        for kind, value in template:
-            body += subrecord(kind, value)
-            if kind == b"GNAM":  # vanilla order: CNAM, GNAM, then the files
-                body += paths
-        sounds.append(record(b"SNDR", 0x01000000 | (FIRST_ID + index), body))
+    for offset, suffix, template in zip((0, NPC_OFFSET), ("", "_NPC"), templates):
+        for index, name in enumerate(SOUNDS):
+            if not made[name]:
+                continue  # the plugin treats a missing record as a silent role
+            body = subrecord(b"EDID", f"QR_{name}{suffix}".encode() + b"\0")
+            paths = b"".join(subrecord(b"ANAM", f"data\\Sound\\FX\\QuitRattling\\{f}".encode() + b"\0")
+                             for f in made[name])
+            for kind, value in template:
+                body += subrecord(kind, value)
+                if kind == b"GNAM":  # vanilla order: CNAM, GNAM, then the files
+                    body += paths
+            looping = name in LOOPS
+            body += subrecord(b"LNAM", bytes((0, 8 if looping else 0, 0, 0)))
+            # Frequency shift and variance, priority, volume variance, attenuation.
+            body += subrecord(b"BNAM", struct.pack("<bBBBH", 0, 0 if looping else 5, 128, 0 if looping else 2, 0))
+            sounds.append(record(b"SNDR", 0x01000000 | (FIRST_ID + offset + index), body))
     content = b"".join(sounds)
     group = b"GRUP" + struct.pack("<I4sIII", 24 + len(content), b"SNDR", 0, 0, 0) + content
-    header = (subrecord(b"HEDR", struct.pack("<fII", 0.95, len(sounds) + 1, FIRST_ID + len(SOUNDS)))
+    header = (subrecord(b"HEDR", struct.pack("<fII", 0.95, len(sounds) + 1, FIRST_ID + 2 * NPC_OFFSET))
               + subrecord(b"CNAM", b"zzzynxbutbetter\0")
               + subrecord(b"MAST", b"Fallout4.esm\0") + subrecord(b"DATA", bytes(8)))
     return record(b"TES4", 0, header, flags=0x200) + group  # 0x200: light plugin
@@ -134,7 +218,8 @@ def main():
     target = Path(mods) / "QuitRattling" if mods else REPO / "build" / "plugin-data"
     plugins = target / "F4SE" / "Plugins"
     plugins.mkdir(parents=True, exist_ok=True)
-    (target / "QuitRattling.esl").write_bytes(plugin(out, template_fields(data_dir)))
+    made = make_audio(out, archives, target / "Sound" / "FX" / "QuitRattling")
+    (target / "QuitRattling.esl").write_bytes(plugin(made, template_fields(data_dir)))
     (plugins / "QuitRattling_meshes.tsv").write_text(mesh_list(picks), "utf-8", newline="\n")
     if not (plugins / "QuitRattling.ini").exists():  # keep the user's edits
         shutil.copy(REPO / "data" / "QuitRattling.ini", plugins / "QuitRattling.ini")

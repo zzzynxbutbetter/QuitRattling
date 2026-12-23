@@ -10,7 +10,7 @@ namespace Sounds
 		kClothDown,
 		kGearLeather,
 		kGearMetal,
-		kRustleLight,
+		kRustleLight,  // the two rustles are loops
 		kRustleHeavy,
 		kLeavesAbove,
 		kStickSnap,
@@ -25,9 +25,15 @@ namespace Sounds
 		kTotal
 	};
 
-	// Looks up the descriptors in QuitRattling.esl. Returns how many were found.
+	// Looks up the descriptors in QuitRattling.esl. Returns how many of the player's were found.
 	std::size_t Load();
 
-	// Plays at a_position, following a_follow when given. a_volume is 0 to 1.
-	void Play(Sound a_sound, const RE::NiPoint3& a_position, const RE::NiAVObject* a_follow, float a_volume, float a_pitch = 1.0F);
+	// The player's own sounds are not positioned in the world; anyone else's follow them.
+	// a_volume is 0 to 1.
+	void Play(Sound a_sound, const RE::Actor& a_actor, float a_volume, float a_pitch = 1.0F);
+
+	// A looping sound, faded in; change its volume and end it through the handle.
+	bool Start(Sound a_sound, const RE::Actor& a_actor, float a_volume, RE::BSSoundHandle& a_handle);
+	void SetVolume(RE::BSSoundHandle& a_handle, float a_volume);
+	void Stop(RE::BSSoundHandle& a_handle);
 }

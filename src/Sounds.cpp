@@ -12,10 +12,38 @@ namespace Sounds
 			"HitWoodWalk", "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy" };
 		static_assert(std::size(kNames) == kTotal);
 
-		std::array<RE::BGSSoundDescriptorForm*, kTotal> forms{};
+		std::array<RE::BGSSoundDescriptorForm*, kTotal> playerForms{};
+		std::array<RE::BGSSoundDescriptorForm*, kTotal> npcForms{};
 
 		// The flag the engine's own one-shot helpers pass to GetSoundHandle.
-		constexpr std::uint32_t kOneShot = 0x10;
+		constexpr std::uint32_t kFlags = 0x10;
+
+		// Sets up a handle ready to play.
+		bool Make(Sound a_sound, const RE::Actor& a_actor, float a_volume, RE::BSSoundHandle& a_handle)
+		{
+			const auto index = std::to_underlying(a_sound);
+			const auto player = RE::PlayerCharacter::GetSingleton();
+			const bool own = &a_actor == static_cast<const RE::Actor*>(player);
+			const auto form = own ? playerForms[index] : npcForms[index];
+			const auto audio = RE::BSAudioManager::GetSingleton();
+			if (!form || !audio || !player) {
+				return false;
+			}
+			const auto position = a_actor.GetPosition();
+			audio->GetSoundHandle(a_handle, form, own ? 0.0F : player->GetPosition().GetDistance(position), kFlags);
+			if (!a_handle.IsValid()) {
+				REX::WARN("No sound handle for {}", kNames[index]);
+				return false;
+			}
+			if (!own) {
+				a_handle.SetPosition(position);
+				if (const auto node = a_actor.Get3D()) {
+					a_handle.SetObjectToFollow(node);
+				}
+			}
+			SetVolume(a_handle, a_volume);
+			return true;
+		}
 	}
 
 	std::size_t Load()
@@ -23,41 +51,52 @@ namespace Sounds
 		const auto  data = RE::TESDataHandler::GetSingleton();
 		std::size_t found = 0;
 		for (std::uint32_t i = 0; i < kTotal; ++i) {
-			forms[i] = data->LookupForm<RE::BGSSoundDescriptorForm>(0x800 + i, "QuitRattling.esl");
-			found += forms[i] != nullptr;
+			playerForms[i] = data->LookupForm<RE::BGSSoundDescriptorForm>(0x800 + i, "QuitRattling.esl");
+			npcForms[i] = data->LookupForm<RE::BGSSoundDescriptorForm>(0x820 + i, "QuitRattling.esl");
+			found += playerForms[i] != nullptr;
 		}
 		return found;
 	}
 
-	void Play(Sound a_sound, const RE::NiPoint3& a_position, const RE::NiAVObject* a_follow, float a_volume, float a_pitch)
+	void SetVolume(RE::BSSoundHandle& a_handle, float a_volume)
 	{
-		const auto index = std::to_underlying(a_sound);
-		const auto form = forms[index];
-		const auto volume = std::min(a_volume * Settings::values.master, 1.0F);
-		const auto audio = RE::BSAudioManager::GetSingleton();
-		const auto player = RE::PlayerCharacter::GetSingleton();
-		if (!form || volume <= 0.01F || !audio || !player) {
-			return;
-		}
-
-		RE::BSSoundHandle handle;
-		audio->GetSoundHandle(handle, form, player->GetPosition().GetDistance(a_position), kOneShot);
-		if (!handle.IsValid()) {
-			REX::WARN("No sound handle for {}", kNames[index]);
-			return;
-		}
-		handle.SetPosition(a_position);
-		if (a_follow) {
-			handle.SetObjectToFollow(a_follow);
-		}
 		// Attenuation is in hundredths of a decibel, the unit of the descriptor record.
-		handle.SetStaticAttenuation(static_cast<std::uint16_t>(-2000.0F * std::log10(volume)));
+		const auto volume = std::clamp(a_volume * Settings::values.master, 0.001F, 1.0F);
+		a_handle.SetStaticAttenuation(static_cast<std::uint16_t>(-2000.0F * std::log10(volume)));
+	}
+
+	void Play(Sound a_sound, const RE::Actor& a_actor, float a_volume, float a_pitch)
+	{
+		RE::BSSoundHandle handle;
+		if (a_volume * Settings::values.master <= 0.01F || !Make(a_sound, a_actor, a_volume, handle)) {
+			return;
+		}
 		if (a_pitch != 1.0F) {
 			handle.SetFrequency(a_pitch);
 		}
 		const bool played = handle.Play();
 		if (Settings::values.debug > 0) {
-			REX::INFO("{} volume {:.2f}{}", kNames[index], volume, played ? "" : " (Play failed)");
+			REX::INFO("{} {:08X} volume {:.2f}{}", kNames[std::to_underlying(a_sound)], a_actor.GetFormID(), a_volume,
+				played ? "" : " (Play failed)");
 		}
+	}
+
+	bool Start(Sound a_sound, const RE::Actor& a_actor, float a_volume, RE::BSSoundHandle& a_handle)
+	{
+		if (!Make(a_sound, a_actor, a_volume, a_handle)) {
+			return false;
+		}
+		const bool played = a_handle.FadeInPlay(150);
+		if (Settings::values.debug > 0) {
+			REX::INFO("{} {:08X} loop starts{}", kNames[std::to_underlying(a_sound)], a_actor.GetFormID(),
+				played ? "" : " (failed)");
+		}
+		return played;
+	}
+
+	void Stop(RE::BSSoundHandle& a_handle)
+	{
+		a_handle.FadeOutAndRelease(300);
+		a_handle = {};
 	}
 }

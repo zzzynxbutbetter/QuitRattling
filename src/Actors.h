@@ -31,11 +31,19 @@ namespace Actors
 		float metal = 0.0F;
 		bool  clothUp = false;
 
-		// FoliageRustle: meshes currently touched, and distance moved since the last rustle.
+		// FoliageRustle: meshes currently touched, and the rustle loop.
 		std::vector<std::uint32_t> touching;
-		float                      rustleDistance = 0.0F;
+		RE::BSSoundHandle          loop;
+		std::uint32_t              loopSound = 0;
+		float                      loopLevel = 0.0F;
+		bool                       looping = false;
 		float                      snapCooldown = 0.0F;
 		float                      hitCooldown = 0.0F;
+
+		// How long the actor has been all but still. Wall and trunk hits wait for kStopTime of it, as
+		// physics steps can leave single frames without movement.
+		float                  slowTime = 0.0F;
+		static constexpr float kStopTime = 0.05F;
 
 		float seen = 0.0F;  // time since last updated, to forget actors that left
 	};

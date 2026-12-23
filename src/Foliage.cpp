@@ -156,26 +156,50 @@ namespace Foliage
 			return std::max(std::min(1.0F - std::abs(u) / across, 1.0F - std::abs(v) / side), 0.0F);
 		}
 
-		void Play(RE::Actor& a_actor, Sound a_sound, const RE::NiPoint3& a_position, float a_volume)
+		void Play(RE::Actor& a_actor, Sound a_sound, float a_volume)
 		{
-			Sounds::Play(a_sound, a_position, nullptr, Actors::Scale(a_actor, a_volume * Settings::values.foliage));
+			Sounds::Play(a_sound, a_actor, Actors::Scale(a_actor, a_volume * Settings::values.foliage));
 		}
 
 		void HitTrunk(RE::Actor& a_actor, Actors::State& a_state, const Plant& a_plant)
 		{
 			const auto speed = a_state.peakSpeed;
 			const auto sound = speed < 200.0F ? Sound::kHitWoodWalk : speed < 450.0F ? Sound::kHitWoodRun : Sound::kHitWoodSprint;
-			auto       at = a_state.position;
-			at.z += 80.0F;
-			Sounds::Play(sound, at, nullptr,
-				Actors::Scale(a_actor, std::clamp(speed / 450.0F, 0.35F, 1.0F) * Settings::values.impact));
+			Sounds::Play(sound, a_actor,
+				Actors::Scale(a_actor, std::clamp(speed / 450.0F, 0.5F, 1.0F) * Settings::values.impact));
 			if (a_plant.mesh->overhead) {
-				auto above = a_plant.position;
-				above.z += std::min(a_plant.mesh->height * a_plant.scale, 300.0F);
-				Play(a_actor, Sound::kLeavesAbove, above, std::clamp(speed / 400.0F, 0.4F, 1.0F));
+				Play(a_actor, Sound::kLeavesAbove, std::clamp(speed / 400.0F, 0.4F, 1.0F));
 			}
 			a_state.hitCooldown = 0.6F;
 		}
+
+		// Eases the loop towards a_target volume, starting, switching or ending it as needed.
+		void Rustle(RE::Actor& a_actor, Actors::State& a_state, Sound a_sound, float a_target)
+		{
+			const auto sound = std::to_underlying(a_sound);
+			if (a_state.looping && a_target > 0.0F && a_state.loopSound != sound) {
+				StopLoop(a_state);
+			}
+			const float rate = a_target > a_state.loopLevel ? 10.0F : 4.0F;
+			a_state.loopLevel += (a_target - a_state.loopLevel) * std::min(a_state.frameTime * rate, 1.0F);
+			if (a_target <= 0.0F && a_state.loopLevel < 0.03F) {
+				StopLoop(a_state);
+			} else if (a_state.looping) {
+				Sounds::SetVolume(a_state.loop, a_state.loopLevel);
+			} else if (a_target > 0.0F && a_state.loopLevel > 0.02F) {
+				a_state.looping = Sounds::Start(a_sound, a_actor, a_state.loopLevel, a_state.loop);
+				a_state.loopSound = sound;
+			}
+		}
+	}
+
+	void StopLoop(Actors::State& a_state)
+	{
+		if (a_state.looping) {
+			Sounds::Stop(a_state.loop);
+			a_state.looping = false;
+		}
+		a_state.loopLevel = 0.0F;
 	}
 
 	std::size_t Load()
@@ -246,7 +270,6 @@ namespace Foliage
 		std::vector<std::uint32_t> touching;
 		const Plant*               deepest = nullptr;
 		float                      depth = 0.0F;
-		bool                       entered = false;
 		for (const auto& plant : plants) {
 			const auto& mesh = *plant.mesh;
 			const auto  dx = a_state.position.x - plant.position.x;
@@ -262,11 +285,16 @@ namespace Foliage
 				const auto distance = std::hypot(dx, dy);
 				if (distance < mesh.trunkRadius * plant.scale + kActorRadius + 10.0F) {
 					const auto id = plant.id ^ 0x80000000;
-					touching.push_back(id);
 					const bool towards = distance > 0 && -(dx * a_state.direction.x + dy * a_state.direction.y) / distance > 0.4F;
-					if (!std::ranges::contains(a_state.touching, id) && towards && a_state.peakSpeed > 60.0F &&
+					// One hit per contact, and only once the trunk has actually stopped the actor.
+					bool hit = std::ranges::contains(a_state.touching, id);
+					if (!hit && towards && a_state.peakSpeed > 60.0F && a_state.slowTime >= Actors::State::kStopTime &&
 						a_state.hitCooldown <= 0.0F) {
 						HitTrunk(a_actor, a_state, plant);
+						hit = true;
+					}
+					if (hit) {
+						touching.push_back(id);
 					}
 				}
 			}
@@ -280,36 +308,27 @@ namespace Foliage
 			}
 			touching.push_back(plant.id);
 			const bool isNew = !std::ranges::contains(a_state.touching, plant.id);
-			entered |= isNew && mesh.rustles;
 			if (mesh.rustles && (!deepest || inside > depth || (mesh.heavy && !deepest->mesh->heavy))) {
 				deepest = &plant;
 				depth = inside;
 			}
 			if (isNew && mesh.snap && a_state.speed > 40.0F && a_state.snapCooldown <= 0.0F) {
 				a_state.snapCooldown = 1.0F;
-				Play(a_actor, Sound::kStickSnap, a_state.position, a_state.sneaking ? 0.6F : 1.0F);
+				Play(a_actor, Sound::kStickSnap, a_state.sneaking ? 0.6F : 1.0F);
 			}
 			if (isNew && mesh.overhead && !mesh.trunk && a_state.speed > 60.0F) {
-				auto above = a_state.position;
-				above.z += 120.0F;
-				Play(a_actor, Sound::kLeavesAbove, above, 0.5F);
+				Play(a_actor, Sound::kLeavesAbove, 0.5F);
 			}
 		}
 		a_state.touching = std::move(touching);
 
-		// Rustle on brushing into a plant, then again for every stretch moved inside one.
-		a_state.rustleDistance += a_state.moved;
-		if (!deepest || a_state.speed < 25.0F) {
-			return;
+		// The rustle lasts as long as the actor is moving inside a plant.
+		float volume = 0.0F;
+		if (deepest && a_state.speed > 25.0F) {
+			volume = std::clamp(a_state.speed / 400.0F, 0.3F, 1.0F) * (0.6F + 0.4F * std::min(depth * 2.0F, 1.0F)) *
+			         (a_state.sneaking ? 0.6F : 1.0F);
+			volume = Actors::Scale(a_actor, volume * Settings::values.foliage);
 		}
-		const float stretch = a_state.speed < 200.0F ? 60.0F : 100.0F;
-		if ((entered && a_state.rustleDistance > 30.0F) || a_state.rustleDistance >= stretch) {
-			a_state.rustleDistance = 0.0F;
-			const auto volume = std::clamp(a_state.speed / 450.0F, 0.25F, 1.0F) * (0.6F + 0.4F * std::min(depth * 2.0F, 1.0F)) *
-			                    (a_state.sneaking ? 0.6F : 1.0F);
-			auto at = a_state.position;
-			at.z += 50.0F;
-			Play(a_actor, deepest->mesh->heavy ? Sound::kRustleHeavy : Sound::kRustleLight, at, volume);
-		}
+		Rustle(a_actor, a_state, deepest && deepest->mesh->heavy ? Sound::kRustleHeavy : Sound::kRustleLight, volume);
 	}
 }

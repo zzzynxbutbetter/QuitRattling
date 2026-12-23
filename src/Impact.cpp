@@ -22,6 +22,7 @@ namespace Impact
 		{
 			Surface     surface = Surface::kNone;
 			const char* material = "";
+			float       distance = 0.0F;
 		};
 
 		// bhkUtilFunctions::GetMaterialForShape(const hknpShape*, shape key), as TES::GetMaterialType
@@ -99,18 +100,20 @@ namespace Impact
 					return {};
 				}
 			}
-			return Classify(MaterialAt(pick));
+			auto hit = Classify(MaterialAt(pick));
+			hit.distance = pick.GetHitFraction() * a_from.GetDistance(a_to);
+			return hit;
 		}
 
 		constexpr float kMinimumSpeed = 90.0F;  // going into the bump
-		constexpr float kReach = 42.0F;         // from the actor's centre
+		constexpr float kReach = 40.0F;         // from the actor's centre
 	}
 
 	void Update(RE::Actor& a_actor, Actors::State& a_state)
 	{
-		// A bump is losing most of the recent speed with something solid right ahead.
+		// A bump is coming to a halt from speed with something solid right ahead.
 		if (!REX::FModule::IsRuntimeOG() || a_state.hitCooldown > 0.0F || a_state.inAir || Settings::values.impact <= 0.0F ||
-			a_state.peakSpeed < kMinimumSpeed || a_state.moved / a_state.frameTime > a_state.peakSpeed * 0.45F) {
+			a_state.peakSpeed < kMinimumSpeed || a_state.slowTime < Actors::State::kStopTime) {
 			return;
 		}
 		const auto cell = a_actor.GetParentCell();
@@ -145,12 +148,10 @@ namespace Impact
 			sound = std::array{ Sound::kHitConcreteWalk, Sound::kHitConcreteRun, Sound::kHitConcreteSprint }[tier];
 			break;
 		}
-		auto at = a_state.position;
-		at.z += 80.0F;
 		if (Settings::values.debug > 0) {
-			REX::INFO("Bump at {:.0f} units/s into {}", speed, hit.material);
+			REX::INFO("Bump at {:.0f} units/s into {}, {:.0f} units away", speed, hit.material, hit.distance);
 		}
-		Sounds::Play(sound, at, nullptr, std::clamp(speed / 450.0F, 0.35F, 1.0F) * Settings::values.impact);
+		Sounds::Play(sound, a_actor, std::clamp(speed / 450.0F, 0.5F, 1.0F) * Settings::values.impact);
 		a_state.hitCooldown = 0.8F;
 		a_state.peakSpeed = 0.0F;
 	}

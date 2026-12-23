@@ -49,10 +49,11 @@ src/
   Impact          — wall bumps: ray, collision material
 tools/
   foliage-picker/       — web page to flag meshes and sounds into data/foliage_picks.json
-  build_plugin_data.py  — picks to QuitRattling.esl, mesh list and ini in the MO2 mod folder
+  build_plugin_data.py  — picks to levelled audio, QuitRattling.esl, mesh list and ini in the MO2 mod folder
 ```
 
 Run `python tools/build_plugin_data.py` after changing the picks; `xmake build` only installs the DLL.
+The script needs ffmpeg and numpy.
 The `.esl` must be enabled in MO2 or the plugin stays idle.
 
 ---
