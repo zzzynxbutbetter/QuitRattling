@@ -187,6 +187,19 @@ namespace Foliage
 			a_state.hitCooldown = 0.6F;
 		}
 
+		// Drifts the loop's pitch and speed, so a long push through plants doesn't repeat itself.
+		void Wander(Actors::State& a_state)
+		{
+			static std::minstd_rand engine{ std::random_device{}() };
+			a_state.loopPitchTime -= a_state.frameTime;
+			if (a_state.loopPitchTime <= 0.0F) {
+				a_state.loopPitchTime = std::uniform_real_distribution<float>(0.4F, 1.2F)(engine);
+				a_state.loopPitchTarget = std::uniform_real_distribution<float>(0.93F, 1.07F)(engine);
+			}
+			a_state.loopPitch += (a_state.loopPitchTarget - a_state.loopPitch) * std::min(a_state.frameTime * 3.0F, 1.0F);
+			a_state.loop.SetFrequency(a_state.loopPitch);
+		}
+
 		// Eases the loop towards a_target volume, starting, switching or ending it as needed.
 		void Rustle(RE::Actor& a_actor, Actors::State& a_state, Sound a_sound, float a_target)
 		{
@@ -200,9 +213,12 @@ namespace Foliage
 				StopLoop(a_state);
 			} else if (a_state.looping) {
 				Sounds::SetVolume(a_state.loop, a_state.loopLevel);
+				Wander(a_state);
 			} else if (a_target > 0.0F && a_state.loopLevel > 0.02F) {
 				a_state.looping = Sounds::Start(a_sound, a_actor, a_state.loopLevel, a_state.loop);
 				a_state.loopSound = sound;
+				a_state.loopPitch = a_state.loopPitchTarget = 1.0F;
+				a_state.loopPitchTime = 0.0F;
 			}
 		}
 	}

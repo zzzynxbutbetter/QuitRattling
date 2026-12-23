@@ -31,7 +31,9 @@ NPC_OFFSET = 0x20  # an NPC descriptor's ID is the player's plus this
 
 RATE = 44100
 PEAK = 10 ** (-3 / 20)  # every one-shot file is levelled to this
-LOOP_SECONDS = 5
+LOOP_SECONDS = 9
+LOOP_VARIANTS = 6
+STRETCH = 0.14  # each piece plays up to this much faster or slower, which shifts its pitch with it
 # Looping roles, and the seconds between the overlapping pieces that make them.
 # For each: seconds between pieces, level (dB RMS), the share of a piece faded at each end, and the
 # frequency below which it is cut, which removes the footfall thud under the leaves.
@@ -100,6 +102,10 @@ def high_pass(samples, cutoff):
     return np.fft.irfft(spectrum * np.clip(frequency / cutoff, 0, 1) ** 2, len(samples))
 
 
+def resample(samples, speed):
+    return np.interp(np.arange(0, len(samples) - 1, speed), np.arange(len(samples)), samples)
+
+
 def loop(clips, settings, seed):
     """A seamless loop: the clips, faded at both ends, overlapped around a circle."""
     hop, level, faded, cutoff = settings
@@ -118,7 +124,7 @@ def loop(clips, settings, seed):
     while position < len(out):
         if not order:
             order = list(random.permutation(len(pieces)))
-        piece = pieces[order.pop()]
+        piece = resample(pieces[order.pop()], random.uniform(1 - STRETCH, 1 + STRETCH))
         np.add.at(out, (position + np.arange(len(piece))) % len(out), piece * random.uniform(0.6, 1.0))
         position += int(RATE * hop * random.uniform(0.7, 1.3))
     out *= 10 ** (level / 20) / np.sqrt(np.mean(out ** 2))
@@ -151,7 +157,7 @@ def make_audio(out, archives, folder):
         if not clips:
             made[name] = []
         elif name in LOOPS:
-            made[name] = [loop(clips, LOOPS[name], seed) for seed in range(3)]
+            made[name] = [loop(clips, LOOPS[name], seed) for seed in range(LOOP_VARIANTS)]
         else:
             made[name] = [trim_start(c) * (PEAK / np.abs(c).max()) for c in clips]
         for i, samples in enumerate(made[name]):

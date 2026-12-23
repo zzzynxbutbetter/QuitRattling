@@ -68,7 +68,7 @@ namespace Sounds
 	void Play(Sound a_sound, const RE::Actor& a_actor, float a_volume, float a_pitch)
 	{
 		RE::BSSoundHandle handle;
-		if (a_volume * Settings::values.master <= 0.01F || !Make(a_sound, a_actor, a_volume, handle)) {
+		if (a_volume * Settings::values.master <= 0.003F || !Make(a_sound, a_actor, a_volume, handle)) {
 			return;
 		}
 		if (a_pitch != 1.0F) {

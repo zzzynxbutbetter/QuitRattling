@@ -11,9 +11,11 @@ namespace GearShuffle
 
 		constexpr RE::TESFormID kActorTypeNPC = 0x13794;
 
-		constexpr float kTurnAngle = 0.6F;      // radians turned before a rustle
-		constexpr float kTurnMinimumRate = 0.7F;  // radians per second; slower turning is silent
-		constexpr float kTurnGap = 0.35F;       // seconds
+		constexpr float kTurnAngle = 1.1F;         // radians turned before a rustle
+		constexpr float kTurnSilentRate = 1.0F;    // radians per second; this slow or slower is silent
+		constexpr float kTurnFullRate = 5.0F;      // full volume from here
+		constexpr float kTurnGap = 0.8F;           // seconds
+		constexpr float kTurnAfterStep = 0.4F;     // no turn rustle this soon after a step's
 
 		float Random(float a_low, float a_high)
 		{
@@ -97,17 +99,21 @@ namespace GearShuffle
 		const float quiet = a_state.sneaking ? 0.55F : 1.0F;
 
 		// Turning.
-		const auto rate = std::abs(a_turn) / delta;
+		// Smoothed, so that one jerky mouse frame doesn't count as a fast turn.
+		a_state.turnRate += (std::abs(a_turn) / delta - a_state.turnRate) * std::min(delta * 10.0F, 1.0F);
+		const auto rate = a_state.turnRate;
 		a_state.turnCooldown -= delta;
-		if (rate > kTurnMinimumRate) {
+		if (rate > kTurnSilentRate) {
 			a_state.turned += std::abs(a_turn);
 		} else {
-			a_state.turned = std::max(a_state.turned - delta, 0.0F);
+			a_state.turned = 0.0F;
 		}
 		if (a_state.turned > kTurnAngle && a_state.turnCooldown <= 0.0F) {
 			a_state.turned = 0.0F;
 			a_state.turnCooldown = kTurnGap;
-			const auto volume = std::clamp(rate / 5.0F, 0.3F, 1.0F) * quiet;
+			// Squared, so that slow turns are close to silent.
+			const auto effort = std::clamp((rate - kTurnSilentRate) / (kTurnFullRate - kTurnSilentRate), 0.0F, 1.0F);
+			const auto volume = effort * effort * quiet;
 			a_state.clothUp = !a_state.clothUp;
 			Cloth(a_actor, a_state.clothUp ? Sound::kClothUp : Sound::kClothDown, volume);
 			Gear(a_actor, a_state, volume * 0.6F);
@@ -137,17 +143,18 @@ namespace GearShuffle
 			a_state.airTime = 0.0F;
 		}
 
-		// Traversal: one rustle per step, half a stride off so it sits between footsteps.
+		// Traversal: one rustle per two steps, half a step off so it sits between footsteps.
 		const bool moving = a_state.speed > 25.0F;
 		if (moving) {
-			const float stride = a_state.speed < 200.0F ? 80.0F : a_state.speed < 450.0F ? 140.0F : 180.0F;
+			const float stride = a_state.speed < 200.0F ? 160.0F : a_state.speed < 450.0F ? 270.0F : 340.0F;
 			if (!a_state.moving) {
-				a_state.stride = stride * 0.5F;
+				a_state.stride = stride * 0.75F;
 			}
 			a_state.stride += a_state.moved;
 			if (a_state.stride >= stride) {
 				a_state.stride = std::fmod(a_state.stride, stride);
 				const auto volume = std::clamp(a_state.speed / 500.0F, 0.2F, 0.85F) * quiet;
+				a_state.turnCooldown = std::max(a_state.turnCooldown, kTurnAfterStep);
 				a_state.clothUp = !a_state.clothUp;
 				Cloth(a_actor, a_state.clothUp ? Sound::kClothUp : Sound::kClothDown, volume);
 				Gear(a_actor, a_state, volume);

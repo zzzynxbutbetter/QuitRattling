@@ -18,9 +18,11 @@ The target feel is Rainbow Six Siege's, where your own clothing tells you that t
 reading of it is from memory, not measured, and the numbers need tuning in game.
 
 - **Turning:** short one-shots, never a loop. Accumulate turned angle and fire past a threshold, with a
-  minimum gap; volume follows turn rate, so slow aiming stays nearly silent.
-- **Traversal:** tied to step cadence, landing just off the footstep and quieter than it. Volume follows
-  speed. Starting and stopping add one settle.
+  minimum gap, and not just after a step's rustle. Turning under 1 rad/s plays nothing and the volume rises
+  with the square of the rate above it, so slow aiming stays nearly silent. The rate is smoothed, so a
+  jerky mouse frame doesn't count.
+- **Traversal:** one rustle per two steps (every step was too busy), landing between footsteps and
+  quieter than them. Volume follows speed. Starting and stopping add one settle.
 - **Stance:** crouch and lean play `Up` on rising or leaning out, `Down` on lowering or returning.
 - **Variation:** few files, so jitter pitch and volume and never repeat the last file.
 - **Gear layer:** metal rattle on top for metal armor; other armor adds nothing. Heavier gear is louder

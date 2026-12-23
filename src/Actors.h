@@ -23,6 +23,7 @@ namespace Actors
 		bool         moving = false;
 
 		// GearShuffle.
+		float turnRate = 0.0F;  // smoothed, radians per second
 		float turned = 0.0F;
 		float turnCooldown = 0.0F;
 		float stride = 0.0F;
@@ -36,6 +37,9 @@ namespace Actors
 		std::uint32_t              loopSound = 0;
 		float                      loopLevel = 0.0F;
 		bool                       looping = false;
+		float                      loopPitch = 1.0F;
+		float                      loopPitchTarget = 1.0F;
+		float                      loopPitchTime = 0.0F;  // until the next target
 		float                      snapCooldown = 0.0F;
 		float                      hitCooldown = 0.0F;
 
