@@ -31,13 +31,14 @@ NPC_OFFSET = 0x20  # an NPC descriptor's ID is the player's plus this
 
 RATE = 44100
 PEAK = 10 ** (-3 / 20)  # every one-shot file is levelled to this
-LOOP_RMS = 10 ** (-20 / 20)
 LOOP_SECONDS = 5
 # Looping roles, and the seconds between the overlapping pieces that make them.
-LOOPS = {"RustleLight": 0.15, "RustleHeavy": 0.13}
+# For each: seconds between pieces, level (dB RMS), the share of a piece faded at each end, and the
+# frequency below which it is cut, which removes the footfall thud under the leaves.
+LOOPS = {"RustleLight": (0.18, -28, 0.45, 350), "RustleHeavy": (0.13, -21, 0.4, 180)}
 
 # Order fixes each record's form ID and must match the Sound enum in src/Sounds.h.
-SOUNDS = ["ClothUp", "ClothDown", "GearLeather", "GearMetal", "RustleLight", "RustleHeavy", "LeavesAbove",
+SOUNDS = ["ClothUp", "ClothDown", "GearMetal", "RustleLight", "RustleHeavy", "LeavesAbove",
           "StickSnap", "HitConcreteWalk", "HitConcreteRun", "HitConcreteSprint", "HitWoodWalk",
           "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy"]
 
@@ -59,7 +60,7 @@ def collect(picks):
         for role in pick.get("roles", []):
             if role == "clothMove":
                 out["ClothDown" if "down" in names.lower() else "ClothUp"] += files
-            elif role in ("gearLeather", "gearMetal", "rustleLight", "rustleHeavy", "leavesAbove", "stickSnap"):
+            elif role in ("gearMetal", "rustleLight", "rustleHeavy", "leavesAbove", "stickSnap"):
                 out[role[0].upper() + role[1:]] += files
             elif role in ("hitConcrete", "hitWood"):
                 out[role[0].upper() + role[1:] + (tier(names) or "Run")] += files
@@ -93,15 +94,22 @@ def decode(data):
     return np.frombuffer(raw, np.float32).astype(np.float64)
 
 
-def loop(clips, hop, seed):
+def high_pass(samples, cutoff):
+    spectrum = np.fft.rfft(samples)
+    frequency = np.fft.rfftfreq(len(samples), 1 / RATE)
+    return np.fft.irfft(spectrum * np.clip(frequency / cutoff, 0, 1) ** 2, len(samples))
+
+
+def loop(clips, settings, seed):
     """A seamless loop: the clips, faded at both ends, overlapped around a circle."""
+    hop, level, faded, cutoff = settings
     random = np.random.default_rng(seed)
     out = np.zeros(RATE * LOOP_SECONDS)
     pieces = []
     for clip in clips:
         loud = np.nonzero(np.abs(clip) > 0.05 * np.abs(clip).max())[0]
-        piece = clip[loud[0]:loud[-1] + 1]
-        fade = int(len(piece) * 0.35)
+        piece = high_pass(clip[loud[0]:loud[-1] + 1], cutoff)
+        fade = int(len(piece) * faded)
         window = np.ones(len(piece))
         window[:fade] = np.sin(np.linspace(0, np.pi / 2, fade)) ** 2
         window[len(piece) - fade:] = window[:fade][::-1]
@@ -113,7 +121,7 @@ def loop(clips, hop, seed):
         piece = pieces[order.pop()]
         np.add.at(out, (position + np.arange(len(piece))) % len(out), piece * random.uniform(0.6, 1.0))
         position += int(RATE * hop * random.uniform(0.7, 1.3))
-    out *= LOOP_RMS / np.sqrt(np.mean(out ** 2))
+    out *= 10 ** (level / 20) / np.sqrt(np.mean(out ** 2))
     return PEAK * np.tanh(out / PEAK)  # soft limit
 
 

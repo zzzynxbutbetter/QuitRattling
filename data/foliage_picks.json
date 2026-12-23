@@ -6118,19 +6118,6 @@
         "clothMove"
       ]
     },
-    "Fallout4.esm|03CEC2": {
-      "edid": "PHYGenericMetalSmallL",
-      "files": [
-        "sound\\fx\\phy\\generic\\phy_generic_metal_small_l_02.xwm",
-        "sound\\fx\\phy\\generic\\phy_generic_metal_small_l_03.xwm",
-        "sound\\fx\\phy\\generic\\phy_generic_metal_small_l_01.xwm"
-      ],
-      "formID": "03CEC2",
-      "plugin": "Fallout4.esm",
-      "roles": [
-        "gearMetal"
-      ]
-    },
     "Fallout4.esm|0464F2": {
       "edid": "FSTPlayerBushCollisionTestSneak",
       "files": [
@@ -6225,17 +6212,27 @@
         "hitMetal"
       ]
     },
-    "Fallout4.esm|1526AC": {
-      "edid": "WPNEquipDown",
+    "Fallout4.esm|0C7D63": {
+      "edid": "WPNPistol10mmReloadBoltOpen",
       "files": [
-        "sound\\fx\\wpn\\equipdown\\wpn_equipdown_01.wav",
-        "sound\\fx\\wpn\\equipdown\\wpn_equipdown_02.wav",
-        "sound\\fx\\wpn\\equipdown\\wpn_equipdown_03.wav"
+        "sound\\fx\\wpn\\pistol10mm\\reload\\wpn_pistol10mm_reload_boltopen_02.wav",
+        "sound\\fx\\wpn\\pistol10mm\\reload\\wpn_pistol10mm_reload_boltopen_01.wav"
       ],
-      "formID": "1526AC",
+      "formID": "0C7D63",
       "plugin": "Fallout4.esm",
       "roles": [
-        "gearLeather"
+        "gearMetal"
+      ]
+    },
+    "Fallout4.esm|0C7D72": {
+      "edid": "WPNHandmadeRiflePipeAReloadB",
+      "files": [
+        "sound\\fx\\wpn\\handmade\\riflepipea\\reload\\wpn_handmade_riflepipea_reload_magin_01.wav"
+      ],
+      "formID": "0C7D72",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "gearMetal"
       ]
     },
     "Fallout4.esm|19DDF6": {

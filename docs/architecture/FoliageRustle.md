@@ -3,8 +3,13 @@
 - **Two loops by mesh:** density `low` or `high` picks the light or heavy loop. It runs while the actor
   moves inside a plant, with volume eased from speed, overlap depth and sneaking, and fades out on
   stopping or leaving. Repeated one-shots sounded like separate events, not movement through leaves.
-- **Loop making:** the picked files, faded at both ends, overlapped at random around a circle so it has
-  no seam; three variants each. Piece spacing and level are in `tools/build_plugin_data.py`.
+- **Loop making:** the picked files, high-passed to drop the footfall thud, faded at both ends and
+  overlapped at random around a circle so there is no seam; three variants each. The light loop is
+  quieter, sparser and more faded than the heavy one. Settings are `LOOPS` in
+  `tools/build_plugin_data.py`.
+- **Volume:** silent at the rim of the area and full from halfway in, so entering and leaving fade.
+  Smaller plants are quieter, by footprint and height times reference scale; `cattails01` and larger
+  play at full volume.
 - **Independent per-mesh flags:** solid trunk (wood hit sound within its own radius, moving towards
   it), leaves above (on a trunk hit, or on entering a mesh without a trunk), and stick snap (once per
   entry). A mesh that doesn't rustle can still have a trunk hit.

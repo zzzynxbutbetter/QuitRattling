@@ -7,7 +7,7 @@ namespace Sounds
 	namespace
 	{
 		constexpr auto        kTotal = std::to_underlying(Sound::kTotal);
-		constexpr const char* kNames[] = { "ClothUp", "ClothDown", "GearLeather", "GearMetal", "RustleLight",
+		constexpr const char* kNames[] = { "ClothUp", "ClothDown", "GearMetal", "RustleLight",
 			"RustleHeavy", "LeavesAbove", "StickSnap", "HitConcreteWalk", "HitConcreteRun", "HitConcreteSprint",
 			"HitWoodWalk", "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy" };
 		static_assert(std::size(kNames) == kTotal);
@@ -96,7 +96,7 @@ namespace Sounds
 
 	void Stop(RE::BSSoundHandle& a_handle)
 	{
-		a_handle.FadeOutAndRelease(300);
+		a_handle.FadeOutAndRelease(600);
 		a_handle = {};
 	}
 }

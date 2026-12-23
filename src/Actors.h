@@ -27,8 +27,7 @@ namespace Actors
 		float turnCooldown = 0.0F;
 		float stride = 0.0F;
 		float gearRefresh = 0.0F;
-		float leather = 0.0F;  // worn weight by material
-		float metal = 0.0F;
+		float metal = 0.0F;  // worn weight of metal armor
 		bool  clothUp = false;
 
 		// FoliageRustle: meshes currently touched, and the rustle loop.

@@ -44,6 +44,11 @@ namespace Foliage
 		constexpr float kScanRadius = 2800.0F;  // covers the NPC distance plus the largest mesh
 		constexpr float kActorRadius = 24.0F;
 
+		// cattails01: a plant this size or larger rustles at full volume.
+		constexpr float kFullRadius = 158.0F;
+		constexpr float kFullHeight = 196.0F;
+		constexpr float kSmallest = 0.25F;  // volume share of the smallest plants
+
 		std::string Lower(std::string_view a_path)
 		{
 			std::string out{ a_path };
@@ -156,6 +161,15 @@ namespace Foliage
 			return std::max(std::min(1.0F - std::abs(u) / across, 1.0F - std::abs(v) / side), 0.0F);
 		}
 
+		// Volume share by how large the placed plant is.
+		float SizeVolume(const Plant& a_plant)
+		{
+			const auto& mesh = *a_plant.mesh;
+			const auto  radius = mesh.box ? (mesh.length + mesh.width) / 4 : mesh.radius;
+			const auto  size = std::sqrt(radius / kFullRadius * (mesh.height / kFullHeight)) * a_plant.scale;
+			return std::clamp(size, kSmallest, 1.0F);
+		}
+
 		void Play(RE::Actor& a_actor, Sound a_sound, float a_volume)
 		{
 			Sounds::Play(a_sound, a_actor, Actors::Scale(a_actor, a_volume * Settings::values.foliage));
@@ -180,7 +194,7 @@ namespace Foliage
 			if (a_state.looping && a_target > 0.0F && a_state.loopSound != sound) {
 				StopLoop(a_state);
 			}
-			const float rate = a_target > a_state.loopLevel ? 10.0F : 4.0F;
+			const float rate = a_target > a_state.loopLevel ? 4.0F : 2.5F;
 			a_state.loopLevel += (a_target - a_state.loopLevel) * std::min(a_state.frameTime * rate, 1.0F);
 			if (a_target <= 0.0F && a_state.loopLevel < 0.03F) {
 				StopLoop(a_state);
@@ -325,8 +339,10 @@ namespace Foliage
 		// The rustle lasts as long as the actor is moving inside a plant.
 		float volume = 0.0F;
 		if (deepest && a_state.speed > 25.0F) {
-			volume = std::clamp(a_state.speed / 400.0F, 0.3F, 1.0F) * (0.6F + 0.4F * std::min(depth * 2.0F, 1.0F)) *
-			         (a_state.sneaking ? 0.6F : 1.0F);
+			// Silent at the rim, full from halfway in.
+			const auto edge = std::min(depth * 2.0F, 1.0F);
+			volume = std::clamp(a_state.speed / 400.0F, 0.3F, 1.0F) * edge * edge * (3.0F - 2.0F * edge) *
+			         SizeVolume(*deepest) * (a_state.sneaking ? 0.6F : 1.0F);
 			volume = Actors::Scale(a_actor, volume * Settings::values.foliage);
 		}
 		Rustle(a_actor, a_state, deepest && deepest->mesh->heavy ? Sound::kRustleHeavy : Sound::kRustleLight, volume);

@@ -28,10 +28,10 @@ namespace GearShuffle
 			}).empty();
 		}
 
-		// Armor keywords (ma_armor_Leather...) and the item name say what it is made of.
+		// Armor keywords (ma_armor_Metal...) and the item name say what it is made of.
 		void RefreshGear(RE::Actor& a_actor, Actors::State& a_state)
 		{
-			a_state.leather = a_state.metal = 0.0F;
+			a_state.metal = 0.0F;
 			const auto& biped = a_actor.GetBiped();
 			if (!biped) {
 				return;
@@ -55,8 +55,6 @@ namespace GearShuffle
 				if (Contains(text, "metal") || Contains(text, "combat") || Contains(text, "synth") ||
 					Contains(text, "marine") || Contains(text, "robot")) {
 					a_state.metal += weight;
-				} else if (Contains(text, "leather") || Contains(text, "raider")) {
-					a_state.leather += weight;
 				}
 			}
 		}
@@ -78,7 +76,6 @@ namespace GearShuffle
 						Random(0.96F, 1.04F) - 0.06F * heaviness);
 				}
 			};
-			play(Sound::kGearLeather, a_state.leather);
 			play(Sound::kGearMetal, a_state.metal);
 		}
 	}

@@ -8,7 +8,6 @@ namespace Sounds
 	{
 		kClothUp,
 		kClothDown,
-		kGearLeather,
 		kGearMetal,
 		kRustleLight,  // the two rustles are loops
 		kRustleHeavy,

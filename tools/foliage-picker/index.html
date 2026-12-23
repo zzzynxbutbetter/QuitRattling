@@ -75,13 +75,12 @@ const el = (tag, props = {}, ...children) => {
 // [id, label, key]
 const ROLES = [["rustleLight", "Rustle: low", "1"], ["rustleHeavy", "Rustle: high", "2"], ["leavesAbove", "Leaves above", "3"],
                ["stickSnap", "Stick snap", "4"], ["hitConcrete", "Hit: concrete", "5"], ["hitMetal", "Hit: metal", "6"],
-               ["hitWood", "Hit: wood / trunk", "7"], ["gearLeather", "Gear: leather", "8"],
-               ["gearMetal", "Gear: metal", "9"], ["clothMove", "Cloth movement", "c"]];
+               ["hitWood", "Hit: wood / trunk", "7"], ["gearMetal", "Gear: metal", "9"], ["clothMove", "Cloth movement", "c"]];
 // A search is substrings joined by |.
 const SEARCHES = [["Foliage", "bush|foliage|leaf|leaves|plant|shrub|brush|grass|branch|twig|rustle"],
                   ["Wood", "wood|tree|branch|trunk"], ["Concrete", "concrete|stone|brick|rock"], ["Metal hits", "phygenericmetal|phybodymetal|phymetal"],
-                  ["Gear: leather", "componentsleather|componentsrubber|wpnequipdown|itmgenericupx|itmgenericdown|phybodysmall|packlayer|npchumangetup|npchumanidlesit"],
                   ["Gear: metal", "componentsgears|componentsmetallight|componentssprings|componentsscrews|genericmetalsmall|phychain|metalcantin|ammosmall|toolsmall|armormechanist_move|packlayer|pistol10mmreloada|pistol10mmreloadb|handmaderiflepipeareloadb|minigunreloadb"],
+                  ["Gear: weapon parts", "pistol10mmreload|fortyfourreload|huntingareload|combatreload|submachinegunreload|doublebarrelreload|handmadepistolpipeareload|handmaderiflepipeareload|handmadepistolrevolver|assaultreload"],
                   ["All", ""]];
 // What one mesh does. Each preset sets all four, so a single key or click finishes a mesh.
 const PRESETS = [
