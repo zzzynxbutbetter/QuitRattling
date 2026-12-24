@@ -56,21 +56,31 @@ GLASS = [f"sound\\fx\\ui\\mods\\components\\glass\\ui_mods_components_glass_{i:0
 CREAK_SECONDS = 0.45
 CREAK_SPEED = 1.15
 CREAK_PIECES = 3  # from each file, at most
-# Foot slides, made from the surface's own footsteps: the game has no slide sounds. Length, the share
-# of energy (%) in each of SLIDE_BANDS and the loudness over the slide were measured from the average
-# of another game's run and walk slides. `source` is used when nothing is flagged for the surface.
+# Foot slides: the game has no slide sounds, so each is mixed from continuous friction it does have,
+# (file, level) per layer. Length, the share of energy (%) in each of SLIDE_BANDS and the loudness
+# over the slide were measured from another game's running slides on the same surface.
 SLIDE_BANDS = [0, 150, 300, 600, 1200, 2400, 4800, 9600, 22050]
+SWEEP = "npc\\human\\sweep\\npc_human_sweep_"
+ROCKFALL = "amb\\interiors\\cave\\amb_int_cave_debris_rockfall_"
 SLIDES = {
-    "SlideConcrete": {"source": ("stonesolid", "concbroken"), "seconds": 0.85,
-                      "bands": [1, 1, 2, 5, 13, 33, 30, 15], "shape": [.24, .43, .56, .48, .45, .36, .27, .22, .1]},
-    "SlideWood": {"source": ("wood",), "seconds": 0.8,
-                  "bands": [1, 2, 2, 4, 14, 32, 25, 20], "shape": [.3, .56, .6, .49, .44, .42, .35, .16, .1]},
-    "SlideMetal": {"source": ("metala",), "seconds": 0.65,
-                   "bands": [1, 3, 4, 7, 14, 28, 27, 16], "shape": [.4, .54, .51, .42, .47, .41, .3, .22, .1]},
-    "SlideDirt": {"source": ("dirt", "dirtb"), "seconds": 0.75,
-                  "bands": [0, 2, 4, 3, 9, 24, 31, 27], "shape": [.2, .5, .52, .48, .46, .36, .45, .35, .1]},
-    "SlideGravel": {"source": ("gravel",), "seconds": 0.65,
-                    "bands": [1, 1, 3, 8, 9, 24, 24, 30], "shape": [.22, .55, .62, .47, .47, .42, .42, .3, .1]},
+    "SlideConcrete": {"grit": 2.0, "seconds": 0.85, "bands": [9, 15, 18, 18, 15, 10, 11, 4],
+                      "shape": [.11, .57, .61, .49, .39, .26, .21, .13, .08],
+                      "layers": [("npc\\deathclaw\\ambush\\npc_deathclaw_ambush_wall_slide_01", 1.0),
+                                 ("drs\\drs_warehouse_slide_open_01", 0.5), (SWEEP + "a_01", 0.4)]},
+    "SlideWood": {"grit": 0.0, "seconds": 0.55, "bands": [17, 26, 12, 15, 10, 10, 9, 2],
+                  "shape": [.8, .62, .4, .33, .28, .22, .17, .12, .05],
+                  "layers": [(SWEEP + "b_01", 1.0), (SWEEP + "b_02", 0.7)]},
+    "SlideMetal": {"grit": 0.3, "seconds": 0.45, "bands": [13, 21, 12, 15, 9, 11, 13, 7],
+                   "shape": [.69, .67, .4, .27, .25, .21, .19, .12, .06],
+                   "layers": [("drs\\drs_metal_jail_slide_open_01", 1.0),
+                              ("phy\\generic\\phy_generic_metal_small_h_01", 0.5)]},
+    "SlideDirt": {"grit": 1.0, "seconds": 0.65, "bands": [12, 5, 6, 17, 11, 8, 20, 22],
+                  "shape": [.12, .81, .76, .54, .39, .33, .24, .16, .08],
+                  "layers": [("amb\\interiors\\cave\\amb_int_cave_region_debris_a_01", 1.0), (SWEEP + "a_02", 0.6)]},
+    "SlideGravel": {"grit": 2.5, "seconds": 0.95, "bands": [30, 9, 9, 9, 12, 14, 10, 6],
+                    "shape": [.14, .71, .6, .56, .58, .53, .47, .24, .08],
+                    "layers": [(ROCKFALL + "01", 1.0), (ROCKFALL + "02", 0.7),
+                               ("npc\\deathclaw\\ambush\\npc_deathclaw_ambush_wall_slide_01", 0.3)]},
 }
 SLIDE_VARIANTS = 6
 SLIDE_LEVEL = -24  # dB RMS
@@ -112,7 +122,7 @@ def collect(picks):
         for role in pick.get("roles", []):
             if role == "clothMove":
                 out["ClothDown" if "down" in names.lower() else "ClothUp"] += files
-            elif role in ("gearMetal", "rustleLight", "rustleHeavy", "leavesAbove", "stickSnap", "slideConcrete", "slideWood", "slideMetal", "slideDirt", "slideGravel",
+            elif role in ("gearMetal", "rustleLight", "rustleHeavy", "leavesAbove", "stickSnap",
                           "woodDebris", "metalDebris", "glassDebris", "trash", "woodCreak"):
                 out[role[0].upper() + role[1:]] += files
             elif role == "pebble":
@@ -138,9 +148,12 @@ def walk_fallbacks(out, archives):
         if not out[name]:
             out[name] = out[other]
     for name, recipe in SLIDES.items():
-        if not out[name]:
-            prefixes = tuple(f"sound\\fx\\fst\\player\\{folder}\\" for folder in recipe["source"])
-            out[name] = sorted(n for n in archives.files if n.startswith(prefixes) and "jumpup" not in n)
+        out[name] = []
+        for path, _ in recipe["layers"]:
+            found = sorted(n for n in archives.files if n.startswith("sound\\fx\\" + path))
+            if not found:
+                raise SystemExit(f"{name}: nothing matches {path}")
+            out[name].append(found[0])
     out["ClothMove"] = out["ClothUp"] + [f for f in out["ClothDown"] if f not in out["ClothUp"]]
     out["GearMove"] = out["GearMetal"]
     # Of the glass component sounds only 06 to 14 suit; the picker can't flag part of a sound.
@@ -298,47 +311,44 @@ def creaks(clip):
     return pieces
 
 
-def slide(clips, recipe, seed):
-    """A scrape over a surface: grains of its footsteps with the strikes left out, packed so densely
-    that no step is heard, then given a slide's tone and swell."""
+def slide(layers, recipe, seed):
+    """A scrape over a surface: a continuous stretch of each layer, then given a slide's tone and
+    swell. layers is (clip, level) pairs."""
     random = np.random.default_rng(seed)
-    size = int(RATE * 0.05)
-    grains = []
-    for clip in clips:
-        clip = high_pass(clip, 600)
-        strike = int(np.abs(clip).argmax())
-        for start in range(0, len(clip) - size, size // 2):
-            if strike - int(RATE * 0.07) < start < strike + int(RATE * 0.04):
-                continue
-            grain = clip[start:start + size]
-            level = np.sqrt(np.mean(grain ** 2))
-            if level > 0.02 * np.abs(clip).max():
-                grains.append(grain / level)
-    out = np.zeros(int(RATE * recipe["seconds"]))
-    at = 0
-    while at < len(out):
-        grain = resample(grains[random.integers(len(grains))], random.uniform(0.85, 1.2))
-        piece = (grain * np.hanning(len(grain)) * random.uniform(0.6, 1.0))[:len(out) - at]
-        out[at:at + len(piece)] += piece
-        at += int(RATE * random.uniform(0.006, 0.016))
+    size = int(RATE * recipe["seconds"])
+    out = np.zeros(size)
+    for clip, level in layers:
+        clip = resample(trim_start(clip), random.uniform(0.8, 1.0))
+        if len(clip) > size:  # a long source: any stretch with something going on
+            starts = np.arange(0, len(clip) - size, RATE // 10)
+            energy = np.array([np.sum(clip[s:s + size] ** 2) for s in starts])
+            start = int(random.choice(starts[energy >= np.median(energy)]))
+        else:
+            start = 0
+        piece = clip[start:start + size]
+        out[:len(piece)] += level * piece / max(np.sqrt(np.mean(piece ** 2)), 1e-9)
 
     # Tone: bring each band to its share.
     spectrum = np.fft.rfft(out)
-    frequency = np.fft.rfftfreq(len(out), 1 / RATE)
-    centres, gains = [], []
+    frequency = np.fft.rfftfreq(size, 1 / RATE)
     total = np.sum(np.abs(spectrum) ** 2)
+    centres, gains = [], []
     for low, high, share in zip(SLIDE_BANDS[:-1], SLIDE_BANDS[1:], recipe["bands"]):
         now = np.sum(np.abs(spectrum[(frequency >= low) & (frequency < high)]) ** 2) / total
         centres.append(np.log2(np.sqrt(max(low, 60) * high)))
-        gains.append(np.clip(np.sqrt(share / 100 / max(now, 1e-9)), 0.05, 8.0))
-    out = np.fft.irfft(spectrum * np.interp(np.log2(np.maximum(frequency, 30)), centres, gains), len(out))
+        gains.append(np.clip(np.sqrt(share / 100 / max(now, 1e-9)), 0.1, 6.0))
+    out = np.fft.irfft(spectrum * np.interp(np.log2(np.maximum(frequency, 30)), centres, gains), size)
+    out = high_pass(out, 60)
 
-    # Swell: even out the grains' own loudness, then follow the measured shape, a little unevenly.
-    out /= np.maximum(envelope(out, 0.03), 1e-9) ** 0.8
-    time = np.linspace(0, 1, len(out))
-    flutter = np.interp(time, np.linspace(0, 1, 24), random.uniform(0.75, 1.25, 24))
-    out *= np.interp(time, np.linspace(0, 1, len(recipe["shape"])), recipe["shape"]) * flutter
-    rise, fall = int(RATE * 0.04), int(RATE * 0.12)
+    # Swell: take out most of the sources' own rise and fall, keeping their grit, and follow the shape.
+    out /= np.maximum(envelope(out, 0.08), 1e-9) ** 0.7
+    out *= np.interp(np.linspace(0, 1, size), np.linspace(0, 1, len(recipe["shape"])), recipe["shape"])
+    # Grit: many tiny random ticks, too close together to count as steps.
+    ticks = np.zeros(size)
+    ticks[random.integers(0, size, int(recipe["seconds"] * 45))] = random.uniform(0.2, 1.0, int(recipe["seconds"] * 45))
+    decay = np.exp(-np.arange(int(RATE * 0.012)) / (RATE * 0.003))
+    out *= 1 + recipe["grit"] * np.convolve(ticks, decay)[:size]
+    rise, fall = int(RATE * 0.012), int(RATE * 0.08)
     out[:rise] *= np.linspace(0, 1, rise) ** 2
     out[-fall:] *= np.cos(np.linspace(0, np.pi / 2, fall)) ** 2
     return limit(out * 10 ** (SLIDE_LEVEL / 20) / np.sqrt(np.mean(out ** 2)), 0)
@@ -411,7 +421,8 @@ def make_audio(out, archives, folder):
         elif name == "WoodCreak":
             made[name] = [piece for c in clips for piece in creaks(c)]
         elif name in SLIDES:
-            made[name] = [slide(clips, SLIDES[name], seed) for seed in range(SLIDE_VARIANTS)]
+            layers = list(zip(clips, (level for _, level in SLIDES[name]["layers"])))
+            made[name] = [slide(layers, SLIDES[name], seed) for seed in range(SLIDE_VARIANTS)]
         elif name in LOOPS:
             made[name] = [loop(name, clips, seed) for seed in range(LOOPS[name][3])]
         else:

@@ -32,11 +32,12 @@ reading of it is from memory, not measured, and the numbers need tuning in game.
   there was heard as turns being silent on the move.
 - **Turns have their own channels:** a new one-shot replaces the last on its channel, so a crouched
   step or a landing was cutting turn rustles short.
-- **Slides are synthesized:** the game has none, and its footsteps sound like steps however they are
-  picked. `build_plugin_data.py` packs 50 ms grains of a surface's footsteps (strikes left out) and
-  shapes them to measurements of Bodycam's foley slides: 0.4 to 1.1 s, a soft swell peaking a third
-  to halfway in, almost nothing under 600 Hz. Only those numbers are used, none of its audio. Clips
-  flagged `slide...` for a surface replace the default footsteps as the source.
+- **Slides are mixed from friction sounds:** the game has no slide sounds, and ones cut from
+  footsteps sounded like steps and alike on every surface. `build_plugin_data.py` mixes continuous
+  stretches per surface (broom sweep, sliding doors, cave rockfall and debris, a deathclaw's wall
+  slide), adds fine random ticks for grit on the loose surfaces, and shapes tone, length and swell to Bodycam's running slides on the same surface: wood and
+  metal hit and die fast, concrete and gravel last about a second. Only those numbers are used, none
+  of its audio. The files are named in `SLIDES`, not flagged in the picker.
 - **Stopping and leaning:** leaning moves the actor enough to count as movement, so ending a lean
   plays the stop rustle. This is wanted.
 - **Foot slide:** on stopping only after 0.4 s of movement that reached 150 units/s, with no lean in
