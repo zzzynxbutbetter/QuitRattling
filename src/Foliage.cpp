@@ -336,10 +336,12 @@ namespace Foliage
 			// Silent at the rim, full from halfway in.
 			const auto edge = std::min(depth * 2.0F, 1.0F);
 			// The player's follows PaceFactor; others keep a simple rise with speed.
+			// Crouched, a full-pace rustle is kept well under a standing one.
+			const auto crouch = !a_state.sneaking ? 1.0F : Actors::IsPlayer(a_actor) ? 0.4F : 0.8F;
 			const auto speed = Actors::IsPlayer(a_actor) ?
 			                       pace :
 			                       std::clamp(a_state.speed / 400.0F, a_state.sneaking ? 0.5F : 0.3F, 1.0F);
-			volume = speed * edge * edge * (3.0F - 2.0F * edge) * SizeVolume(*deepest) * (a_state.sneaking ? 0.8F : 1.0F);
+			volume = speed * edge * edge * (3.0F - 2.0F * edge) * SizeVolume(*deepest) * crouch;
 			volume = Actors::Scale(a_actor, volume * Settings::values.foliage);
 		}
 		// Quick to die away, so that leaving a plant is heard to end.
