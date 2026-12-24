@@ -3,15 +3,15 @@
 - **Two loops by mesh:** density `low` or `high` picks the light or heavy loop. It runs while the actor
   moves inside a plant, with volume eased from speed, overlap depth and sneaking, and fades out on
   stopping or leaving. Repeated one-shots sounded like separate events, not movement through leaves.
-- **Loop making:** granular. Overlapping the clips whole was heard as one-shots in quick succession, so
-  each loop is built from short Hann-windowed grains, six sounding at once, taken from the sustained
-  parts of clips that are high-passed (no footfall thud) and have their hits evened out. Each grain is
-  resampled up to 14% faster or slower, and a slow swell of a few dB keeps it from being static. Six
-  9 s variants each; the light loop is quieter. Settings are `LOOPS` in `tools/build_plugin_data.py`.
-- **While playing:** the loop's frequency drifts by up to 7% (**verify** that it takes effect).
-  Resampling shifts pitch and length together and adds no artifacts; a time stretcher (Signalsmith
-  Stretch was considered) is only needed to change one without the other and tends to smear noisy
-  sounds. The plugin can't stretch at run time anyway: the game's audio engine plays the files.
+- **Loop making:** done offline by `tools/build_plugin_data.py`; the plugin only plays the files and
+  sets volume. The default `crackle` style is a quiet bed of long overlapping stretches with single
+  leaf and twig contacts standing out, unevenly spaced, more of them in the heavy loop. `smooth` and
+  `sparse` are the other styles; `--audition` writes a sample of each. Six 9 s variants per loop.
+  Rejected: whole clips back to back (heard as one-shots) and dense short grains with flattened hits
+  and a volume swell (heard as sweeping a broom or shaking the bush), as was drifting the pitch while
+  playing.
+- **Few restarts:** a heavy plant wins over a light one, the other loop must be wanted for 0.6 s before
+  switching, and the volume dies away slowly, which bridges gaps between neighbouring plants.
 - **Volume:** silent at the rim of the area and full from halfway in, so entering and leaving fade.
   Smaller plants are quieter, by footprint and height times reference scale; `cattails01` and larger
   play at full volume.

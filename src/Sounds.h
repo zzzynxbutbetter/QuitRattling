@@ -21,6 +21,8 @@ namespace Sounds
 		kHitWoodSprint,
 		kHitMetalLight,
 		kHitMetalHeavy,
+		kClothMove,  // stretched, soft-edged versions for steps
+		kGearMove,
 		kTotal
 	};
 

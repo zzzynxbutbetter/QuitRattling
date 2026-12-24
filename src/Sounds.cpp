@@ -9,7 +9,8 @@ namespace Sounds
 		constexpr auto        kTotal = std::to_underlying(Sound::kTotal);
 		constexpr const char* kNames[] = { "ClothUp", "ClothDown", "GearMetal", "RustleLight",
 			"RustleHeavy", "LeavesAbove", "StickSnap", "HitConcreteWalk", "HitConcreteRun", "HitConcreteSprint",
-			"HitWoodWalk", "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy" };
+			"HitWoodWalk", "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy",
+			"ClothMove", "GearMove" };
 		static_assert(std::size(kNames) == kTotal);
 
 		std::array<RE::BGSSoundDescriptorForm*, kTotal> playerForms{};

@@ -21,10 +21,11 @@ reading of it is from memory, not measured, and the numbers need tuning in game.
   minimum gap, and not just after a step's rustle. Turning under 1 rad/s plays nothing and the volume rises
   with the square of the rate above it, so slow aiming stays nearly silent. The rate is smoothed, so a
   jerky mouse frame doesn't count.
-- **Traversal:** one rustle per two steps (every step was too busy), landing between footsteps and
-  quieter than them. Spacing, strength, pitch and
-  the choice of up or down are random each time, as an exact beat stands out. Cloth files are also
-  written at three speeds. Volume follows speed. Starting and stopping add one settle.
+- **Traversal:** one long, soft rustle per step (cloth, plus gear if worn), so that in continuous
+  movement they overlap into one sound. They have their own files (`ClothMove`, `GearMove`): the picks
+  stretched in time without a pitch change and faded in and out. Pitch and volume are random each
+  step. Steps are counted by distance, not taken from the animation, so they are not locked to the
+  footfalls (**verify** that this isn't noticeable). Starting and stopping add one settle.
 - **Stance:** crouch and lean play `Up` on rising or leaning out, `Down` on lowering or returning.
 - **Variation:** few files, so jitter pitch and volume and never repeat the last file.
 - **Gear layer:** metal rattle on top for metal armor; other armor adds nothing. Heavier gear is louder

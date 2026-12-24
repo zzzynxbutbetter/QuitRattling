@@ -12,42 +12,66 @@ namespace Menu
 
 		bool changed = false;  // unsaved
 
+		const Settings::Values defaults{};
+
+		// Puts the values back to their defaults, on the same row as what it resets.
+		template <class... Members>
+		void Reset(const char* a_id, Members... a_members)
+		{
+			ImGui::PushID(a_id);
+			ImGui::SameLine();
+			if (ImGui::SmallButton("Reset")) {
+				((Settings::values.*a_members = defaults.*a_members), ...);
+				changed = true;
+			}
+			ImGui::PopID();
+		}
+
+		void Number(const char* a_label, float Settings::Values::*a_value, float a_max = 1.0F, float a_min = 0.0F,
+			const char* a_format = "%.2f")
+		{
+			changed |= ImGui::SliderFloat(a_label, &(Settings::values.*a_value), a_min, a_max, a_format);
+			Reset(a_label, a_value);
+		}
+
 		// A switch and the volume it governs, on one row.
-		void Sound(const char* a_label, bool& a_on, float& a_volume, const char* a_tip)
+		void Sound(const char* a_label, bool Settings::Values::*a_on, float Settings::Values::*a_volume, const char* a_tip)
 		{
 			ImGui::PushID(a_label);
-			changed |= ImGui::Checkbox("##on", &a_on);
+			changed |= ImGui::Checkbox("##on", &(Settings::values.*a_on));
 			ImGui::SameLine();
-			changed |= ImGui::SliderFloat(a_label, &a_volume, 0.0F, 1.0F, "%.2f");
+			changed |= ImGui::SliderFloat(a_label, &(Settings::values.*a_volume), 0.0F, 1.0F, "%.2f");
 			if (ImGui::IsItemHovered()) {
 				ImGui::SetTooltip("%s", a_tip);
 			}
+			Reset("reset", a_on, a_volume);
 			ImGui::PopID();
 		}
 
 		void __stdcall Render()
 		{
-			auto& v = Settings::values;
-			changed |= ImGui::SliderFloat("Master volume", &v.master, 0.0F, 1.0F, "%.2f");
+			using V = Settings::Values;
+			Number("Master volume", &V::master);
 
 			ImGui::SeparatorText("Sounds");
-			Sound("Cloth movement", v.clothOn, v.cloth, "Clothing as you move, turn, crouch and jump.");
-			Sound("Metal gear", v.gearOn, v.gear, "Rattle on top of the cloth while wearing metal armor.");
-			Sound("Bush rustle", v.foliageOn, v.foliage, "Pushing through plants.");
-			Sound("Stick snaps", v.snapOn, v.snap, "Stepping into dry wood and brush.");
-			Sound("Leaves above", v.leavesOn, v.leaves, "Branches shaking overhead.");
-			Sound("Wall hits", v.impactOn, v.impact, "Running into a wall.");
-			Sound("Tree trunk hits", v.trunkOn, v.trunk, "Running into a tree.");
+			Sound("Cloth movement", &V::clothOn, &V::cloth, "Clothing as you move, turn, crouch and jump.");
+			Sound("Metal gear", &V::gearOn, &V::gear, "Rattle on top of the cloth while wearing metal armor.");
+			Sound("Bush rustle", &V::foliageOn, &V::foliage, "Pushing through plants.");
+			Sound("Stick snaps", &V::snapOn, &V::snap, "Stepping into dry wood and brush.");
+			Sound("Leaves above", &V::leavesOn, &V::leaves, "Branches shaking overhead.");
+			Sound("Wall hits", &V::impactOn, &V::impact, "Running into a wall.");
+			Sound("Tree trunk hits", &V::trunkOn, &V::trunk, "Running into a tree.");
 
 			ImGui::SeparatorText("Other characters");
-			Sound("NPC volume", v.npcOn, v.npc, "Sounds made by NPCs, on top of the volumes above.");
-			changed |= ImGui::SliderFloat("NPC distance", &v.npcDistance, 500.0F, 2500.0F, "%.0f");
-			changed |= ImGui::SliderFloat("NPC count", &v.npcCount, 1.0F, 20.0F, "%.0f");
+			Sound("NPC volume", &V::npcOn, &V::npc, "Sounds made by NPCs, on top of the volumes above.");
+			Number("NPC distance", &V::npcDistance, 2500.0F, 500.0F, "%.0f");
+			Number("NPC count", &V::npcCount, 20.0F, 1.0F, "%.0f");
 
 			ImGui::Separator();
-			changed |= ImGui::Checkbox("Log every sound", &v.debug);
-			if (ImGui::Button("Reset to defaults")) {
-				v = Settings::Values{};
+			changed |= ImGui::Checkbox("Log every sound", &Settings::values.debug);
+			Reset("debug", &V::debug);
+			if (ImGui::Button("Reset everything")) {
+				Settings::values = defaults;
 				changed = true;
 			}
 		}

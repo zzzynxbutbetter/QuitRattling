@@ -6401,6 +6401,43 @@
         "gearMetal"
       ]
     },
+    "Fallout4.esm|222C4C": {
+      "edid": "ITMFloraMutfruitWildHarvest",
+      "files": [
+        "sound\\fx\\itm\\flora\\itm_flora_mutfruit_wild_harvest_01.xwm",
+        "sound\\fx\\itm\\flora\\itm_flora_mutfruit_wild_harvest_02.xwm"
+      ],
+      "formID": "222C4C",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "stickSnap"
+      ]
+    },
+    "Fallout4.esm|223D05": {
+      "edid": "ITMFloraFungusGlowingHarvest",
+      "files": [
+        "sound\\fx\\itm\\flora\\itm_flora_fungus_glowing_01.xwm",
+        "sound\\fx\\itm\\flora\\itm_flora_fungus_glowing_02.xwm",
+        "sound\\fx\\itm\\flora\\itm_flora_fungus_glowing_03.xwm"
+      ],
+      "formID": "223D05",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "stickSnap"
+      ]
+    },
+    "Fallout4.esm|223D06": {
+      "edid": "ITMFloraGourdWildHarvest",
+      "files": [
+        "sound\\fx\\itm\\flora\\itm_flora_gourd_wild_harvest_01.xwm",
+        "sound\\fx\\itm\\flora\\itm_flora_gourd_wild_harvest_02.xwm"
+      ],
+      "formID": "223D06",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "stickSnap"
+      ]
+    },
     "Fallout4.esm|223D07": {
       "edid": "ITMFloraBloodLeafHarvest",
       "files": [
@@ -6408,6 +6445,30 @@
         "sound\\fx\\itm\\flora\\itm_flora_blood_leaf_harvest_02.xwm"
       ],
       "formID": "223D07",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "stickSnap"
+      ]
+    },
+    "Fallout4.esm|223D09": {
+      "edid": "ITMFloraTatoHarvest",
+      "files": [
+        "sound\\fx\\itm\\flora\\itm_flora_tato_harvest_02.xwm",
+        "sound\\fx\\itm\\flora\\itm_flora_tato_harvest_01.xwm"
+      ],
+      "formID": "223D09",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "stickSnap"
+      ]
+    },
+    "Fallout4.esm|223D0A": {
+      "edid": "ITMFloraRazorgrainHarvest",
+      "files": [
+        "sound\\fx\\itm\\flora\\itm_flora_razorgrain_harvest_01.xwm",
+        "sound\\fx\\itm\\flora\\itm_flora_razorgrain_harvest_02.xwm"
+      ],
+      "formID": "223D0A",
       "plugin": "Fallout4.esm",
       "roles": [
         "stickSnap"

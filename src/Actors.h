@@ -38,15 +38,14 @@ namespace Actors
 		std::uint32_t              loopSound = 0;
 		float                      loopLevel = 0.0F;
 		bool                       looping = false;
-		float                      loopPitch = 1.0F;
-		float                      loopPitchTarget = 1.0F;
-		float                      loopPitchTime = 0.0F;  // until the next target
+		float                      switchTime = 0.0F;  // how long the other loop has been wanted
 		float                      snapCooldown = 0.0F;
 		float                      hitCooldown = 0.0F;
 
 		// How long the actor has been all but still. Wall and trunk hits wait for kStopTime of it, as
 		// physics steps can leave single frames without movement.
 		float                  slowTime = 0.0F;
+		bool                   missLogged = false;  // this stop found no wall
 		static constexpr float kStopTime = 0.05F;
 
 		float seen = 0.0F;  // time since last updated, to forget actors that left

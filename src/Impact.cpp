@@ -112,6 +112,9 @@ namespace Impact
 	void Update(RE::Actor& a_actor, Actors::State& a_state)
 	{
 		// A bump is coming to a halt from speed with something solid right ahead.
+		if (a_state.slowTime <= 0.0F) {
+			a_state.missLogged = false;
+		}
 		if (!REX::FModule::IsRuntimeOG() || a_state.hitCooldown > 0.0F || a_state.inAir || !Settings::values.impactOn ||
 			a_state.peakSpeed < kMinimumSpeed || a_state.slowTime < Actors::State::kStopTime) {
 			return;
@@ -132,6 +135,10 @@ namespace Impact
 			}
 		}
 		if (hit.surface == Surface::kNone) {
+			if (Settings::values.debug && !a_state.missLogged) {
+				a_state.missLogged = true;
+				REX::INFO("Stopped from {:.0f} units/s, no wall found ahead", speed);
+			}
 			return;
 		}
 

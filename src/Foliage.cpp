@@ -195,38 +195,27 @@ namespace Foliage
 			a_state.hitCooldown = 0.6F;
 		}
 
-		// Drifts the loop's pitch and speed, so a long push through plants doesn't repeat itself.
-		void Wander(Actors::State& a_state)
-		{
-			static std::minstd_rand engine{ std::random_device{}() };
-			a_state.loopPitchTime -= a_state.frameTime;
-			if (a_state.loopPitchTime <= 0.0F) {
-				a_state.loopPitchTime = std::uniform_real_distribution<float>(0.4F, 1.2F)(engine);
-				a_state.loopPitchTarget = std::uniform_real_distribution<float>(0.93F, 1.07F)(engine);
-			}
-			a_state.loopPitch += (a_state.loopPitchTarget - a_state.loopPitch) * std::min(a_state.frameTime * 3.0F, 1.0F);
-			a_state.loop.SetFrequency(a_state.loopPitch);
-		}
-
 		// Eases the loop towards a_target volume, starting, switching or ending it as needed.
 		void Rustle(RE::Actor& a_actor, Actors::State& a_state, Sound a_sound, float a_target)
 		{
 			const auto sound = std::to_underlying(a_sound);
-			if (a_state.looping && a_target > 0.0F && a_state.loopSound != sound) {
+			// Every restart is heard as a shake, so another loop must be wanted for a while first.
+			const bool other = a_state.looping && a_target > 0.0F && a_state.loopSound != sound;
+			a_state.switchTime = other ? a_state.switchTime + a_state.frameTime : 0.0F;
+			if (a_state.switchTime > 0.6F) {
 				StopLoop(a_state);
+				a_state.switchTime = 0.0F;
 			}
-			const float rate = a_target > a_state.loopLevel ? 4.0F : 2.5F;
+			// Slow to die away, to bridge the gaps between neighbouring plants.
+			const float rate = a_target > a_state.loopLevel ? 3.0F : 1.5F;
 			a_state.loopLevel += (a_target - a_state.loopLevel) * std::min(a_state.frameTime * rate, 1.0F);
 			if (a_target <= 0.0F && a_state.loopLevel < 0.03F) {
 				StopLoop(a_state);
 			} else if (a_state.looping) {
 				Sounds::SetVolume(a_state.loop, a_state.loopLevel);
-				Wander(a_state);
 			} else if (a_target > 0.0F && a_state.loopLevel > 0.02F) {
 				a_state.looping = Sounds::Start(a_sound, a_actor, a_state.loopLevel, a_state.loop);
 				a_state.loopSound = sound;
-				a_state.loopPitch = a_state.loopPitchTarget = 1.0F;
-				a_state.loopPitchTime = 0.0F;
 			}
 		}
 	}
@@ -346,7 +335,8 @@ namespace Foliage
 			}
 			touching.push_back(plant.id);
 			const bool isNew = !std::ranges::contains(a_state.touching, plant.id);
-			if (mesh.rustles && (!deepest || inside > depth || (mesh.heavy && !deepest->mesh->heavy))) {
+			// A heavy plant wins over a light one; otherwise the deepest.
+			if (mesh.rustles && (!deepest || (mesh.heavy != deepest->mesh->heavy ? mesh.heavy : inside > depth))) {
 				deepest = &plant;
 				depth = inside;
 			}
