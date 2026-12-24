@@ -25,7 +25,8 @@ namespace Settings
 		constexpr Number kNumbers[] = { { "master", &Values::master }, { "foliage", &Values::foliage },
 			{ "snap", &Values::snap }, { "pebble", &Values::pebble },
 			{ "woodDebris", &Values::woodDebris }, { "metalDebris", &Values::metalDebris }, { "glass", &Values::glass },
-			{ "trash", &Values::trash }, { "creak", &Values::creak }, { "leaves", &Values::leaves },
+			{ "trash", &Values::trash }, { "creak", &Values::creak }, { "underChance", &Values::underChance },
+			{ "slideAngle", &Values::slideAngle }, { "leaves", &Values::leaves },
 			{ "slide", &Values::slide }, { "impact", &Values::impact }, { "npc", &Values::npc },
 			{ "slowVolume", &Values::slowVolume }, { "fastVolume", &Values::fastVolume }, { "npcDistance", &Values::npcDistance },
 			{ "npcCount", &Values::npcCount } };

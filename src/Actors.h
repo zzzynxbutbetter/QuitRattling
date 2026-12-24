@@ -23,6 +23,19 @@ namespace Actors
 		bool         sneaking = false;
 		bool         wasSneaking = false;
 		bool         moving = false;
+		RE::NiPoint3 velocity;  // horizontal, this frame
+
+		// A foot came down this frame.
+		bool  stepped = false;
+		float stepAge = 1.0F;        // since the last one
+		float stepDistance = 0.0F;   // moved since then
+		float eventlessTime = 0.0F;  // moving without a footstep event
+
+		// Slides: where the actor and the movement input were heading a moment ago.
+		RE::NiPoint3 momentum;
+		RE::NiPoint2 inputMomentum;
+		float        releaseTime = 1.0F;  // since the movement keys were held
+		float        slideCooldown = 0.0F;
 
 		// GearShuffle.
 		float turnRate = 0.0F;  // smoothed, radians per second
@@ -43,7 +56,6 @@ namespace Actors
 		// FoliageRustle: meshes currently touched, and the rustle loop.
 		std::vector<std::uint32_t> touching;
 		Sounds::Loop               rustle;
-		float                      snapCooldown = 0.0F;
 		float                      hitCooldown = 0.0F;
 		float                      creakCooldown = 0.0F;
 		float                      creakDistance = 0.0F;

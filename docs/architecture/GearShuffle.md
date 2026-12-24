@@ -43,6 +43,12 @@ reading of it is from memory, not measured, and the numbers need tuning in game.
   metal one.
   Only those numbers are used, none
   of its audio. The files are named in `SLIDES`, not flagged in the picker.
+- **When slides trigger:** on stopping from a run, or turning by `slideAngle` degrees or more. For
+  the player the movement keys are read (`PlayerControls` input), since waiting for the body's speed
+  to fall was heard as late, more so with the Inertia mod smoothing movement. A turn is the keys or
+  the velocity pointing away from where they pointed about 0.15 s ago, which covers key reversals and
+  mouse flicks without caring which way the body faces. NPCs have only velocity. (**verify** both in
+  game.)
 - **Stopping and leaning:** leaning moves the actor enough to count as movement, so ending a lean
   plays the stop rustle. This is wanted.
 - **Foot slide:** on stopping only after 0.4 s of movement that reached 150 units/s, with no lean in

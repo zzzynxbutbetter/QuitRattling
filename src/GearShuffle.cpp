@@ -112,21 +112,62 @@ namespace GearShuffle
 			       0.02F;
 		}
 
-		// Coming to a halt from a run, not from a lean, slides the feet a little.
-		void Slide(RE::Actor& a_actor, const Actors::State& a_state)
+		float Length(float a_x, float a_y) { return std::hypot(a_x, a_y); }
+
+		// Whether two directions are at least a_angle degrees apart.
+		bool Apart(float a_x, float a_y, float a_otherX, float a_otherY, float a_angle)
 		{
-			if (!Settings::values.slideOn || a_state.topSpeed < kSlideSpeed || a_state.moveTime < kSlideTime ||
-				a_state.sinceLean < 0.5F || a_state.hitCooldown > 0.0F) {
+			const auto lengths = Length(a_x, a_y) * Length(a_otherX, a_otherY);
+			return lengths > 0.0F &&
+			       (a_x * a_otherX + a_y * a_otherY) / lengths <= std::cos(a_angle * std::numbers::pi_v<float> / 180.0F);
+		}
+
+		// The feet slide on stopping from a run or turning sharply, not on a lean. The player's keys show
+		// it first: the body is slower to follow.
+		void Slide(RE::Actor& a_actor, Actors::State& a_state)
+		{
+			const auto delta = a_state.frameTime;
+			const auto before = Length(a_state.momentum.x, a_state.momentum.y);
+			const auto speed = Length(a_state.velocity.x, a_state.velocity.y);
+			const auto angle = Settings::values.slideAngle;
+
+			bool stop = false;
+			bool turn = speed > 60.0F &&
+			            Apart(a_state.velocity.x, a_state.velocity.y, a_state.momentum.x, a_state.momentum.y, angle);
+			RE::NiPoint2 input;
+			const auto   controls = RE::PlayerControls::GetSingleton();
+			if (Actors::IsPlayer(a_actor) && controls) {
+				input = controls->data.moveInputVec;
+				const bool held = Length(input.x, input.y) > 0.3F;
+				a_state.releaseTime = held ? 0.0F : a_state.releaseTime + delta;
+				// A moment's grace: changing keys passes through none.
+				stop = !held && a_state.releaseTime >= 0.05F && a_state.releaseTime < 0.2F;
+				turn |= held && Apart(input.x, input.y, a_state.inputMomentum.x, a_state.inputMomentum.y, angle);
+			} else {
+				stop = speed < before * 0.45F;
+			}
+
+			const auto follow = std::min(delta * 6.0F, 1.0F);
+			a_state.momentum.x += (a_state.velocity.x - a_state.momentum.x) * follow;
+			a_state.momentum.y += (a_state.velocity.y - a_state.momentum.y) * follow;
+			a_state.inputMomentum.x += (input.x - a_state.inputMomentum.x) * follow;
+			a_state.inputMomentum.y += (input.y - a_state.inputMomentum.y) * follow;
+
+			a_state.slideCooldown -= delta;
+			if (!(stop || turn) || !Settings::values.slideOn || a_state.inAir || before < kSlideSpeed ||
+				a_state.moveTime < kSlideTime || a_state.slideCooldown > 0.0F || a_state.sinceLean < 0.5F ||
+				a_state.hitCooldown > 0.0F) {
 				return;
 			}
 			const auto ground = Impact::GroundBelow(a_actor, a_state.position);
 			if (!ground) {
 				return;
 			}
+			a_state.slideCooldown = 0.8F;
 			constexpr Sound kSlides[] = { Sound::kSlideConcrete, Sound::kSlideWood, Sound::kSlideMetal, Sound::kSlideDirt,
 				Sound::kSlideGravel };
 			Sounds::Play(kSlides[std::to_underlying(*ground)], a_actor,
-				Actors::Scale(a_actor, std::clamp(a_state.topSpeed / 450.0F, 0.4F, 1.0F) * Settings::values.slide),
+				Actors::Scale(a_actor, std::clamp(before / 450.0F, 0.4F, 1.0F) * Settings::values.slide),
 				Random(0.92F, 1.08F));
 		}
 
@@ -164,7 +205,6 @@ namespace GearShuffle
 			} else if (a_state.moving && !a_state.inAir) {
 				Cloth(a_actor, a_state, Motion::kStop, Sound::kClothDown, 0.45F * a_quiet);
 				Gear(a_actor, a_state, Motion::kStop, 0.5F * a_quiet);
-				Slide(a_actor, a_state);
 			}
 			a_state.moving = moving;
 
@@ -222,6 +262,7 @@ namespace GearShuffle
 		}
 
 		Movement(a_actor, a_state, quiet);
+		Slide(a_actor, a_state);
 
 		// Jumping and landing.
 		if (a_state.inAir) {

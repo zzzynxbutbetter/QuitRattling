@@ -87,7 +87,6 @@ namespace Menu
 
 			if (Header("World sounds")) {
 				Sound("Bush rustle", &V::foliageOn, &V::foliage, "Pushing through plants.");
-				Sound("Stick snaps", &V::snapOn, &V::snap, "Stepping into dry wood and brush.");
 				Sound("Leaves above", &V::leavesOn, &V::leaves, "Branches shaking overhead.");
 				Number("Fast movement volume", &V::fastVolume, 2.0F, 1.0F);
 				if (ImGui::IsItemHovered()) {
@@ -104,6 +103,11 @@ namespace Menu
 			}
 
 			if (Header("Underfoot")) {
+				Number("Chance per footstep", &V::underChance);
+				if (ImGui::IsItemHovered()) {
+					ImGui::SetTooltip("%s", "How often a footstep on sticks or debris makes a sound. Wood creaks are rare by design.");
+				}
+				Sound("Stick snaps", &V::snapOn, &V::snap, "Stepping on dry wood and brush.");
 				Sound("Pebbles", &V::pebbleOn, &V::pebble, "Stepping onto loose rock and rubble.");
 				Sound("Wood debris", &V::woodDebrisOn, &V::woodDebris, "Stepping onto planks and broken wood.");
 				Sound("Metal debris", &V::metalDebrisOn, &V::metalDebris, "Stepping onto scrap metal.");
@@ -114,7 +118,8 @@ namespace Menu
 
 			if (Header("Impacts and footing")) {
 				Sound("Walls and trees", &V::impactOn, &V::impact, "Running into a wall or a tree trunk.");
-				Sound("Foot slides", &V::slideOn, &V::slide, "Coming to a stop from a run.");
+				Sound("Foot slides", &V::slideOn, &V::slide, "Stopping from a run, or turning sharply.");
+				Number("Turn angle for a slide", &V::slideAngle, 180.0F, 60.0F, "%.0f");
 			}
 
 			if (Header("Other characters")) {

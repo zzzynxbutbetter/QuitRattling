@@ -18,8 +18,7 @@
   Smaller plants are quieter, by footprint and height times reference scale; `cattails01` and larger
   play at full volume.
 - **Independent per-mesh flags:** solid trunk (wood hit sound within its own radius, moving towards
-  it), leaves above (on a trunk hit, or on entering a mesh without a trunk), and stick snap (once per
-  entry). A mesh that doesn't rustle can still have a trunk hit.
+  it), leaves above (on a trunk hit, or on entering a mesh without a trunk), and stick snap (underfoot). A mesh that doesn't rustle can still have a trunk hit.
 - **Pace volume:** the player's rustle, stick snaps and pebbles follow how fast they move
   (`Actors::PaceFactor`), like GunsAreHeavy's reference speed. The configured volume is a run at MAIM
   Speed 9 (`SpeedMult` 100); faster is louder, up to 1.4x (but never past full volume). A walk (Caps
@@ -42,12 +41,17 @@
   between 0.11 and 0.9 s. A dense decaying tail was heard as a small or medium room. Played in the world for the player too, with a longer falloff than other
   positional sounds (600 to 3000 units) or tall trees swallow them. At most one shake per 2 s from
   walking under leaves.
-- **Debris underfoot:** meshes flagged `pebbles`, `wood`, `metal`, `glass` or `trash` play that
-  kind's sounds on stepping in, like stick snaps; a mixed pile plays one of its kinds. Silent until
-  meshes and sounds are flagged in the picker.
-- **Wood creaks** follow the floor, not meshes: every 150 units the player moves, a one-in-five chance
-  of a ray downward, and a creak if the material is wood, at most one per 4 s. Player only, 1.10.163
-  only (**verify** how often it is heard).
+- **Underfoot sounds land with the foot:** sticks (`snap`) and debris (`pebbles`, `wood`, `metal`,
+  `glass`, `trash`) sound on a footstep while over such a mesh, not on entering it. Each step rolls
+  `underChance` (0.8) and plays one of the kinds there.
+- **Footsteps** are the actor's animation events whose tag starts with `Foot` (not `FootFX`) or is
+  `JumpDown`, the names in the game's footstep records, read through the actor's event sink
+  (`Footsteps`, 1.10.163 vtable slot). An actor that moves for a second without one gets steps counted
+  by distance instead (**verify** that events arrive in first person and for NPCs).
+- **Wood creaks** follow the floor, not meshes: on a footstep at least 150 units after the last
+  chance, one in five casts a ray downward and creaks if the material is wood, at most one per 4 s.
+  `underChance` doesn't apply: they are meant to be occasional. Player only, 1.10.163 only (**verify**
+  how often it is heard).
   Each clip is cut into up to three 0.45 s pieces, sped up 1.15x: whole, they sounded long and
   ominous.
 - **Glass** always uses component clips 06 to 14, the only ones that suit; the picker can't flag

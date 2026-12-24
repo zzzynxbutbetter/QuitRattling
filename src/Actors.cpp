@@ -1,6 +1,7 @@
 #include "Actors.h"
 
 #include "Foliage.h"
+#include "Footsteps.h"
 #include "GearShuffle.h"
 #include "Impact.h"
 #include "Settings.h"
@@ -98,6 +99,7 @@ namespace Actors
 
 			a_state.frameTime = a_delta;
 			a_state.moved = moved;
+			a_state.velocity = { dx / a_delta, dy / a_delta, 0.0F };
 			const auto speed = moved / a_delta;
 			a_state.speed += (speed - a_state.speed) * std::min(a_delta * 12.0F, 1.0F);
 			const bool stopped = speed < std::max(a_state.peakSpeed * 0.3F, 40.0F);
@@ -125,6 +127,28 @@ namespace Actors
 			a_state.seen = 0.0F;
 		}
 
+		// A footstep comes from the animation's event, or by distance for an actor that sends none.
+		void Step(RE::Actor& a_actor, State& a_state)
+		{
+			const bool event = Footsteps::Take(a_actor.GetFormID());
+			const bool moving = a_state.speed > 25.0F && !a_state.inAir;
+			a_state.stepAge += a_state.frameTime;
+			a_state.stepDistance += moving ? a_state.moved : 0.0F;
+			if (event) {
+				a_state.eventlessTime = 0.0F;
+			} else if (moving) {
+				a_state.eventlessTime += a_state.frameTime;
+			}
+			const auto stride = a_state.speed < 200.0F ? 80.0F : a_state.speed < 450.0F ? 135.0F : 170.0F;
+			const bool counted = a_state.eventlessTime > 1.0F && a_state.stepDistance >= stride;
+			// Both first and third person animations can report one footfall.
+			a_state.stepped = (event && a_state.stepAge > 0.12F) || counted;
+			if (a_state.stepped) {
+				a_state.stepAge = 0.0F;
+				a_state.stepDistance = 0.0F;
+			}
+		}
+
 		void UpdateActor(RE::Actor& a_actor, float a_delta)
 		{
 			if (!a_actor.Get3D() || a_actor.IsDead(true) || !a_actor.GetParentCell()) {
@@ -140,6 +164,7 @@ namespace Actors
 			const auto heading = a_actor.GetAngleZ();
 			const auto turn = std::remainder(heading - previousHeading, 2.0F * std::numbers::pi_v<float>);
 			state.heading = heading;
+			Step(a_actor, state);
 
 			GearShuffle::Update(a_actor, state, turn);
 			Foliage::Update(a_actor, state);

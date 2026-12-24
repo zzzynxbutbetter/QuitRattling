@@ -42,8 +42,10 @@ namespace Settings
 		float   glass = 0.45F;
 		float   trash = 0.45F;
 		float   creak = 0.45F;  // wooden floors
+		float   underChance = 0.8F;  // of an underfoot sound on a footstep over debris or sticks
 		float   leaves = 0.6F;
 		float   slide = 0.5F;
+		float   slideAngle = 110.0F;  // degrees of sudden turn that make the feet slide
 		float   impact = 1.0F;  // walls and tree trunks
 		float   npc = 0.8F;     // on top of the above, for everyone but the player
 

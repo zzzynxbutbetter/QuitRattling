@@ -9,7 +9,7 @@ namespace Foliage
 	{
 		using Sounds::Sound;
 
-		// What can lie underfoot, in the order of the mesh list's last columns.
+		// What can lie underfoot: the mesh list's last columns in order, then dry sticks.
 		struct Under
 		{
 			Sound sound;
@@ -20,7 +20,10 @@ namespace Foliage
 			{ Sound::kWoodDebris, &Settings::Values::woodDebrisOn, &Settings::Values::woodDebris },
 			{ Sound::kMetalDebris, &Settings::Values::metalDebrisOn, &Settings::Values::metalDebris },
 			{ Sound::kGlassDebris, &Settings::Values::glassOn, &Settings::Values::glass },
-			{ Sound::kTrash, &Settings::Values::trashOn, &Settings::Values::trash } };
+			{ Sound::kTrash, &Settings::Values::trashOn, &Settings::Values::trash },
+			{ Sound::kStickSnap, &Settings::Values::snapOn, &Settings::Values::snap } };
+		constexpr std::size_t  kColumns = std::size(kUnder) - 1;
+		constexpr std::uint8_t kSticks = 1 << kColumns;
 
 		struct Mesh
 		{
@@ -28,8 +31,7 @@ namespace Foliage
 			bool  rustles = false;
 			bool  trunk = false;
 			bool  overhead = false;
-			bool  snap = false;
-			std::uint8_t under = 0;  // debris underfoot, a bit for each of kUnder
+			std::uint8_t under = 0;  // what lies underfoot, a bit for each of kUnder
 			bool  box = false;
 			float radius = 0, trunkRadius = 0, height = 0;
 			float boxX = 0, boxY = 0, length = 0, width = 0, angle = 0;
@@ -216,7 +218,7 @@ namespace Foliage
 			Sounds::Play(a_sound, a_actor, Actors::Scale(a_actor, a_volume));
 		}
 
-		// A mixed pile gives one of its sounds each time.
+		// A mixed pile gives one of its sounds each time, and some steps none.
 		void PlayUnder(RE::Actor& a_actor, const Actors::State& a_state, std::uint8_t a_under, float a_pace)
 		{
 			std::array<const Under*, std::size(kUnder)> on{};
@@ -230,6 +232,9 @@ namespace Foliage
 				return;
 			}
 			static std::minstd_rand engine{ std::random_device{}() };
+			if (std::uniform_real_distribution<float>(0.0F, 1.0F)(engine) >= Settings::values.underChance) {
+				return;
+			}
 			const auto&             under = *on[engine() % count];
 			Play(a_actor, under.sound, (a_state.sneaking ? 0.6F : 1.0F) * a_pace * Settings::values.*under.volume);
 		}
@@ -260,8 +265,8 @@ namespace Foliage
 			mesh.heavy = fields[1] == "high";
 			mesh.trunk = number(2) > 0;
 			mesh.overhead = number(3) > 0;
-			mesh.snap = number(4) > 0;
-			for (std::size_t i = 0; i < std::size(kUnder); ++i) {
+			mesh.under = number(4) > 0 ? kSticks : 0;
+			for (std::size_t i = 0; i < kColumns; ++i) {
 				if (fields.size() > 14 + i && number(14 + i) > 0) {
 					mesh.under |= 1 << i;
 				}
@@ -329,7 +334,6 @@ namespace Foliage
 				Scan(scanned);
 			}
 		}
-		a_state.snapCooldown -= delta;
 		a_state.hitCooldown -= delta;
 		a_state.leavesCooldown -= delta;
 		const auto pace = Actors::PaceFactor(a_actor, a_state);
@@ -338,18 +342,19 @@ namespace Foliage
 		std::vector<std::uint32_t> touching;
 		const Plant*               deepest = nullptr;
 		float                      depth = 0.0F;
+		std::uint8_t               underfoot = 0;
 		for (const auto& plant : plants) {
 			const auto& mesh = *plant.mesh;
 			const auto  dx = a_state.position.x - plant.position.x;
 			const auto  dy = a_state.position.y - plant.position.y;
 			// Rubble is picked without a height, and piles are walked over.
-			const auto  height = std::max(mesh.height * plant.scale, mesh.under ? 150.0F : 60.0F);
+			const auto  height = std::max(mesh.height * plant.scale, (mesh.under & ~kSticks) ? 150.0F : 60.0F);
 			const auto  dz = a_state.position.z - plant.position.z;
 			if (dz < -128.0F || dz > height) {
 				continue;
 			}
 
-			if (!mesh.rustles && !mesh.snap && !mesh.under && !(mesh.overhead && !mesh.trunk)) {
+			if (!mesh.rustles && !mesh.under && !(mesh.overhead && !mesh.trunk)) {
 				continue;
 			}
 			const auto inside = Depth(plant, dx, dy);
@@ -357,6 +362,7 @@ namespace Foliage
 				continue;
 			}
 			touching.push_back(plant.id);
+			underfoot |= mesh.under;
 			const bool isNew = !std::ranges::contains(a_state.touching, plant.id);
 			if (isNew && Settings::values.debug && Actors::IsPlayer(a_actor)) {
 				REX::INFO("Into a plant at {:.0f} units/s{}: pace volume {:.2f}", a_state.speed,
@@ -367,21 +373,17 @@ namespace Foliage
 				deepest = &plant;
 				depth = inside;
 			}
-			if (isNew && mesh.snap && Settings::values.snapOn && a_state.speed > 15.0F && a_state.snapCooldown <= 0.0F) {
-				a_state.snapCooldown = 1.0F;
-				Play(a_actor, Sound::kStickSnap,
-					(a_state.sneaking ? 0.6F : 1.0F) * pace * Settings::values.snap);
-			}
-			if (isNew && mesh.under && a_state.speed > 15.0F && a_state.snapCooldown <= 0.0F) {
-				a_state.snapCooldown = 0.5F;
-				PlayUnder(a_actor, a_state, mesh.under, pace);
-			}
 			if (isNew && mesh.overhead && !mesh.trunk && a_state.speed > 60.0F && a_state.leavesCooldown <= 0.0F) {
 				a_state.leavesCooldown = 2.0F;
 				ShakeLeaves(a_state, plant.position, mesh.height * plant.scale, 1.0F);
 			}
 		}
 		a_state.touching = std::move(touching);
+
+		// Underfoot sounds belong to the footfall.
+		if (underfoot && a_state.stepped && !a_state.inAir) {
+			PlayUnder(a_actor, a_state, underfoot, pace);
+		}
 
 		// The rustle lasts as long as the actor is moving inside a plant.
 		float volume = 0.0F;

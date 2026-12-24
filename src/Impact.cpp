@@ -136,7 +136,7 @@ namespace Impact
 				return;
 			}
 			a_state.creakDistance += a_state.moved;
-			if (a_state.creakDistance < kStride) {
+			if (a_state.creakDistance < kStride || !a_state.stepped) {
 				return;
 			}
 			a_state.creakDistance = 0.0F;

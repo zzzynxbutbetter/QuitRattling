@@ -1,5 +1,6 @@
 #include "Actors.h"
 #include "Foliage.h"
+#include "Footsteps.h"
 #include "Menu.h"
 #include "Settings.h"
 #include "Sounds.h"
@@ -45,6 +46,7 @@ namespace
 				REL::Relocation<std::uintptr_t> vtable{ RE::VTABLE::PlayerCharacter[0] };
 				originalUpdate = vtable.write_vfunc(kUpdateSlot, PlayerUpdate);
 				REX::INFO("Player update hooked");
+				Footsteps::Install();
 				break;
 			}
 		case F4SE::MessagingInterface::kPreLoadGame:
