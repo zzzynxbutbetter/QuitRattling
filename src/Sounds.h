@@ -32,6 +32,7 @@ namespace Sounds
 		kMetalDebris,
 		kGlassDebris,
 		kTrash,
+		kMeat,  // corpses
 		kWoodCreak,
 		kLeaves,  // the first of kLeafTakes rustles from overhead
 		kTotal = kLeaves + 8

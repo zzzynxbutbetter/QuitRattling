@@ -41,6 +41,7 @@ namespace Settings
 		float   metalDebris = 0.45F;
 		float   glass = 0.45F;
 		float   trash = 0.45F;
+		float   meat = 0.45F;  // corpses
 		float   creak = 0.45F;  // wooden floors
 		float   underChance = 0.8F;  // of an underfoot sound on a footstep over debris or sticks
 		float   leaves = 0.6F;
@@ -66,6 +67,7 @@ namespace Settings
 		bool metalDebrisOn = true;
 		bool glassOn = true;
 		bool trashOn = true;
+		bool meatOn = true;
 		bool creakOn = true;
 		bool leavesOn = true;
 		bool slideOn = true;

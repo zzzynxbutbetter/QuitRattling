@@ -35,9 +35,12 @@ VEGETATION = re.compile(r"(^|\\)landscape\\(plants|trees|grass|forest|vines)\\"
 UNDERFOOT = {
     "pebbles": re.compile(r"(?<!paper)(?<!robot)(pebble|gravel|rubble|debris|rockpile)|(^|\\)landscape\\rocks\\"),
     "wood": re.compile(r"plank|lumber|floorboard|pallet|wood\w*(debris|rubble|pile|scrap|broken)|(debris|rubble)\w*wood"),
-    "metal": re.compile(r"sheetmetal|scrapmetal|tincan|hubcap|metal\w*(debris|rubble|pile|scrap)|(debris|rubble|scrap|junkpile)\w*metal"),
+    "metal": re.compile(r"sheetmetal|scrapmetal|tincan|hubcap|metal\w*(debris|rubble|pile|scrap)|(debris|rubble|scrap|junkpile)\w*metal|synthdead"),
     "glass": re.compile(r"shards|glass\w*(debris|broken|pile)|(debris|broken)\w*glass|bottlepile"),
     "trash": re.compile(r"(?<!can)trash(?!can)|litter(?!box)|garbage|paper(debris|pile|scatter)|cardboard\w*(debris|pile)"),
+    # Corpses and butchery lying about.
+    "meat": re.compile(r"deadfish|fishdead|corpse|carcass|whalebeached|meatbag|butchermeat|creatureparts\\meat|synthdead"
+                       r"|supermutantdead|skeletonwithmeat|taxidermy"),
 }
 
 
@@ -79,7 +82,7 @@ def build_catalog(data_dir, archives):
             index = min(form_id >> 24, len(load_order) - 1)
             return load_order[index], form_id & 0xFFFFFF
 
-        for kind, form_id, body in records(path, {b"STAT", b"SCOL", b"TREE", b"FLOR", b"MSTT", b"SNDR", b"REFR"}):
+        for kind, form_id, body in records(path, {b"STAT", b"SCOL", b"TREE", b"FLOR", b"MSTT", b"CONT", b"SNDR", b"REFR"}):
             if kind == b"REFR":
                 for sub, value in subrecords(body):
                     if sub == b"NAME":

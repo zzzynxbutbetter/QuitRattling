@@ -104,7 +104,7 @@ SOUNDS = ["ClothUp", "ClothDown", "GearMetal", "RustleLight", "RustleHeavy",
           "StickSnap", "HitConcreteWalk", "HitConcreteRun", "HitConcreteSprint", "HitWoodWalk",
           "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy", "ClothMove", "GearMove",
           "Pebbles", "SlideConcrete", "SlideWood", "SlideMetal", "SlideDirt", "SlideGravel",
-          "WoodDebris", "MetalDebris", "GlassDebris", "Trash", "WoodCreak"]
+          "WoodDebris", "MetalDebris", "GlassDebris", "Trash", "Meat", "WoodCreak"]
 # The game picks among a descriptor's files by itself, so each take of the leaves overhead has its
 # own, for the plugin to choose from.
 LEAF_TAKES = [f"LeavesAbove{i}" for i in range(1, 9)]
@@ -129,7 +129,7 @@ def collect(picks):
             if role == "clothMove":
                 out["ClothDown" if "down" in names.lower() else "ClothUp"] += files
             elif role in ("gearMetal", "rustleLight", "rustleHeavy", "leavesAbove", "stickSnap",
-                          "woodDebris", "metalDebris", "glassDebris", "trash", "woodCreak"):
+                          "woodDebris", "metalDebris", "glassDebris", "trash", "meat", "woodCreak"):
                 out[role[0].upper() + role[1:]] += files
             elif role == "pebble":
                 out["Pebbles"] += files
@@ -499,11 +499,11 @@ def plugin(made, templates):
 
 
 # Mesh flags for debris, in the order the plugin reads the columns.
-UNDERFOOT = ("pebbles", "wood", "metal", "glass", "trash")
+UNDERFOOT = ("pebbles", "wood", "metal", "glass", "trash", "meat")
 
 
 def mesh_list(picks):
-    lines = ["# model\tdensity\ttrunk\toverhead\tsnap\tshape\tradius\ttrunkRadius\theight\tboxX\tboxY\tlength\twidth\tangle\tpebbles\twood\tmetal\tglass\ttrash"]
+    lines = ["# model\tdensity\ttrunk\toverhead\tsnap\tshape\tradius\ttrunkRadius\theight\tboxX\tboxY\tlength\twidth\tangle\tpebbles\twood\tmetal\tglass\ttrash\tmeat"]
     for model, pick in sorted(picks["meshes"].items()):
         density = pick.get("density", "none")
         if density == "none" and not (pick.get("trunk") or pick.get("overhead") or pick.get("snap")

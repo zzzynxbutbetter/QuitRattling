@@ -21,9 +21,12 @@ namespace Foliage
 			{ Sound::kMetalDebris, &Settings::Values::metalDebrisOn, &Settings::Values::metalDebris },
 			{ Sound::kGlassDebris, &Settings::Values::glassOn, &Settings::Values::glass },
 			{ Sound::kTrash, &Settings::Values::trashOn, &Settings::Values::trash },
+			{ Sound::kMeat, &Settings::Values::meatOn, &Settings::Values::meat },
 			{ Sound::kStickSnap, &Settings::Values::snapOn, &Settings::Values::snap } };
 		constexpr std::size_t  kColumns = std::size(kUnder) - 1;
 		constexpr std::uint8_t kSticks = 1 << kColumns;
+		constexpr std::uint8_t kMetal = 1 << 2;
+		constexpr std::uint8_t kMeat = 1 << 5;
 
 		struct Mesh
 		{
@@ -54,6 +57,7 @@ namespace Foliage
 
 		std::unordered_map<std::string, Mesh> meshes;
 		std::vector<Plant>                    plants;
+		std::vector<std::pair<RE::NiPointer<RE::Actor>, std::uint8_t>> corpses;  // with what each sounds like
 		RE::NiPoint3                          scanned;
 		float                                 scanAge = 1000.0F;
 
@@ -77,6 +81,65 @@ namespace Foliage
 			return out;
 		}
 
+		// Mutilated Dead Bodies' meshes count without being listed: what lies low enough to step on.
+		const Mesh* Body(const std::string& a_model, const RE::TESBoundObject& a_base)
+		{
+			const auto& low = a_base.boundData.boundMin;
+			const auto& high = a_base.boundData.boundMax;
+			if (!a_model.starts_with("mutilateddeadbodies\\") || low.z > 40 || high.z > 100) {
+				return nullptr;
+			}
+			Mesh mesh;
+			mesh.under = kMeat;
+			mesh.box = true;
+			mesh.boxX = (low.x + high.x) / 2.0F;
+			mesh.boxY = (low.y + high.y) / 2.0F;
+			mesh.length = static_cast<float>(high.x - low.x);
+			mesh.width = static_cast<float>(high.y - low.y);
+			mesh.height = static_cast<float>(high.z);
+			return &meshes.emplace(a_model, mesh).first->second;
+		}
+
+		// What a dead actor sounds like underfoot: animals and ghouls like meat, gen 1 and 2 synths like
+		// metal, people not at all.
+		std::uint8_t Remains(const RE::Actor& a_actor)
+		{
+			const auto race = a_actor.GetRace();
+			if (!race) {
+				return 0;
+			}
+			if (race->HasKeywordString("ActorTypeSynth")) {
+				return kMetal;
+			}
+			for (const auto keyword : { "ActorTypeAnimal", "ActorTypeCreature", "ActorTypeGhoul", "ActorTypeFeralGhoul" }) {
+				if (race->HasKeywordString(keyword)) {
+					return kMeat;
+				}
+			}
+			// These two Far Harbor creatures have no type keyword.
+			const std::string_view name{ race->formEditorID.c_str() };
+			return name.contains("FogCrawler") || name.contains("HermitCrab") ? kMeat : 0;
+		}
+
+		// Whether the feet are on a corpse, going by its bounds, which follow the ragdoll.
+		std::uint8_t CorpsesAt(const RE::NiPoint3& a_position)
+		{
+			std::uint8_t under = 0;
+			for (const auto& [actor, kind] : corpses) {
+				const auto object = actor->Get3D();
+				if (!object) {
+					continue;
+				}
+				const auto& bound = object->worldBound;
+				const auto  dx = a_position.x - bound.center.x;
+				const auto  dy = a_position.y - bound.center.y;
+				if (std::hypot(dx, dy) < bound.fRadius * 0.6F && std::abs(a_position.z - bound.center.z) < bound.fRadius + 20.0F) {
+					under |= kind;
+				}
+			}
+			return under;
+		}
+
 		const Mesh* Find(const RE::TESForm* a_base)
 		{
 			const RE::TESModel* model = nullptr;
@@ -90,14 +153,18 @@ namespace Foliage
 			case RE::ENUM_FORM_ID::kTREE:
 				model = static_cast<const RE::TESObjectTREE*>(a_base);
 				break;
+			case RE::ENUM_FORM_ID::kCONT:
+				model = static_cast<const RE::TESObjectCONT*>(a_base);
+				break;
 			case RE::ENUM_FORM_ID::kFLOR:
 				model = static_cast<const RE::TESFlora*>(a_base);
 				break;
 			default:
 				return nullptr;
 			}
-			const auto entry = meshes.find(Lower(model->GetModel()));
-			return entry != meshes.end() ? &entry->second : nullptr;
+			const auto name = Lower(model->GetModel());
+			const auto entry = meshes.find(name);
+			return entry != meshes.end() ? &entry->second : Body(name, *static_cast<const RE::TESBoundObject*>(a_base));
 		}
 
 		void Add(std::uint32_t a_id, const Mesh* a_mesh, const RE::NiPoint3& a_position, float a_angle, float a_scale)
@@ -108,6 +175,7 @@ namespace Foliage
 		void Scan(const RE::NiPoint3& a_origin)
 		{
 			plants.clear();
+			corpses.clear();
 			const auto tes = RE::TES::GetSingleton();
 			if (!tes) {
 				return;
@@ -119,6 +187,13 @@ namespace Foliage
 					return RE::BSContainer::ForEachResult::kContinue;
 				}
 				++references;
+				if (a_ref->Is(RE::ENUM_FORM_ID::kACHR)) {
+					const auto actor = static_cast<RE::Actor*>(a_ref);
+					if (const auto kind = actor->IsDead(true) ? Remains(*actor) : std::uint8_t{ 0 }) {
+						corpses.emplace_back(RE::NiPointer<RE::Actor>(actor), kind);
+					}
+					return RE::BSContainer::ForEachResult::kContinue;
+				}
 				const auto position = a_ref->GetPosition();
 				const auto angle = a_ref->GetAngleZ();
 				const auto scale = a_ref->refScale / 100.0F;
@@ -320,6 +395,7 @@ namespace Foliage
 	void Reset()
 	{
 		plants.clear();
+		corpses.clear();
 		scanAge = 1000.0F;
 	}
 
@@ -381,8 +457,11 @@ namespace Foliage
 		a_state.touching = std::move(touching);
 
 		// Underfoot sounds belong to the footfall.
-		if (underfoot && a_state.stepped && !a_state.inAir) {
-			PlayUnder(a_actor, a_state, underfoot, pace);
+		if (a_state.stepped && !a_state.inAir) {
+			underfoot |= CorpsesAt(a_state.position);
+			if (underfoot) {
+				PlayUnder(a_actor, a_state, underfoot, pace);
+			}
 		}
 
 		// The rustle lasts as long as the actor is moving inside a plant.

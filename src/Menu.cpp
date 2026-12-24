@@ -113,6 +113,7 @@ namespace Menu
 				Sound("Metal debris", &V::metalDebrisOn, &V::metalDebris, "Stepping onto scrap metal.");
 				Sound("Glass", &V::glassOn, &V::glass, "Stepping onto broken glass.");
 				Sound("Trash", &V::trashOn, &V::trash, "Stepping onto litter.");
+				Sound("Corpses", &V::meatOn, &V::meat, "Stepping on dead animals and ghouls. Dead synths use Metal debris.");
 				Sound("Wood creaks", &V::creakOn, &V::creak, "Now and then, walking on a wooden floor.");
 			}
 

@@ -48,6 +48,14 @@
   `JumpDown`, the names in the game's footstep records, read through the actor's event sink
   (`Footsteps`, 1.10.163 vtable slot). An actor that moves for a second without one gets steps counted
   by distance instead (**verify** that events arrive in first person and for NPCs).
+- **Corpses** (`meat`) sound underfoot: dead animals, creatures and ghouls, by race keyword; gen 1
+  and 2 synths (`ActorTypeSynth`) give the metal debris sound, and people and super mutants nothing.
+  The feet are on one within 0.6 of its 3D bounds' radius, as bounds follow the ragdoll (**verify**
+  in game). Corpse props are flagged `meat` in the picker; `skeleton`s aren't listed.
+- **Mutilated Dead Bodies** meshes (`mutilateddeadbodies\`) count as `meat` at run time, unlisted, if
+  they lie low (bottom under 40 units, top under 100): hung and crucified displays stay silent.
+- **Commonwealth glass:** only the DLC debris meshes lie on floors. The base game's `BldGlassChunk`
+  pieces are upright shards for window frames, and no debris mesh of its uses a glass material.
 - **Wood creaks** follow the floor, not meshes: on a footstep at least 150 units after the last
   chance, one in five casts a ray downward and creaks if the material is wood, at most one per 4 s.
   `underChance` doesn't apply: they are meant to be occasional. Player only, 1.10.163 only (**verify**

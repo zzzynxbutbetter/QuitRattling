@@ -25,7 +25,7 @@ namespace Settings
 		constexpr Number kNumbers[] = { { "master", &Values::master }, { "foliage", &Values::foliage },
 			{ "snap", &Values::snap }, { "pebble", &Values::pebble },
 			{ "woodDebris", &Values::woodDebris }, { "metalDebris", &Values::metalDebris }, { "glass", &Values::glass },
-			{ "trash", &Values::trash }, { "creak", &Values::creak }, { "underChance", &Values::underChance },
+			{ "trash", &Values::trash }, { "meat", &Values::meat }, { "creak", &Values::creak }, { "underChance", &Values::underChance },
 			{ "slideAngle", &Values::slideAngle }, { "leaves", &Values::leaves },
 			{ "slide", &Values::slide }, { "impact", &Values::impact }, { "npc", &Values::npc },
 			{ "slowVolume", &Values::slowVolume }, { "fastVolume", &Values::fastVolume }, { "npcDistance", &Values::npcDistance },
@@ -33,7 +33,7 @@ namespace Settings
 		constexpr Switch kSwitches[] = { { "clothOn", &Values::clothOn }, { "gearOn", &Values::gearOn },
 			{ "foliageOn", &Values::foliageOn }, { "snapOn", &Values::snapOn }, { "pebbleOn", &Values::pebbleOn },
 			{ "woodDebrisOn", &Values::woodDebrisOn }, { "metalDebrisOn", &Values::metalDebrisOn },
-			{ "glassOn", &Values::glassOn }, { "trashOn", &Values::trashOn }, { "creakOn", &Values::creakOn },
+			{ "glassOn", &Values::glassOn }, { "trashOn", &Values::trashOn }, { "meatOn", &Values::meatOn }, { "creakOn", &Values::creakOn },
 			{ "leavesOn", &Values::leavesOn }, { "slideOn", &Values::slideOn }, { "impactOn", &Values::impactOn },
 			{ "npcOn", &Values::npcOn }, { "debug", &Values::debug } };
 		// Written as clothWalk, clothRun and so on.

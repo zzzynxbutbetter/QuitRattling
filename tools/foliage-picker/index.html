@@ -56,7 +56,7 @@
   <div id="side">
     <div id="filters">
       <input id="search" placeholder="Search (space = and, | = or)">
-      <select id="show"><option value="all">All</option><option value="todo">Not flagged</option><option value="yes">Flagged in</option><option value="no">Rejected</option><option value="pebbles">Rocks and rubble</option><option value="wood">Wood debris</option><option value="metal">Metal debris</option><option value="glass">Glass</option><option value="trash">Trash</option></select>
+      <select id="show"><option value="all">All</option><option value="todo">Not flagged</option><option value="yes">Flagged in</option><option value="no">Rejected</option><option value="pebbles">Rocks and rubble</option><option value="wood">Wood debris</option><option value="metal">Metal debris</option><option value="glass">Glass</option><option value="trash">Trash</option><option value="meat">Corpses</option></select>
       <select id="sort"><option value="placed">Most placed</option><option value="name">Name</option></select>
     </div>
     <div id="list"></div>
@@ -78,7 +78,7 @@ const ROLES = [["rustleLight", "Rustle: low", "1"], ["rustleHeavy", "Rustle: hig
                ["hitWood", "Hit: wood / trunk", "7"], ["gearMetal", "Gear: metal", "9"], ["clothMove", "Cloth movement", "c"],
                ["pebble", "Pebbles", "p"], 
                ["woodDebris", "Wood debris", "q"], ["metalDebris", "Metal debris", "e"], ["glassDebris", "Glass", "g"],
-               ["trash", "Trash", "t"], ["woodCreak", "Wood creak", "k"]];
+               ["trash", "Trash", "t"], ["woodCreak", "Wood creak", "k"], ["meat", "Corpse", "m"]];
 // A search is substrings joined by |.
 const SEARCHES = [["Foliage", "bush|foliage|leaf|leaves|plant|shrub|brush|grass|branch|twig|rustle"],
                   ["Wood", "wood|tree|branch|trunk"], ["Concrete", "concrete|stone|brick|rock"], ["Metal hits", "phygenericmetal|phybodymetal|phymetal"],
@@ -89,11 +89,12 @@ const SEARCHES = [["Foliage", "bush|foliage|leaf|leaves|plant|shrub|brush|grass|
                   ["Metal debris", "phygenericmetal|metalcantin|phychain|componentsmetalheavy|componentsgears|componentsscrews"],
                   ["Glass", "phyglass|phyceramic|componentsglass|glassbreak"],
                   ["Trash", "phypaper|boxcardboard|componentspaper|componentsplastic|metalcantin"],
+                  ["Corpse", "impact_flesh|flesh_h|flesh_l|human_butcher|ingredient_meat|blood_leaf|claw\\w*flesh|claw\\w*_flesh|mirelurkegg"],
                   ["Wood creak", "ambrintwood|floor_wood_creak|wood_creaky|harbor_dock_creak_a|diamondcityshack_creak|sanctuaryhouseruin"],
                   
                   ["All", ""]];
 // Mesh flags for debris underfoot.
-const UNDER = ["pebbles", "wood", "metal", "glass", "trash"];
+const UNDER = ["pebbles", "wood", "metal", "glass", "trash", "meat"];
 const NO_UNDER = Object.fromEntries(UNDER.map(key => [key, false]));
 const under = pick => UNDER.some(key => pick?.[key]);
 
@@ -109,6 +110,7 @@ const PRESETS = [
   { key: "8", label: "Metal debris", set: { density: "none", trunk: false, overhead: false, snap: false, ...NO_UNDER, metal: true } },
   { key: "9", label: "Glass", set: { density: "none", trunk: false, overhead: false, snap: false, ...NO_UNDER, glass: true } },
   { key: "-", label: "Trash", set: { density: "none", trunk: false, overhead: false, snap: false, ...NO_UNDER, trash: true } },
+  { key: "=", label: "Corpse", set: { density: "none", trunk: false, overhead: false, snap: false, ...NO_UNDER, meat: true } },
   { key: "0", label: "Nothing", set: { density: "none", trunk: false, overhead: false, snap: false, ...NO_UNDER } },
 ];
 const BOX_KEYS = ["boxX", "boxY", "length", "width", "angle"];
@@ -638,7 +640,7 @@ async function meshDetail(item, keepView = false) {
     toggle("E  Leaves above", pick?.overhead, () => change(one("overhead", !flags.overhead))),
     toggle("R  Stick snap", pick?.snap, () => change(one("snap", !flags.snap))),
     toggle(`T  Shape: ${kind}`, kind === "box", () => change({ shape: kind === "box" ? "cylinder" : "box" })),
-    ...[["Y", "Pebbles", "pebbles"], ["U", "Wood", "wood"], ["I", "Metal", "metal"], ["O", "Glass", "glass"], ["P", "Trash", "trash"]]
+    ...[["Y", "Pebbles", "pebbles"], ["U", "Wood", "wood"], ["I", "Metal", "metal"], ["O", "Glass", "glass"], ["P", "Trash", "trash"], ["[", "Corpse", "meat"]]
       .map(([letter, label, key]) => toggle(`${letter}  ${label}`, pick?.[key], () => change(one(key, !flags[key])))));
   $("detail").replaceChildren(
     el("h2", { textContent: item.model }),
