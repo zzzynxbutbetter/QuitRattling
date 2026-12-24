@@ -57,7 +57,8 @@ namespace Actors
 		const auto pace = natural < (walk + full) / 2.0F ? 0.5F * setting * std::min(natural / walk, 1.2F) :
 		                                                   setting * std::min(natural / full, 1.4F);
 		if (pace >= 1.0F) {
-			return std::min(pace, 1.4F);
+			// Full boost from a pace of 1.4: MAIM speed 11, or a sprint.
+			return std::lerp(1.0F, Settings::values.fastVolume, std::min((pace - 1.0F) / 0.4F, 1.0F));
 		}
 		if (a_state.sneaking) {
 			return std::max(pace - 0.5F, 0.0F) * 2.0F;

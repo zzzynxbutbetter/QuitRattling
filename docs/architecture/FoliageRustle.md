@@ -31,9 +31,12 @@
   replace them: MAIM Speed makes them 130/300 standing and 90/165 crouched, against vanilla's 93/373.
   So a Caps Lock walk (130) really is close to a MAIM 5 run (150). The player's crouched type is
   assumed to be `NPC_Sneaking` (**verify** with the "Into a plant" debug log line).
-- **Leaves above** is one light 1.6 s stir per shake (only the actor's brush against the tree causes
-  it, so no dense 3.5 s wash), built offline from four short high-passed pieces of the flagged clips, and played 0.2 s after the contact, halfway up the plant (capped 900 units up, so distance doesn't
-  swallow it) for the player too. At most one per 2 s from walking under leaves.
+- **Leaves above** is two light 1.6 s stirs per shake (only the actor's brush against the tree
+  causes it, so no dense 3.5 s wash), built offline from four short high-passed pieces of the flagged
+  clips: one 0.15 s after the contact a third of the way up, one at 0.25 s two thirds up, so the shake
+  travels up the tree. Played in the world for the player too, with a longer falloff than other
+  positional sounds (600 to 3000 units) or tall trees swallow them. At most one shake per 2 s from
+  walking under leaves.
 - **Pebbles:** meshes flagged `pebbles` (rocks and rubble) crunch on stepping in, like stick snaps,
   with the `pebble` sounds. Silent until both are flagged in the picker.
 - **Grass cover never rustles:** `GRAS` instances (what `tg` toggles) are not references.

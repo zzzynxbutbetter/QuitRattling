@@ -25,7 +25,7 @@ namespace Settings
 		constexpr Number kNumbers[] = { { "master", &Values::master }, { "foliage", &Values::foliage },
 			{ "snap", &Values::snap }, { "pebble", &Values::pebble }, { "leaves", &Values::leaves },
 			{ "slide", &Values::slide }, { "impact", &Values::impact }, { "npc", &Values::npc },
-			{ "slowVolume", &Values::slowVolume }, { "npcDistance", &Values::npcDistance },
+			{ "slowVolume", &Values::slowVolume }, { "fastVolume", &Values::fastVolume }, { "npcDistance", &Values::npcDistance },
 			{ "npcCount", &Values::npcCount } };
 		constexpr Switch kSwitches[] = { { "clothOn", &Values::clothOn }, { "gearOn", &Values::gearOn },
 			{ "foliageOn", &Values::foliageOn }, { "snapOn", &Values::snapOn }, { "pebbleOn", &Values::pebbleOn },

@@ -171,12 +171,25 @@ namespace Foliage
 			return std::clamp(size, kSmallest, 1.0F);
 		}
 
-		// Halfway up the tree, but not so high that it fades out with distance.
-		RE::NiPoint3 Crown(const Plant& a_plant)
+		void PlayLeaves(RE::Actor& a_actor, Actors::State& a_state)
 		{
-			auto position = a_plant.position;
-			position.z += std::clamp(a_plant.mesh->height * a_plant.scale * 0.5F, 150.0F, 900.0F);
-			return position;
+			// When, how far up the tree, and a pitch apart so the two never sound doubled.
+			struct Shake
+			{
+				float time, height, pitch;
+			};
+			constexpr Shake kShakes[] = { { 0.15F, 1.0F / 3.0F, 0.95F }, { 0.25F, 2.0F / 3.0F, 1.06F } };
+
+			a_state.leavesAge += a_state.frameTime;
+			while (a_state.leavesPlayed < std::size(kShakes) && a_state.leavesAge >= kShakes[a_state.leavesPlayed].time) {
+				const auto& shake = kShakes[a_state.leavesPlayed++];
+				auto        position = a_state.leavesBase;
+				position.z += a_state.leavesHeight * shake.height;
+				if (Settings::values.leavesOn) {
+					Sounds::Play(Sound::kLeavesAbove, a_actor,
+						Actors::Scale(a_actor, a_state.leavesVolume * Settings::values.leaves), shake.pitch, nullptr, &position);
+				}
+			}
 		}
 
 		void Play(RE::Actor& a_actor, Sound a_sound, float a_volume)
@@ -243,17 +256,19 @@ namespace Foliage
 			const auto distance = std::hypot(dx, dy);
 			if (distance < mesh.trunkRadius * plant.scale + kActorRadius + 10.0F && distance > 0.0F &&
 				-(dx * a_state.direction.x + dy * a_state.direction.y) / distance > 0.4F) {
-				return Trunk{ mesh.overhead, Crown(plant) };
+				return Trunk{ mesh.overhead, plant.position, mesh.height * plant.scale };
 			}
 		}
 		return std::nullopt;
 	}
 
-	void ShakeLeaves(Actors::State& a_state, const RE::NiPoint3& a_crown, float a_volume)
+	void ShakeLeaves(Actors::State& a_state, const RE::NiPoint3& a_base, float a_height, float a_volume)
 	{
-		a_state.leavesDelay = 0.2F;
+		a_state.leavesPlayed = 0;
+		a_state.leavesAge = 0.0F;
 		a_state.leavesVolume = a_volume;
-		a_state.leavesAt = a_crown;
+		a_state.leavesHeight = std::clamp(a_height, 300.0F, 2400.0F);
+		a_state.leavesBase = a_base;
 	}
 
 	void Reset()
@@ -277,10 +292,7 @@ namespace Foliage
 		a_state.hitCooldown -= delta;
 		a_state.leavesCooldown -= delta;
 		const auto pace = Actors::PaceFactor(a_actor, a_state);
-		if (a_state.leavesDelay > 0.0F && (a_state.leavesDelay -= delta) <= 0.0F && Settings::values.leavesOn) {
-			Sounds::Play(Sound::kLeavesAbove, a_actor,
-				Actors::Scale(a_actor, a_state.leavesVolume * Settings::values.leaves), 1.0F, nullptr, &a_state.leavesAt);
-		}
+		PlayLeaves(a_actor, a_state);
 
 		std::vector<std::uint32_t> touching;
 		const Plant*               deepest = nullptr;
@@ -325,7 +337,7 @@ namespace Foliage
 			}
 			if (isNew && mesh.overhead && !mesh.trunk && a_state.speed > 60.0F && a_state.leavesCooldown <= 0.0F) {
 				a_state.leavesCooldown = 2.0F;
-				ShakeLeaves(a_state, Crown(plant), 0.5F);
+				ShakeLeaves(a_state, plant.position, mesh.height * plant.scale, 1.0F);
 			}
 		}
 		a_state.touching = std::move(touching);

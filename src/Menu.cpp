@@ -90,6 +90,12 @@ namespace Menu
 				Sound("Stick snaps", &V::snapOn, &V::snap, "Stepping into dry wood and brush.");
 				Sound("Pebbles", &V::pebbleOn, &V::pebble, "Stepping onto loose rock and rubble.");
 				Sound("Leaves above", &V::leavesOn, &V::leaves, "Branches shaking overhead.");
+				Number("Fast movement volume", &V::fastVolume, 2.0F, 1.0F);
+				if (ImGui::IsItemHovered()) {
+					ImGui::SetTooltip("%s",
+						"How much louder bush, stick and pebble sounds get when sprinting or at MAIM speed 11. 1 is no boost. "
+						"Volume never goes past full, so a slider near 1 leaves little room.");
+				}
 				Number("Walking volume", &V::slowVolume);
 				if (ImGui::IsItemHovered()) {
 					ImGui::SetTooltip("%s",

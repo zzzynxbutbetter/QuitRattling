@@ -45,9 +45,11 @@ namespace Actors
 		float                      snapCooldown = 0.0F;
 		float                      hitCooldown = 0.0F;
 		float                      leavesCooldown = 0.0F;
-		float                      leavesDelay = 0.0F;  // until the shake is heard; 0 for none
+		std::size_t                leavesPlayed = 2;  // of the shake's two sounds
+		float                      leavesAge = 0.0F;
 		float                      leavesVolume = 0.0F;
-		RE::NiPoint3               leavesAt;
+		float                      leavesHeight = 0.0F;
+		RE::NiPoint3               leavesBase;
 
 		// How long the actor has been all but still. Wall and trunk hits wait for kStopTime of it, as
 		// physics steps can leave single frames without movement.

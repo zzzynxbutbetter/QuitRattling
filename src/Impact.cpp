@@ -173,7 +173,7 @@ namespace Impact
 		Sounds::Play(SoundFor(hit.surface, speed), a_actor,
 			Actors::Scale(a_actor, std::clamp(speed / 450.0F, 0.5F, 1.0F) * Settings::values.impact));
 		if (trunk && trunk->leaves) {
-			Foliage::ShakeLeaves(a_state, trunk->crown, std::clamp(speed / 600.0F, 0.3F, 0.7F));
+			Foliage::ShakeLeaves(a_state, trunk->base, trunk->height, std::clamp(speed / 300.0F, 0.6F, 1.0F));
 		}
 		a_state.hitCooldown = 0.8F;
 		a_state.peakSpeed = 0.0F;

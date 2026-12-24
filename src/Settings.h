@@ -44,6 +44,8 @@ namespace Settings
 
 		// Share of the plant and pebble volume left when walking slowly, standing. Crouched is silent.
 		float slowVolume = 0.2F;
+		// Their volume when sprinting or at MAIM speed 11, against 1 at speed 9.
+		float fastVolume = 1.4F;
 
 		float npcDistance = 1800.0F;
 		float npcCount = 8.0F;

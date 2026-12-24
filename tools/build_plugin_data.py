@@ -29,6 +29,9 @@ PLAYER_TEMPLATE = "FSTPlayerDirtLeavesRun"
 NPC_TEMPLATE = "FSTNPCBushCollisionTestWalk"
 FIRST_ID = 0x800
 NPC_OFFSET = 0x20  # an NPC descriptor's ID is the player's plus this
+# Output models (Fallout4.esm) for positional sounds that must carry further than the template's
+# 150 to 1500 units. SOMMono03000: full to 600, gone at 3000.
+FAR_OUTPUT = {"LeavesAbove": 0x000ABEF3}
 
 RATE = 44100
 PEAK = 10 ** (-3 / 20)  # every one-shot file is levelled to this
@@ -300,6 +303,8 @@ def plugin(made, templates):
             paths = b"".join(subrecord(b"ANAM", f"data\\Sound\\FX\\QuitRattling\\{f}".encode() + b"\0")
                              for f in made[name])
             for kind, value in template:
+                if kind == b"ONAM" and name in FAR_OUTPUT and offset == NPC_OFFSET:
+                    value = struct.pack("<I", FAR_OUTPUT[name])
                 body += subrecord(kind, value)
                 if kind == b"GNAM":  # vanilla order: CNAM, GNAM, then the files
                     body += paths
