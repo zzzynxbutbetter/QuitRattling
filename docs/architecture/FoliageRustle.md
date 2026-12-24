@@ -38,7 +38,8 @@
   eight takes made from the `leavesAbove` clips, each its own descriptor (the engine picks among a
   descriptor's files itself), and the plugin picks two different ones. These files
   are levelled to -28 dB RMS (slider 0.6 is as loud as the level the user
-  settled on by ear) and carry a baked 1.1 s reverb for a sense of space. Played in the world for the player too, with a longer falloff than other
+  settled on by ear) and carry a baked open-air echo: seven faint, dull returns
+  between 0.11 and 0.9 s. A dense decaying tail was heard as a small or medium room. Played in the world for the player too, with a longer falloff than other
   positional sounds (600 to 3000 units) or tall trees swallow them. At most one shake per 2 s from
   walking under leaves.
 - **Pebbles:** meshes flagged `pebbles` (rocks and rubble) crunch on stepping in, like stick snaps,

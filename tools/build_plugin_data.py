@@ -52,9 +52,12 @@ CANOPY_SECONDS = 1.6
 CANOPY_PIECES = 4
 CANOPY_HIGH_PASS = 500
 CANOPY_LEVEL = -28  # dB RMS over the first second
-# Baked-in space around it: seconds to die away by 60 dB, and its level against the dry sound.
-REVERB_SECONDS = 1.1
-REVERB_MIX = -9
+# Baked-in space around it: when the first and last returns come back, how many there are and their
+# level against the dry sound.
+REVERB_FIRST = 0.11
+REVERB_SECONDS = 0.9
+REVERB_RETURNS = 7
+REVERB_MIX = -15
 CLOTH_STYLES = {"tail": (1.0, 4), "slow": (0.6, 3)}  # playback speed, pieces at once
 
 # Order fixes each record's form ID and must match the Sound enum in src/Sounds.h.
@@ -222,14 +225,22 @@ def limit(samples, boost, ceiling=10 ** (-0.5 / 20)):
 
 
 def reverb(dry, random):
-    """The sound in an open wood: a short gap, then a thin, fading scatter of reflections."""
-    time = np.arange(int(RATE * REVERB_SECONDS)) / RATE
-    impulse = random.standard_normal(len(time)) * 10 ** (-3 * time / REVERB_SECONDS)
-    impulse[:int(RATE * 0.025)] = 0
-    # Foliage and air take the top off the reflections.
+    """The sound in an open wood: no walls, so nothing early or dense, only a few faint returns from
+    trunks further off, spread out in time."""
+    impulse = np.zeros(int(RATE * REVERB_SECONDS))
+    burst = int(RATE * 0.008)
+    # One return in each stretch, so they neither bunch up nor keep a beat.
+    edges = np.linspace(REVERB_FIRST, REVERB_SECONDS - 0.01, REVERB_RETURNS + 1)
+    for start, end in zip(edges[:-1], edges[1:]):
+        at = random.uniform(start, end)
+        first = int(at * RATE)
+        piece = random.standard_normal(burst) * np.linspace(1, 0, burst) * random.uniform(0.5, 1.0)
+        piece = piece[:len(impulse) - first]
+        impulse[first:first + len(piece)] += piece * (REVERB_FIRST / at)  # weaker with distance
+    # Foliage and air take the top off the returns.
     spectrum = np.fft.rfft(impulse)
     frequency = np.fft.rfftfreq(len(impulse), 1 / RATE)
-    impulse = high_pass(np.fft.irfft(spectrum / (1 + (frequency / 5000) ** 2), len(impulse)), 500)
+    impulse = high_pass(np.fft.irfft(spectrum / (1 + (frequency / 3000) ** 2), len(impulse)), 500)
     size = len(dry) + len(impulse)
     wet = np.fft.irfft(np.fft.rfft(dry, size) * np.fft.rfft(impulse, size), size)
     wet *= 10 ** (REVERB_MIX / 20) * np.linalg.norm(dry) / np.linalg.norm(wet)
