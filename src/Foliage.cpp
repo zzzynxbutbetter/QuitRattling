@@ -9,6 +9,19 @@ namespace Foliage
 	{
 		using Sounds::Sound;
 
+		// What can lie underfoot, in the order of the mesh list's last columns.
+		struct Under
+		{
+			Sound sound;
+			bool Settings::Values::*on;
+			float Settings::Values::*volume;
+		};
+		constexpr Under kUnder[] = { { Sound::kPebbles, &Settings::Values::pebbleOn, &Settings::Values::pebble },
+			{ Sound::kWoodDebris, &Settings::Values::woodDebrisOn, &Settings::Values::woodDebris },
+			{ Sound::kMetalDebris, &Settings::Values::metalDebrisOn, &Settings::Values::metalDebris },
+			{ Sound::kGlassDebris, &Settings::Values::glassOn, &Settings::Values::glass },
+			{ Sound::kTrash, &Settings::Values::trashOn, &Settings::Values::trash } };
+
 		struct Mesh
 		{
 			bool  heavy = false;
@@ -16,7 +29,7 @@ namespace Foliage
 			bool  trunk = false;
 			bool  overhead = false;
 			bool  snap = false;
-			bool  pebbles = false;
+			std::uint8_t under = 0;  // debris underfoot, a bit for each of kUnder
 			bool  box = false;
 			float radius = 0, trunkRadius = 0, height = 0;
 			float boxX = 0, boxY = 0, length = 0, width = 0, angle = 0;
@@ -203,6 +216,24 @@ namespace Foliage
 			Sounds::Play(a_sound, a_actor, Actors::Scale(a_actor, a_volume));
 		}
 
+		// A mixed pile gives one of its sounds each time.
+		void PlayUnder(RE::Actor& a_actor, const Actors::State& a_state, std::uint8_t a_under, float a_pace)
+		{
+			std::array<const Under*, std::size(kUnder)> on{};
+			std::size_t                                 count = 0;
+			for (std::size_t i = 0; i < std::size(kUnder); ++i) {
+				if ((a_under & (1 << i)) && Settings::values.*kUnder[i].on) {
+					on[count++] = &kUnder[i];
+				}
+			}
+			if (count == 0) {
+				return;
+			}
+			static std::minstd_rand engine{ std::random_device{}() };
+			const auto&             under = *on[engine() % count];
+			Play(a_actor, under.sound, (a_state.sneaking ? 0.6F : 1.0F) * a_pace * Settings::values.*under.volume);
+		}
+
 
 	}
 
@@ -230,7 +261,11 @@ namespace Foliage
 			mesh.trunk = number(2) > 0;
 			mesh.overhead = number(3) > 0;
 			mesh.snap = number(4) > 0;
-			mesh.pebbles = fields.size() > 14 && number(14) > 0;
+			for (std::size_t i = 0; i < std::size(kUnder); ++i) {
+				if (fields.size() > 14 + i && number(14 + i) > 0) {
+					mesh.under |= 1 << i;
+				}
+			}
 			mesh.box = fields[5] == "box";
 			mesh.radius = number(6);
 			mesh.trunkRadius = number(7);
@@ -308,13 +343,13 @@ namespace Foliage
 			const auto  dx = a_state.position.x - plant.position.x;
 			const auto  dy = a_state.position.y - plant.position.y;
 			// Rubble is picked without a height, and piles are walked over.
-			const auto  height = std::max(mesh.height * plant.scale, mesh.pebbles ? 150.0F : 60.0F);
+			const auto  height = std::max(mesh.height * plant.scale, mesh.under ? 150.0F : 60.0F);
 			const auto  dz = a_state.position.z - plant.position.z;
 			if (dz < -128.0F || dz > height) {
 				continue;
 			}
 
-			if (!mesh.rustles && !mesh.snap && !mesh.pebbles && !(mesh.overhead && !mesh.trunk)) {
+			if (!mesh.rustles && !mesh.snap && !mesh.under && !(mesh.overhead && !mesh.trunk)) {
 				continue;
 			}
 			const auto inside = Depth(plant, dx, dy);
@@ -337,9 +372,9 @@ namespace Foliage
 				Play(a_actor, Sound::kStickSnap,
 					(a_state.sneaking ? 0.6F : 1.0F) * pace * Settings::values.snap);
 			}
-			if (isNew && mesh.pebbles && Settings::values.pebbleOn && a_state.speed > 15.0F && a_state.snapCooldown <= 0.0F) {
+			if (isNew && mesh.under && a_state.speed > 15.0F && a_state.snapCooldown <= 0.0F) {
 				a_state.snapCooldown = 0.5F;
-				Play(a_actor, Sound::kPebbles, (a_state.sneaking ? 0.6F : 1.0F) * pace * Settings::values.pebble);
+				PlayUnder(a_actor, a_state, mesh.under, pace);
 			}
 			if (isNew && mesh.overhead && !mesh.trunk && a_state.speed > 60.0F && a_state.leavesCooldown <= 0.0F) {
 				a_state.leavesCooldown = 2.0F;

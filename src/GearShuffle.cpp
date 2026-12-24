@@ -77,7 +77,7 @@ namespace GearShuffle
 			}
 			Sounds::Play(a_sound, a_actor,
 				Actors::Scale(a_actor, a_volume * Settings::values.cloth[a_motion] * Random(0.85F, 1.0F)),
-				Random(0.92F, 1.08F), &a_state.clothSound);
+				Random(0.92F, 1.08F), a_motion == Motion::kTurn ? &a_state.turnCloth : &a_state.clothSound);
 		}
 
 		// Heavier gear is louder and a little lower.
@@ -91,7 +91,8 @@ namespace GearShuffle
 			const auto heaviness = Heaviness(a_state);
 			Sounds::Play(a_sound, a_actor,
 				Actors::Scale(a_actor, a_volume * Settings::values.gear[a_motion] * (0.6F + 0.4F * heaviness)),
-				Random(0.92F, 1.08F) - 0.06F * heaviness, &a_state.gearSound);
+				Random(0.92F, 1.08F) - 0.06F * heaviness,
+				a_motion == Motion::kTurn ? &a_state.turnGear : &a_state.gearSound);
 		}
 
 		// Uneducated Shooter leans the first-person body by rotating a node it inserts.

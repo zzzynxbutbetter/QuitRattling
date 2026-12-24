@@ -37,6 +37,11 @@ namespace Settings
 		float   foliage = 0.45F;  // bush rustle
 		float   snap = 0.45F;
 		float   pebble = 0.45F;
+		float   woodDebris = 0.45F;
+		float   metalDebris = 0.45F;
+		float   glass = 0.45F;
+		float   trash = 0.45F;
+		float   creak = 0.45F;  // wooden floors
 		float   leaves = 0.6F;
 		float   slide = 0.5F;
 		float   impact = 1.0F;  // walls and tree trunks
@@ -55,6 +60,11 @@ namespace Settings
 		bool foliageOn = true;
 		bool snapOn = true;
 		bool pebbleOn = true;
+		bool woodDebrisOn = true;
+		bool metalDebrisOn = true;
+		bool glassOn = true;
+		bool trashOn = true;
+		bool creakOn = true;
 		bool leavesOn = true;
 		bool slideOn = true;
 		bool impactOn = true;

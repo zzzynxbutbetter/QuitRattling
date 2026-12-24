@@ -11,7 +11,8 @@ namespace Sounds
 			"RustleHeavy", "StickSnap", "HitConcreteWalk", "HitConcreteRun", "HitConcreteSprint",
 			"HitWoodWalk", "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy",
 			"ClothMove", "GearMove",
-			"Pebbles", "FootSlide", "Leaves1", "Leaves2", "Leaves3", "Leaves4", "Leaves5", "Leaves6",
+			"Pebbles", "FootSlide", "WoodDebris", "MetalDebris", "GlassDebris", "Trash", "WoodCreak",
+			"Leaves1", "Leaves2", "Leaves3", "Leaves4", "Leaves5", "Leaves6",
 			"Leaves7", "Leaves8" };
 		static_assert(std::size(kNames) == kTotal);
 
@@ -56,7 +57,7 @@ namespace Sounds
 		std::size_t found = 0;
 		for (std::uint32_t i = 0; i < kTotal; ++i) {
 			playerForms[i] = data->LookupForm<RE::BGSSoundDescriptorForm>(0x800 + i, "QuitRattling.esl");
-			npcForms[i] = data->LookupForm<RE::BGSSoundDescriptorForm>(0x820 + i, "QuitRattling.esl");
+			npcForms[i] = data->LookupForm<RE::BGSSoundDescriptorForm>(0x840 + i, "QuitRattling.esl");
 			found += playerForms[i] != nullptr;
 		}
 		return found;

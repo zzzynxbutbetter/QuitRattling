@@ -42,8 +42,12 @@
   between 0.11 and 0.9 s. A dense decaying tail was heard as a small or medium room. Played in the world for the player too, with a longer falloff than other
   positional sounds (600 to 3000 units) or tall trees swallow them. At most one shake per 2 s from
   walking under leaves.
-- **Pebbles:** meshes flagged `pebbles` (rocks and rubble) crunch on stepping in, like stick snaps,
-  with the `pebble` sounds. Silent until both are flagged in the picker.
+- **Debris underfoot:** meshes flagged `pebbles`, `wood`, `metal`, `glass` or `trash` play that
+  kind's sounds on stepping in, like stick snaps; a mixed pile plays one of its kinds. Silent until
+  meshes and sounds are flagged in the picker.
+- **Wood creaks** follow the floor, not meshes: every 150 units the player moves, a one-in-five chance
+  of a ray downward, and a creak if the material is wood, at most one per 4 s. Player only, 1.10.163
+  only (**verify** how often it is heard).
 - **Grass cover never rustles:** `GRAS` instances (what `tg` toggles) are not references.
 - **Mesh list:** `QuitRattling_meshes.tsv`, generated from `data/foliage_picks.json`, editable by users
   so modded flora can be added without a rebuild.

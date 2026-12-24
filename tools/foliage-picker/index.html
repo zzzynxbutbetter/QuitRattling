@@ -56,7 +56,7 @@
   <div id="side">
     <div id="filters">
       <input id="search" placeholder="Search (space = and, | = or)">
-      <select id="show"><option value="all">All</option><option value="todo">Not flagged</option><option value="yes">Flagged in</option><option value="no">Rejected</option><option value="loose">Rocks and rubble</option></select>
+      <select id="show"><option value="all">All</option><option value="todo">Not flagged</option><option value="yes">Flagged in</option><option value="no">Rejected</option><option value="pebbles">Rocks and rubble</option><option value="wood">Wood debris</option><option value="metal">Metal debris</option><option value="glass">Glass</option><option value="trash">Trash</option></select>
       <select id="sort"><option value="placed">Most placed</option><option value="name">Name</option></select>
     </div>
     <div id="list"></div>
@@ -76,32 +76,48 @@ const el = (tag, props = {}, ...children) => {
 const ROLES = [["rustleLight", "Rustle: low", "1"], ["rustleHeavy", "Rustle: high", "2"], ["leavesAbove", "Leaves above", "3"],
                ["stickSnap", "Stick snap", "4"], ["hitConcrete", "Hit: concrete", "5"], ["hitMetal", "Hit: metal", "6"],
                ["hitWood", "Hit: wood / trunk", "7"], ["gearMetal", "Gear: metal", "9"], ["clothMove", "Cloth movement", "c"],
-               ["pebble", "Pebbles", "p"], ["footSlide", "Foot slide", "f"]];
+               ["pebble", "Pebbles", "p"], ["footSlide", "Foot slide", "f"],
+               ["woodDebris", "Wood debris", "q"], ["metalDebris", "Metal debris", "e"], ["glassDebris", "Glass", "g"],
+               ["trash", "Trash", "t"], ["woodCreak", "Wood creak", "k"]];
 // A search is substrings joined by |.
 const SEARCHES = [["Foliage", "bush|foliage|leaf|leaves|plant|shrub|brush|grass|branch|twig|rustle"],
                   ["Wood", "wood|tree|branch|trunk"], ["Concrete", "concrete|stone|brick|rock"], ["Metal hits", "phygenericmetal|phybodymetal|phymetal"],
                   ["Gear: metal", "componentsgears|componentsmetallight|componentssprings|componentsscrews|genericmetalsmall|phychain|metalcantin|ammosmall|toolsmall|armormechanist_move|packlayer|pistol10mmreloada|pistol10mmreloadb|handmaderiflepipeareloadb|minigunreloadb"],
                   ["Gear: weapon parts", "pistol10mmreload|fortyfourreload|huntingareload|combatreload|submachinegunreload|doublebarrelreload|handmadepistolpipeareload|handmaderiflepipeareload|handmadepistolrevolver|assaultreload"],
-                  ["Pebbles", "gravel|pebble|rubble|debris|phygenericstone|rockfall"],
+                  ["Pebbles", "gravel|concbroken|stonebroken|cave_debris|cave_region_debris|rockfall|phygenericstone"],
+                  ["Wood debris", "phywoodboard|phygenericwood|phywoodbroom|phybodymediumwood"],
+                  ["Metal debris", "phygenericmetal|metalcantin|phychain|componentsmetalheavy|componentsgears|componentsscrews"],
+                  ["Glass", "phyglass|phyceramic|componentsglass|glassbreak"],
+                  ["Trash", "phypaper|boxcardboard|componentspaper|componentsplastic|metalcantin"],
+                  ["Wood creak", "ambrintwood|floor_wood_creak|wood_creaky|harbor_dock_creak_a|diamondcityshack_creak|sanctuaryhouseruin"],
                   ["Foot slide", "jumpdown|jumpup|gravel_sprint|scuff|stop|land"],
                   ["All", ""]];
+// Mesh flags for debris underfoot.
+const UNDER = ["pebbles", "wood", "metal", "glass", "trash"];
+const NO_UNDER = Object.fromEntries(UNDER.map(key => [key, false]));
+const under = pick => UNDER.some(key => pick?.[key]);
+
 // What one mesh does. Each preset sets all five, so a single key or click finishes a mesh.
 const PRESETS = [
-  { key: "1", label: "Low rustle", set: { density: "low", trunk: false, overhead: false, snap: false, pebbles: false } },
-  { key: "2", label: "High rustle", set: { density: "high", trunk: false, overhead: false, snap: false, pebbles: false } },
-  { key: "3", label: "Trunk", set: { density: "none", trunk: true, overhead: false, snap: false, pebbles: false } },
-  { key: "4", label: "Trunk + leaves above", set: { density: "none", trunk: true, overhead: true, snap: false, pebbles: false } },
-  { key: "5", label: "Stick snap", set: { density: "none", trunk: false, overhead: false, snap: true, pebbles: false } },
-  { key: "6", label: "Pebbles", set: { density: "none", trunk: false, overhead: false, snap: false, pebbles: true } },
-  { key: "0", label: "Nothing", set: { density: "none", trunk: false, overhead: false, snap: false, pebbles: false } },
+  { key: "1", label: "Low rustle", set: { density: "low", trunk: false, overhead: false, snap: false, ...NO_UNDER } },
+  { key: "2", label: "High rustle", set: { density: "high", trunk: false, overhead: false, snap: false, ...NO_UNDER } },
+  { key: "3", label: "Trunk", set: { density: "none", trunk: true, overhead: false, snap: false, ...NO_UNDER } },
+  { key: "4", label: "Trunk + leaves above", set: { density: "none", trunk: true, overhead: true, snap: false, ...NO_UNDER } },
+  { key: "5", label: "Stick snap", set: { density: "none", trunk: false, overhead: false, snap: true, ...NO_UNDER } },
+  { key: "6", label: "Pebbles", set: { density: "none", trunk: false, overhead: false, snap: false, ...NO_UNDER, pebbles: true } },
+  { key: "7", label: "Wood debris", set: { density: "none", trunk: false, overhead: false, snap: false, ...NO_UNDER, wood: true } },
+  { key: "8", label: "Metal debris", set: { density: "none", trunk: false, overhead: false, snap: false, ...NO_UNDER, metal: true } },
+  { key: "9", label: "Glass", set: { density: "none", trunk: false, overhead: false, snap: false, ...NO_UNDER, glass: true } },
+  { key: "-", label: "Trash", set: { density: "none", trunk: false, overhead: false, snap: false, ...NO_UNDER, trash: true } },
+  { key: "0", label: "Nothing", set: { density: "none", trunk: false, overhead: false, snap: false, ...NO_UNDER } },
 ];
 const BOX_KEYS = ["boxX", "boxY", "length", "width", "angle"];
 const shapeOf = (pick, item) => pick?.shape ?? (item.elongated ? "box" : "cylinder");
-const hasArea = pick => pick.density === "low" || pick.density === "high" || !!pick.overhead || !!pick.snap || !!pick.pebbles;
+const hasArea = pick => pick.density === "low" || pick.density === "high" || !!pick.overhead || !!pick.snap || under(pick);
 const reviewed = pick => pick?.density !== undefined && pick.trunk !== undefined;
 const tags = pick => !pick ? "" : [pick.density === "low" && "low", pick.density === "high" && "HIGH", pick.trunk && "trunk",
-  pick.shape === "box" && "box", pick.overhead && "leaves↑", pick.snap && "snap", pick.pebbles && "pebbles",
-  reviewed(pick) && pick.density === "none" && !pick.trunk && !pick.snap && !pick.pebbles && "nothing",
+  pick.shape === "box" && "box", pick.overhead && "leaves↑", pick.snap && "snap", ...UNDER.map(key => pick[key] && key),
+  reviewed(pick) && pick.density === "none" && !pick.trunk && !pick.snap && !under(pick) && "nothing",
   pick.density !== undefined && !reviewed(pick) && "trunk?"].filter(Boolean).join(" ");
 
 // Picks saved by the first version of this page used use/density numbers and four roles.
@@ -138,7 +154,7 @@ const pickOf = item => picks[tab][keyOf(item)];
 const soundName = s => s.edid || s.files[0].replace("sound\\fx\\", "");
 const nameOf = item => tab === "meshes" ? item.model.replace(/^.*?landscape\\/, "") : soundName(item);
 const stateOf = pick => {
-  if (tab === "meshes") return !reviewed(pick) ? "todo" : (pick.density !== "none" || pick.trunk || pick.snap || pick.pebbles ? "yes" : "no");
+  if (tab === "meshes") return !reviewed(pick) ? "todo" : (pick.density !== "none" || pick.trunk || pick.snap || under(pick) ? "yes" : "no");
   return !pick ? "todo" : (pick.use === false ? "no" : (pick.roles?.length ? "yes" : "todo"));
 };
 
@@ -181,7 +197,7 @@ function writePick(item, change) {
     pick.trunkRadius = pick.trunk ? pick.trunkRadius ?? item.trunkRadius : undefined;
   }
   const empty = tab === "meshes"
-    ? ["density", "trunk", "overhead", "snap", "pebbles", "shape", "note"].every(k => pick[k] === undefined)
+    ? ["density", "trunk", "overhead", "snap", ...UNDER, "shape", "note"].every(k => pick[k] === undefined)
     : pick.use === undefined && !pick.roles?.length && !pick.note;
   if (empty) delete picks[tab][keyOf(item)]; else picks[tab][keyOf(item)] = pick;
 }
@@ -221,7 +237,7 @@ function matches(text, query) {
 function renderList() {
   const query = $("search").value, show = $("show").value;
   shown = catalog[tab].filter(item => {
-    if (show === "loose") { if (tab === "meshes" && !item.loose) return false; }
+    if (UNDER.includes(show)) { if (tab === "meshes" && !item.under.includes(show)) return false; }
     else if (show !== "all" && stateOf(pickOf(item)) !== show) return false;
     const text = (tab === "meshes" ? item.model + " " + item.forms.map(f => f.edid).join(" ") : item.edid + " " + item.files.join(" ")).toLowerCase();
     return matches(text, query);
@@ -290,7 +306,7 @@ function paint(item, range) {
     shown.slice(from, to + 1).forEach(m => writePick(m, brush.set));
   } else {
     // Painting a tile that already matches clears it.
-    writePick(item, same(pickOf(item), brush.set) ? { density: undefined, trunk: undefined, overhead: undefined, snap: undefined, pebbles: undefined } : brush.set);
+    writePick(item, same(pickOf(item), brush.set) ? { density: undefined, trunk: undefined, overhead: undefined, snap: undefined, ...Object.fromEntries(UNDER.map(key => [key, undefined])) } : brush.set);
   }
   anchor = item;
   changed();
@@ -609,9 +625,9 @@ async function meshDetail(item, keepView = false) {
   };
   const change = set => { setPick(item, set); meshDetail(item, true); };
   // Touching one flag fills in the others, so the mesh counts as reviewed.
-  const flags = { density: "none", trunk: false, overhead: false, snap: false, pebbles: false, ...Object.fromEntries(Object.entries(pick || {}).filter(([, v]) => v !== undefined)) };
+  const flags = { density: "none", trunk: false, overhead: false, snap: false, ...NO_UNDER, ...Object.fromEntries(Object.entries(pick || {}).filter(([, v]) => v !== undefined)) };
   const one = (key, value) => ({ density: flags.density, trunk: flags.trunk, overhead: flags.overhead, snap: flags.snap,
-                                pebbles: flags.pebbles, [key]: value });
+                                ...Object.fromEntries(UNDER.map(k => [k, flags[k]])), [key]: value });
   const density = { none: "low", low: "high", high: "none" };
   shape = { kind, trunk: !!pick?.trunk, radius: pick?.radius ?? item.radius, height: pick?.height ?? item.height,
             trunkRadius: pick?.trunkRadius ?? item.trunkRadius,
@@ -622,7 +638,8 @@ async function meshDetail(item, keepView = false) {
     toggle("E  Leaves above", pick?.overhead, () => change(one("overhead", !flags.overhead))),
     toggle("R  Stick snap", pick?.snap, () => change(one("snap", !flags.snap))),
     toggle(`T  Shape: ${kind}`, kind === "box", () => change({ shape: kind === "box" ? "cylinder" : "box" })),
-    toggle("Y  Pebbles", pick?.pebbles, () => change(one("pebbles", !flags.pebbles))));
+    ...[["Y", "Pebbles", "pebbles"], ["U", "Wood", "wood"], ["I", "Metal", "metal"], ["O", "Glass", "glass"], ["P", "Trash", "trash"]]
+      .map(([letter, label, key]) => toggle(`${letter}  ${label}`, pick?.[key], () => change(one(key, !flags[key])))));
   $("detail").replaceChildren(
     el("h2", { textContent: item.model }),
     el("div", { className: "dim", textContent: item.forms.map(f => `${f.type} ${f.edid} (${f.plugin} ${f.formID})`).join(", ") + ` · placed ${item.placed}, grouped ${item.grouped}` }),
@@ -675,7 +692,7 @@ document.addEventListener("keydown", e => {
   }
   if (!current) return;
   if (tab === "meshes") {
-    const button = $("flags")?.children["qwerty".indexOf(key)];
+    const button = $("flags")?.children["qwertyuiop".indexOf(key)];
     if (key.length === 1) button?.click();
   }
   else if (key === "n") reject(current);

@@ -88,7 +88,6 @@ namespace Menu
 			if (Header("World sounds")) {
 				Sound("Bush rustle", &V::foliageOn, &V::foliage, "Pushing through plants.");
 				Sound("Stick snaps", &V::snapOn, &V::snap, "Stepping into dry wood and brush.");
-				Sound("Pebbles", &V::pebbleOn, &V::pebble, "Stepping onto loose rock and rubble.");
 				Sound("Leaves above", &V::leavesOn, &V::leaves, "Branches shaking overhead.");
 				Number("Fast movement volume", &V::fastVolume, 2.0F, 1.0F);
 				if (ImGui::IsItemHovered()) {
@@ -102,6 +101,15 @@ namespace Menu
 						"Share of bush, stick and pebble volume left when walking (Caps Lock, or MAIM speed 5). It fades "
 						"to nothing below that and rises to the sliders above at speed 9. Crouched walking is silent.");
 				}
+			}
+
+			if (Header("Underfoot")) {
+				Sound("Pebbles", &V::pebbleOn, &V::pebble, "Stepping onto loose rock and rubble.");
+				Sound("Wood debris", &V::woodDebrisOn, &V::woodDebris, "Stepping onto planks and broken wood.");
+				Sound("Metal debris", &V::metalDebrisOn, &V::metalDebris, "Stepping onto scrap metal.");
+				Sound("Glass", &V::glassOn, &V::glass, "Stepping onto broken glass.");
+				Sound("Trash", &V::trashOn, &V::trash, "Stepping onto litter.");
+				Sound("Wood creaks", &V::creakOn, &V::creak, "Now and then, walking on a wooden floor.");
 			}
 
 			if (Header("Impacts and footing")) {

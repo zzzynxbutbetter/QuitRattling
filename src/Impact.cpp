@@ -124,6 +124,39 @@ namespace Impact
 			return {};
 		}
 
+		// Now and then a wooden floor gives underfoot.
+		void Creak(RE::Actor& a_actor, Actors::State& a_state)
+		{
+			constexpr float kStride = 150.0F;  // one chance this far
+			constexpr float kChance = 0.2F;
+
+			a_state.creakCooldown -= a_state.frameTime;
+			if (!Settings::values.creakOn || a_state.inAir || a_state.speed < 15.0F || !Actors::IsPlayer(a_actor) ||
+				!REX::FModule::IsRuntimeOG()) {
+				return;
+			}
+			a_state.creakDistance += a_state.moved;
+			if (a_state.creakDistance < kStride) {
+				return;
+			}
+			a_state.creakDistance = 0.0F;
+			static std::minstd_rand engine{ std::random_device{}() };
+			if (a_state.creakCooldown > 0.0F || std::uniform_real_distribution<float>(0.0F, 1.0F)(engine) > kChance) {
+				return;
+			}
+			auto from = a_state.position;
+			from.z += 50.0F;
+			auto to = a_state.position;
+			to.z -= 40.0F;
+			if (Cast(*a_actor.GetParentCell(), from, to).surface != Surface::kWood) {
+				return;
+			}
+			a_state.creakCooldown = 4.0F;
+			Sounds::Play(Sound::kWoodCreak, a_actor,
+				Actors::Scale(a_actor,
+					(a_state.sneaking ? 0.6F : 1.0F) * Actors::PaceFactor(a_actor, a_state) * Settings::values.creak));
+		}
+
 		Sound SoundFor(Surface a_surface, float a_speed)
 		{
 			const int tier = a_speed < 200.0F ? 0 : a_speed < 450.0F ? 1 : 2;
@@ -140,6 +173,8 @@ namespace Impact
 
 	void Update(RE::Actor& a_actor, Actors::State& a_state)
 	{
+		Creak(a_actor, a_state);
+
 		// A bump is coming to a halt from speed with something solid right ahead.
 		if (a_state.slowTime <= 0.0F) {
 			a_state.missLogged = false;

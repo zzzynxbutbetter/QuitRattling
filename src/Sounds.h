@@ -24,6 +24,11 @@ namespace Sounds
 		kGearMove,   // a soft-edged rattle per step
 		kPebbles,
 		kFootSlide,
+		kWoodDebris,
+		kMetalDebris,
+		kGlassDebris,
+		kTrash,
+		kWoodCreak,
 		kLeaves,  // the first of kLeafTakes rustles from overhead
 		kTotal = kLeaves + 8
 	};

@@ -30,6 +30,8 @@ reading of it is from memory, not measured, and the numbers need tuning in game.
 - **Volumes:** cloth and gear each have a volume per motion (walk, run, sprint, turn, crouch or stand,
   jump, land, stop) instead of one for the feature. Turning plays while moving too; holding it back
   there was heard as turns being silent on the move.
+- **Turns have their own channels:** a new one-shot replaces the last on its channel, so a crouched
+  step or a landing was cutting turn rustles short.
 - **Stopping and leaning:** leaning moves the actor enough to count as movement, so ending a lean
   plays the stop rustle. This is wanted.
 - **Foot slide:** on stopping only after 0.4 s of movement that reached 150 units/s, with no lean in

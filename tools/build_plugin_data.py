@@ -28,7 +28,7 @@ from serve import PICKS, PLUGINS, REPO, find_file, game_data_dir  # noqa: E402
 PLAYER_TEMPLATE = "FSTPlayerDirtLeavesRun"
 NPC_TEMPLATE = "FSTNPCBushCollisionTestWalk"
 FIRST_ID = 0x800
-NPC_OFFSET = 0x20  # an NPC descriptor's ID is the player's plus this
+NPC_OFFSET = 0x40  # an NPC descriptor's ID is the player's plus this
 # Output models (Fallout4.esm) for positional sounds that must carry further than the template's
 # 150 to 1500 units. SOMMono03000: full to 600, gone at 3000.
 FAR_OUTPUT = 0x000ABEF3  # for LEAF_TAKES
@@ -64,7 +64,8 @@ CLOTH_STYLES = {"tail": (1.0, 4), "slow": (0.6, 3)}  # playback speed, pieces at
 SOUNDS = ["ClothUp", "ClothDown", "GearMetal", "RustleLight", "RustleHeavy",
           "StickSnap", "HitConcreteWalk", "HitConcreteRun", "HitConcreteSprint", "HitWoodWalk",
           "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy", "ClothMove", "GearMove",
-          "Pebbles", "FootSlide"]
+          "Pebbles", "FootSlide",
+          "WoodDebris", "MetalDebris", "GlassDebris", "Trash", "WoodCreak"]
 # The game picks among a descriptor's files by itself, so each take of the leaves overhead has its
 # own, for the plugin to choose from.
 LEAF_TAKES = [f"LeavesAbove{i}" for i in range(1, 9)]
@@ -88,7 +89,8 @@ def collect(picks):
         for role in pick.get("roles", []):
             if role == "clothMove":
                 out["ClothDown" if "down" in names.lower() else "ClothUp"] += files
-            elif role in ("gearMetal", "rustleLight", "rustleHeavy", "leavesAbove", "stickSnap", "footSlide"):
+            elif role in ("gearMetal", "rustleLight", "rustleHeavy", "leavesAbove", "stickSnap", "footSlide",
+                          "woodDebris", "metalDebris", "glassDebris", "trash", "woodCreak"):
                 out[role[0].upper() + role[1:]] += files
             elif role == "pebble":
                 out["Pebbles"] += files
@@ -371,17 +373,21 @@ def plugin(made, templates):
     return record(b"TES4", 0, header, flags=0x200) + group  # 0x200: light plugin
 
 
+# Mesh flags for debris, in the order the plugin reads the columns.
+UNDERFOOT = ("pebbles", "wood", "metal", "glass", "trash")
+
+
 def mesh_list(picks):
-    lines = ["# model\tdensity\ttrunk\toverhead\tsnap\tshape\tradius\ttrunkRadius\theight\tboxX\tboxY\tlength\twidth\tangle\tpebbles"]
+    lines = ["# model\tdensity\ttrunk\toverhead\tsnap\tshape\tradius\ttrunkRadius\theight\tboxX\tboxY\tlength\twidth\tangle\tpebbles\twood\tmetal\tglass\ttrash"]
     for model, pick in sorted(picks["meshes"].items()):
         density = pick.get("density", "none")
         if density == "none" and not (pick.get("trunk") or pick.get("overhead") or pick.get("snap")
-                                  or pick.get("pebbles")):
+                                  or any(pick.get(k) for k in UNDERFOOT)):
             continue
         values = [model, density, *(int(bool(pick.get(k))) for k in ("trunk", "overhead", "snap")),
                   pick.get("shape", "cylinder"),
                   *(pick.get(k, 0) for k in ("radius", "trunkRadius", "height", "boxX", "boxY", "length", "width", "angle")),
-                  int(bool(pick.get("pebbles")))]
+                  *(int(bool(pick.get(k))) for k in UNDERFOOT)]
         lines.append("\t".join(str(v) for v in values))
     return "\n".join(lines) + "\n"
 

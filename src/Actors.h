@@ -37,6 +37,7 @@ namespace Actors
 		float topSpeed = 0.0F;   // recent, while moving
 		float sinceLean = 10.0F;
 		RE::BSSoundHandle clothSound, gearSound;  // the last one-shot of each, replaced by the next
+		RE::BSSoundHandle turnCloth, turnGear;    // turns apart, or a step or landing would cut them off
 		Sounds::Loop      clothLoop;               // while moving
 
 		// FoliageRustle: meshes currently touched, and the rustle loop.
@@ -44,6 +45,8 @@ namespace Actors
 		Sounds::Loop               rustle;
 		float                      snapCooldown = 0.0F;
 		float                      hitCooldown = 0.0F;
+		float                      creakCooldown = 0.0F;
+		float                      creakDistance = 0.0F;
 		float                      leavesCooldown = 0.0F;
 		std::size_t                leavesPlayed = 2;  // of the shake's two sounds
 		float                      leavesAge = 0.0F;

@@ -31,8 +31,14 @@ PLUGINS = ["Fallout4", "DLCRobot", "DLCworkshop01", "DLCCoast", "DLCworkshop02",
            "DLCworkshop03", "DLCNukaWorld"]
 VEGETATION = re.compile(r"(^|\\)landscape\\(plants|trees|grass|forest|vines)\\"
                         r"|shrub|(?<!am)bush|bramble|hedgerow|sapling|cattail")
-# Loose stone underfoot.
-LOOSE = re.compile(r"(?<!paper)(?<!robot)(pebble|gravel|rubble|debris|rockpile)|(^|\\)landscape\\rocks\\")
+# Debris underfoot, to list beside the plants. The names match the mesh flags.
+UNDERFOOT = {
+    "pebbles": re.compile(r"(?<!paper)(?<!robot)(pebble|gravel|rubble|debris|rockpile)|(^|\\)landscape\\rocks\\"),
+    "wood": re.compile(r"plank|lumber|floorboard|pallet|wood\w*(debris|rubble|pile|scrap|broken)|(debris|rubble)\w*wood"),
+    "metal": re.compile(r"sheetmetal|scrapmetal|tincan|hubcap|metal\w*(debris|rubble|pile|scrap)|(debris|rubble|scrap|junkpile)\w*metal"),
+    "glass": re.compile(r"shards|glass\w*(debris|broken|pile)|(debris|broken)\w*glass|bottlepile"),
+    "trash": re.compile(r"(?<!can)trash(?!can)|litter(?!box)|garbage|paper(debris|pile|scatter)|cardboard\w*(debris|pile)"),
+}
 
 
 def game_data_dir():
@@ -98,9 +104,9 @@ def build_catalog(data_dir, archives):
                 scols[key(form_id)] = parts
             elif b"MODL" in values:
                 model = zstring(values[b"MODL"]).lower().replace("/", "\\")
-                loose = bool(LOOSE.search(model))
-                if (kind in (b"TREE", b"FLOR") or VEGETATION.search(model) or loose) and not model.startswith("lod\\"):
-                    meshes[key(form_id)] = {"edid": edid, "type": kind.decode(), "model": model, "loose": loose}
+                under = [name for name, pattern in UNDERFOOT.items() if pattern.search(model)]
+                if (kind in (b"TREE", b"FLOR") or VEGETATION.search(model) or under) and not model.startswith("lod\\"):
+                    meshes[key(form_id)] = {"edid": edid, "type": kind.decode(), "model": model, "under": under}
 
     # A part placed through a static collection counts once per copy per placed collection.
     in_collections = Counter()
@@ -112,7 +118,7 @@ def build_catalog(data_dir, archives):
     for form, mesh in meshes.items():
         if not find_file(archives, mesh["model"], "meshes"):
             continue
-        entry = by_model.setdefault(mesh["model"], {"model": mesh["model"], "loose": mesh["loose"], "forms": [],
+        entry = by_model.setdefault(mesh["model"], {"model": mesh["model"], "under": mesh["under"], "forms": [],
                                                     "placed": 0, "grouped": 0})
         entry["forms"].append({"plugin": form[0], "formID": f"{form[1]:06X}", "edid": mesh["edid"], "type": mesh["type"]})
         entry["placed"] += placements[form]
