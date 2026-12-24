@@ -105,7 +105,7 @@ namespace Impact
 			return hit;
 		}
 
-		constexpr float kMinimumSpeed = 90.0F;  // going into the bump
+		constexpr float kMinimumSpeed = 60.0F;  // going into the bump
 		constexpr float kReach = 40.0F;         // from the actor's centre
 	}
 

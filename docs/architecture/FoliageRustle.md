@@ -4,9 +4,9 @@
   moves inside a plant, with volume eased from speed, overlap depth and sneaking, and fades out on
   stopping or leaving. Repeated one-shots sounded like separate events, not movement through leaves.
 - **Loop making:** done offline by `tools/build_plugin_data.py`; the plugin only plays the files and
-  sets volume. The default `crackle` style is a quiet bed of long overlapping stretches with single
-  leaf and twig contacts standing out, unevenly spaced, more of them in the heavy loop. `smooth` and
-  `sparse` are the other styles; `--audition` writes a sample of each. Six 9 s variants per loop.
+  sets volume. The `smooth` style, chosen by ear, is long stretches of the clips overlapped, with their
+  hits left in. `crackle` (a quiet bed with single contacts standing out) and `sparse` (contacts only)
+  sounded worse; `--audition` writes a sample of each. Six 9 s variants per loop.
   Rejected: whole clips back to back (heard as one-shots) and dense short grains with flattened hits
   and a volume swell (heard as sweeping a broom or shaking the bush), as was drifting the pitch while
   playing.

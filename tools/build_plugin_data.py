@@ -38,7 +38,7 @@ LOOP_VARIANTS = 6
 # footfall thud under the leaves, and leaf contacts per second.
 LOOPS = {"RustleLight": (-29, 350, 5), "RustleHeavy": (-22, 180, 9)}
 # How loops are made: "crackle", "smooth" or "sparse". --audition writes a sample of each.
-STYLE = "crackle"
+STYLE = "smooth"
 # One-shots with few files are also written played slower and faster.
 SPEEDS = {"ClothUp": (0.93, 1.0, 1.08), "ClothDown": (0.93, 1.0, 1.08), "ClothMove": (0.92, 1.0, 1.09)}
 # Roles for steps: the source role's files, stretched to this share of their tempo and faded in and

@@ -46,7 +46,7 @@ namespace Actors
 		// physics steps can leave single frames without movement.
 		float                  slowTime = 0.0F;
 		bool                   missLogged = false;  // this stop found no wall
-		static constexpr float kStopTime = 0.05F;
+		static constexpr float kStopTime = 0.15F;
 
 		float seen = 0.0F;  // time since last updated, to forget actors that left
 	};
