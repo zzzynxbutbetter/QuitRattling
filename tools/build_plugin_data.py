@@ -51,6 +51,11 @@ CLOTH_STYLE = "tail"
 CANOPY_SECONDS = 1.6
 CANOPY_PIECES = 4
 CANOPY_HIGH_PASS = 500
+GLASS = [f"sound\\fx\\ui\\mods\\components\\glass\\ui_mods_components_glass_{i:02}.xwm" for i in range(6, 15)]
+# Wood creaks are cut from long, slow ones: pieces of this length, sped up so they sound less ominous.
+CREAK_SECONDS = 0.45
+CREAK_SPEED = 1.15
+CREAK_PIECES = 3  # from each file, at most
 CANOPY_LEVEL = -28  # dB RMS over the first second
 # Baked-in space around it: when the first and last returns come back, how many there are and their
 # level against the dry sound.
@@ -64,7 +69,7 @@ CLOTH_STYLES = {"tail": (1.0, 4), "slow": (0.6, 3)}  # playback speed, pieces at
 SOUNDS = ["ClothUp", "ClothDown", "GearMetal", "RustleLight", "RustleHeavy",
           "StickSnap", "HitConcreteWalk", "HitConcreteRun", "HitConcreteSprint", "HitWoodWalk",
           "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy", "ClothMove", "GearMove",
-          "Pebbles", "FootSlide",
+          "Pebbles", "SlideConcrete", "SlideWood", "SlideMetal", "SlideDirt", "SlideGravel",
           "WoodDebris", "MetalDebris", "GlassDebris", "Trash", "WoodCreak"]
 # The game picks among a descriptor's files by itself, so each take of the leaves overhead has its
 # own, for the plugin to choose from.
@@ -89,7 +94,7 @@ def collect(picks):
         for role in pick.get("roles", []):
             if role == "clothMove":
                 out["ClothDown" if "down" in names.lower() else "ClothUp"] += files
-            elif role in ("gearMetal", "rustleLight", "rustleHeavy", "leavesAbove", "stickSnap", "footSlide",
+            elif role in ("gearMetal", "rustleLight", "rustleHeavy", "leavesAbove", "stickSnap", "slideConcrete", "slideWood", "slideMetal", "slideDirt", "slideGravel",
                           "woodDebris", "metalDebris", "glassDebris", "trash", "woodCreak"):
                 out[role[0].upper() + role[1:]] += files
             elif role == "pebble":
@@ -116,6 +121,8 @@ def walk_fallbacks(out, archives):
             out[name] = out[other]
     out["ClothMove"] = out["ClothUp"] + [f for f in out["ClothDown"] if f not in out["ClothUp"]]
     out["GearMove"] = out["GearMetal"]
+    # Of the glass component sounds only 06 to 14 suit; the picker can't flag part of a sound.
+    out["GlassDebris"] = [f for f in out["GlassDebris"] if "components_glass_" not in f] + GLASS
     leaves = out.pop("LeavesAbove")
     for name in LEAF_TAKES:
         out[name] = leaves
@@ -252,6 +259,23 @@ def reverb(dry, random):
     return wet
 
 
+def creaks(clip):
+    """The liveliest short stretches of a long creak."""
+    clip = high_pass(resample(clip, CREAK_SPEED), 200)
+    size, step = int(RATE * CREAK_SECONDS), RATE // 100
+    energy = np.array([np.sum(clip[i:i + size] ** 2) for i in range(0, max(len(clip) - size, 1), step)])
+    best, pieces = energy.max(), []
+    while len(pieces) < CREAK_PIECES and energy.max() > 0.25 * best:
+        at = int(energy.argmax())
+        piece = clip[at * step:at * step + size].copy()
+        rise, fall = min(RATE // 25, len(piece) // 4), len(piece) // 2
+        piece[:rise] *= np.sin(np.linspace(0, np.pi / 2, rise)) ** 2
+        piece[-fall:] *= np.cos(np.linspace(0, np.pi / 2, fall)) ** 2
+        pieces.append(piece * (PEAK / np.abs(piece).max()))
+        energy[max(at - size // step, 0):at + size // step] = 0  # no overlap with this one
+    return pieces
+
+
 def canopy(clips, seed):
     """A light stir overhead, as from someone brushing the tree: a few short, thin pieces of the
     clips, one after another, dying away."""
@@ -316,6 +340,8 @@ def make_audio(out, archives, folder):
             made[name] = []
         elif name in LEAF_TAKES:
             made[name] = [canopy(clips, LEAF_TAKES.index(name))]
+        elif name == "WoodCreak":
+            made[name] = [piece for c in clips for piece in creaks(c)]
         elif name in LOOPS:
             made[name] = [loop(name, clips, seed) for seed in range(LOOPS[name][3])]
         else:

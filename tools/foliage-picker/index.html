@@ -76,7 +76,9 @@ const el = (tag, props = {}, ...children) => {
 const ROLES = [["rustleLight", "Rustle: low", "1"], ["rustleHeavy", "Rustle: high", "2"], ["leavesAbove", "Leaves above", "3"],
                ["stickSnap", "Stick snap", "4"], ["hitConcrete", "Hit: concrete", "5"], ["hitMetal", "Hit: metal", "6"],
                ["hitWood", "Hit: wood / trunk", "7"], ["gearMetal", "Gear: metal", "9"], ["clothMove", "Cloth movement", "c"],
-               ["pebble", "Pebbles", "p"], ["footSlide", "Foot slide", "f"],
+               ["pebble", "Pebbles", "p"], ["slideConcrete", "Slide: concrete", "f"],
+               ["slideWood", "Slide: wood", "v"], ["slideMetal", "Slide: metal", "b"], ["slideDirt", "Slide: dirt", "h"],
+               ["slideGravel", "Slide: gravel", "j"],
                ["woodDebris", "Wood debris", "q"], ["metalDebris", "Metal debris", "e"], ["glassDebris", "Glass", "g"],
                ["trash", "Trash", "t"], ["woodCreak", "Wood creak", "k"]];
 // A search is substrings joined by |.
@@ -90,7 +92,9 @@ const SEARCHES = [["Foliage", "bush|foliage|leaf|leaves|plant|shrub|brush|grass|
                   ["Glass", "phyglass|phyceramic|componentsglass|glassbreak"],
                   ["Trash", "phypaper|boxcardboard|componentspaper|componentsplastic|metalcantin"],
                   ["Wood creak", "ambrintwood|floor_wood_creak|wood_creaky|harbor_dock_creak_a|diamondcityshack_creak|sanctuaryhouseruin"],
-                  ["Foot slide", "jumpdown|jumpup|gravel_sprint|scuff|stop|land"],
+                  ["Slide: concrete", "conc_jumpdown|stonesolid_sprint|concbroken_sprint"],
+                  ["Slide: wood", "wood_jumpdown|wood_sprint"], ["Slide: metal", "metala|metal_jumpdown|metalsolid"],
+                  ["Slide: dirt", "dirt_jumpdown|dirtb_sprint|dirt_sprint|grass_sprint"], ["Slide: gravel", "gravel_jumpdown|gravel_sprint|gravel_sneak"],
                   ["All", ""]];
 // Mesh flags for debris underfoot.
 const UNDER = ["pebbles", "wood", "metal", "glass", "trash"];

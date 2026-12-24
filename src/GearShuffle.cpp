@@ -1,5 +1,6 @@
 #include "GearShuffle.h"
 
+#include "Impact.h"
 #include "Settings.h"
 #include "Sounds.h"
 
@@ -118,7 +119,13 @@ namespace GearShuffle
 				a_state.sinceLean < 0.5F || a_state.hitCooldown > 0.0F) {
 				return;
 			}
-			Sounds::Play(Sound::kFootSlide, a_actor,
+			const auto ground = Impact::GroundBelow(a_actor, a_state.position);
+			if (!ground) {
+				return;
+			}
+			constexpr Sound kSlides[] = { Sound::kSlideConcrete, Sound::kSlideWood, Sound::kSlideMetal, Sound::kSlideDirt,
+				Sound::kSlideGravel };
+			Sounds::Play(kSlides[std::to_underlying(*ground)], a_actor,
 				Actors::Scale(a_actor, std::clamp(a_state.topSpeed / 450.0F, 0.4F, 1.0F) * Settings::values.slide),
 				Random(0.92F, 1.08F));
 		}

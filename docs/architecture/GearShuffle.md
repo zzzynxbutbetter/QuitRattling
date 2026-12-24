@@ -36,7 +36,9 @@ reading of it is from memory, not measured, and the numbers need tuning in game.
   plays the stop rustle. This is wanted.
 - **Foot slide:** on stopping only after 0.4 s of movement that reached 150 units/s, with no lean in
   the last 0.5 s (Uneducated Shooter rotates `COMInserted1st` in first person, as GunsAreHeavy reads
-  it) and no wall hit. No vanilla slide sound exists; it plays what is flagged `footSlide`
+  it) and no wall hit. No vanilla slide sound exists; it plays what
+  is flagged for the ground under the actor: concrete, wood, metal, dirt or gravel, from a ray
+  downward (`Impact::GroundBelow`, 1.10.163 only; unnamed terrain counts as dirt)
   (**verify** the thresholds and the lean test).
 - **Crouched:** no cloth loop; a single up or down rustle per step. A loop, even a sparse one, was
   heard as too dense for slow movement.

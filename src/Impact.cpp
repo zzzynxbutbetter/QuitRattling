@@ -171,6 +171,38 @@ namespace Impact
 		}
 	}
 
+	std::optional<Ground> GroundBelow(RE::Actor& a_actor, const RE::NiPoint3& a_position)
+	{
+		if (!REX::FModule::IsRuntimeOG()) {
+			return std::nullopt;
+		}
+		auto from = a_position;
+		from.z += 50.0F;
+		auto to = a_position;
+		to.z -= 40.0F;
+		const auto hit = Cast(*a_actor.GetParentCell(), from, to);
+		if (hit.distance <= 0.0F) {
+			return std::nullopt;  // nothing below
+		}
+		if (Settings::values.debug) {
+			REX::INFO("Standing on {}", *hit.material ? hit.material : "unnamed ground");
+		}
+		if (Contains(hit.material, { "water" })) {
+			return std::nullopt;
+		}
+		if (Contains(hit.material, { "gravel", "rubble" })) {
+			return Ground::kGravel;
+		}
+		// Terrain without a material name is soil.
+		if (!*hit.material || Contains(hit.material, { "dirt", "grass", "mud", "sand", "snow", "soil" })) {
+			return Ground::kDirt;
+		}
+		if (hit.surface == Surface::kWood) {
+			return Ground::kWood;
+		}
+		return hit.surface == Surface::kMetal ? Ground::kMetal : Ground::kConcrete;
+	}
+
 	void Update(RE::Actor& a_actor, Actors::State& a_state)
 	{
 		Creak(a_actor, a_state);

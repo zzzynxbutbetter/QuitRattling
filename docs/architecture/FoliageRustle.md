@@ -48,6 +48,10 @@
 - **Wood creaks** follow the floor, not meshes: every 150 units the player moves, a one-in-five chance
   of a ray downward, and a creak if the material is wood, at most one per 4 s. Player only, 1.10.163
   only (**verify** how often it is heard).
+  Each clip is cut into up to three 0.45 s pieces, sped up 1.15x: whole, they sounded long and
+  ominous.
+- **Glass** always uses component clips 06 to 14, the only ones that suit; the picker can't flag
+  part of a sound.
 - **Grass cover never rustles:** `GRAS` instances (what `tg` toggles) are not references.
 - **Mesh list:** `QuitRattling_meshes.tsv`, generated from `data/foliage_picks.json`, editable by users
   so modded flora can be added without a rebuild.

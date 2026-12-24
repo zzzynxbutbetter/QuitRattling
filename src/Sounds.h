@@ -23,7 +23,11 @@ namespace Sounds
 		kClothMove,  // a loop while moving
 		kGearMove,   // a soft-edged rattle per step
 		kPebbles,
-		kFootSlide,
+		kSlideConcrete,
+		kSlideWood,
+		kSlideMetal,
+		kSlideDirt,
+		kSlideGravel,
 		kWoodDebris,
 		kMetalDebris,
 		kGlassDebris,
