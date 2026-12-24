@@ -49,7 +49,7 @@
   (`Footsteps`, 1.10.163 vtable slot). An actor that moves for a second without one gets steps counted
   by distance instead (**verify** that events arrive in first person and for NPCs).
 - **Corpses** (`meat`) sound underfoot: dead animals, creatures and ghouls, by race keyword; gen 1
-  and 2 synths (`ActorTypeSynth`) give the metal debris sound, and people and super mutants nothing.
+  and 2 synths (`ActorTypeSynth`) and robots (`ActorTypeRobot`) give the metal debris sound, and people and super mutants nothing.
   The feet are on one within 0.6 of its 3D bounds' radius, as bounds follow the ragdoll (**verify**
   in game). Corpse props are flagged `meat` in the picker; `skeleton`s aren't listed.
 - **Mutilated Dead Bodies** meshes (`mutilateddeadbodies\`) count as `meat` at run time, unlisted, if

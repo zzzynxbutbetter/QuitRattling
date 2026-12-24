@@ -100,15 +100,15 @@ namespace Foliage
 			return &meshes.emplace(a_model, mesh).first->second;
 		}
 
-		// What a dead actor sounds like underfoot: animals and ghouls like meat, gen 1 and 2 synths like
-		// metal, people not at all.
+		// What a dead actor sounds like underfoot: animals and ghouls like meat, robots and gen 1 and 2
+		// synths like metal, people not at all.
 		std::uint8_t Remains(const RE::Actor& a_actor)
 		{
 			const auto race = a_actor.GetRace();
 			if (!race) {
 				return 0;
 			}
-			if (race->HasKeywordString("ActorTypeSynth")) {
+			if (race->HasKeywordString("ActorTypeSynth") || race->HasKeywordString("ActorTypeRobot")) {
 				return kMetal;
 			}
 			for (const auto keyword : { "ActorTypeAnimal", "ActorTypeCreature", "ActorTypeGhoul", "ActorTypeFeralGhoul" }) {
