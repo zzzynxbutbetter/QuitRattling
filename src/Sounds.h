@@ -24,7 +24,6 @@ namespace Sounds
 		kClothMove,  // a loop while moving
 		kGearMove,   // a soft-edged rattle per step
 		kRustleSneak,  // a loop
-		kClothSneak,   // a sparser cloth loop
 		kTotal
 	};
 

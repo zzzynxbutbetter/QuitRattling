@@ -101,6 +101,11 @@ namespace GearShuffle
 					a_state.stride = std::fmod(a_state.stride, next);
 					// Slightly uneven: an exact beat stands out at once.
 					a_state.strideScale = Random(0.9F, 1.1F);
+					// Crouched steps are slow and apart: single rustles, no loop.
+					if (a_state.sneaking && Settings::values.moveOn) {
+						Cloth(a_actor, a_state, Random(0.0F, 1.0F) < 0.5F ? Sound::kClothUp : Sound::kClothDown,
+							0.45F * a_quiet * Random(0.8F, 1.1F));
+					}
 					if (Settings::values.moveOn) {
 						Gear(a_actor, a_state, std::clamp(a_state.speed / 500.0F, 0.2F, 0.85F) * a_quiet * Random(0.6F, 0.9F),
 						Sound::kGearMove);
@@ -115,8 +120,8 @@ namespace GearShuffle
 			a_state.moving = moving;
 
 			const auto volume = moving && Settings::values.moveOn ? std::clamp(a_state.speed / 500.0F, 0.2F, 0.85F) * a_quiet : 0.0F;
-			const auto cloth = Settings::values.clothOn ? volume * Settings::values.cloth : 0.0F;
-			a_state.clothLoop.Update(a_state.sneaking ? Sound::kClothSneak : Sound::kClothMove, a_actor, Actors::Scale(a_actor, cloth), a_state.frameTime, 6.0F, 3.0F,
+			const auto cloth = Settings::values.clothOn && !a_state.sneaking ? volume * Settings::values.cloth : 0.0F;
+			a_state.clothLoop.Update(Sound::kClothMove, a_actor, Actors::Scale(a_actor, cloth), a_state.frameTime, 6.0F, 3.0F,
 				swell);
 		}
 	}
