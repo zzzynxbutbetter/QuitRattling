@@ -34,7 +34,7 @@ namespace Actors
 		float metal = 0.0F;  // worn weight of metal armor
 		bool  clothUp = false;
 		RE::BSSoundHandle clothSound, gearSound;  // the last one-shot of each, replaced by the next
-		Sounds::Loop      clothLoop, gearLoop;    // while moving
+		Sounds::Loop      clothLoop;               // while moving
 
 		// FoliageRustle: meshes currently touched, and the rustle loop.
 		std::vector<std::uint32_t> touching;
@@ -54,7 +54,6 @@ namespace Actors
 		{
 			rustle.Stop();
 			clothLoop.Stop();
-			gearLoop.Stop();
 		}
 	};
 

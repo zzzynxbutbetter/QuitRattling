@@ -21,11 +21,12 @@ reading of it is from memory, not measured, and the numbers need tuning in game.
   minimum gap, and not just after a step's rustle. Turning under 1 rad/s plays nothing and the volume rises
   with the square of the rate above it, so slow aiming stays nearly silent. The rate is smoothed, so a
   jerky mouse frame doesn't count.
-- **Traversal:** a continuous loop of cloth, plus one of gear if metal is worn, its volume following
-  speed and swelling by a quarter with each step. Steps are counted by distance, not taken from the
-  animation. The loops are made like the bush rustle's (FoliageRustle). Rejected: a one-shot per step,
-  and stretching those (phasing, doubled, still sparse). Stopping adds one settle. Turn, stance and
-  jump one-shots fade out the actor's last one, so they don't stack.
+- **Traversal:** a continuous cloth loop, its volume following speed and swelling by a quarter with
+  each step, and for metal gear a soft-edged one-shot on each step. Steps are counted by distance, not
+  taken from the animation. Rejected: cloth as a one-shot per step, or stretched (phasing, doubled);
+  cloth looped from whole pieces, many at once (chained one-shots and running water); gear as a loop.
+  The current loop uses only what follows each clip's attack, few pieces at once (**verify** by ear).
+  Stopping adds one settle. Turn, stance and jump one-shots fade out the actor's last one.
 - **Stance:** crouch and lean play `Up` on rising or leaning out, `Down` on lowering or returning.
 - **Variation:** few files, so jitter pitch and volume and never repeat the last file.
 - **Gear layer:** metal rattle for metal armor, on top of the cloth; other armor adds nothing. Heavier gear is louder

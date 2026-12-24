@@ -4,10 +4,10 @@
   moves inside a plant, with volume eased from speed, overlap depth and sneaking, and fades out on
   stopping or leaving. Repeated one-shots sounded like separate events, not movement through leaves.
 - **Loop making:** done offline by `tools/build_plugin_data.py`; the plugin only plays the files and
-  sets volume. Pieces of the clips are overlapped evenly round a circle, 12 to 22 at once, each wholly
-  inside the sounding part of its clip, no clip over itself (phasing), and loud and quiet parts partly
-  evened. Settings are `LOOPS` in the script. Sparse or uneven pieces were heard as single events, and
-  dense tiny grains with a volume swell as sweeping a broom. Sixteen 3 s variants per loop.
+  sets volume. Stretches of 0.9 s of the clips are overlapped round a circle, seven at once. This
+  sound is the approved one, from the crouched loop (`RustleSneak`, 9 s, played while crouched in
+  light plants); the standing loops are 3 s. Keep it unless asked. Rejected: three pieces at once
+  (sparse), dense tiny grains with a volume swell (sweeping a broom), many more evened pieces.
 - **Swapping** (`Sounds::Loop`, also used by GearShuffle): another variant takes over every 0.8 to
   1.5 s, fading in over 0.2 s while the old one fades over 0.35 s; equal fades left audible cuts
   (**verify** that this fixes them). A heavy plant wins over a light one, and the volume dies away

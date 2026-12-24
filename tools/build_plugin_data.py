@@ -1,6 +1,7 @@
 """Turns data/foliage_picks.json into what the plugin loads in game.
 
     python tools/build_plugin_data.py
+    python tools/build_plugin_data.py --audition   # only cloth loop samples, into build/audition
 
 Writes the sounds (levelled copies of the picked vanilla files, and loops made from them), a light
 plugin with one descriptor per role, the mesh list and the settings file into the MO2 mod folder
@@ -31,25 +32,27 @@ NPC_OFFSET = 0x20  # an NPC descriptor's ID is the player's plus this
 
 RATE = 44100
 PEAK = 10 ** (-3 / 20)  # every one-shot file is levelled to this
-# Short and many: the plugin swaps to another one every second or so, always from its start.
-LOOP_SECONDS = 3
-LOOP_VARIANTS = 16
 # Looping roles. For each: level (dB RMS), the frequency below which it is cut (removing footfall
-# thud), how many pieces sound at once, the length of a piece in seconds, and how far loud and quiet
-# parts are evened out (0 not at all, 1 flat).
+# thud), seconds per variant and the number of variants. The plugin swaps variants every second or so,
+# always from the start, so they are many and short.
 LOOPS = {
-    "RustleLight": (-29, 350, 14, 0.6, 0.6),
-    "RustleHeavy": (-22, 180, 12, 0.6, 0.5),
-    "ClothMove": (-22, 100, 16, 0.4, 0.6),
-    "GearMove": (-28, 200, 22, 0.25, 0.75),
+    "RustleLight": (-29, 350, 3, 16),
+    "RustleHeavy": (-22, 180, 3, 16),
+    "RustleSneak": (-29, 350, 9, 6),
+    "ClothMove": (-22, 100, 3, 16),
 }
+RUSTLE_PIECE = 0.9  # seconds
+RUSTLE_OVERLAP = 7  # pieces sounding at once
+# Cloth: "tail" or "slow", see CLOTH_STYLES. --audition writes a sample of each.
+CLOTH_STYLE = "tail"
+CLOTH_STYLES = {"tail": (1.0, 4), "slow": (0.6, 3)}  # playback speed, pieces at once
 # One-shots with few files are also written played slower and faster.
 SPEEDS = {"ClothUp": (0.93, 1.0, 1.08), "ClothDown": (0.93, 1.0, 1.08)}
 
 # Order fixes each record's form ID and must match the Sound enum in src/Sounds.h.
 SOUNDS = ["ClothUp", "ClothDown", "GearMetal", "RustleLight", "RustleHeavy", "LeavesAbove",
           "StickSnap", "HitConcreteWalk", "HitConcreteRun", "HitConcreteSprint", "HitWoodWalk",
-          "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy", "ClothMove", "GearMove"]
+          "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy", "ClothMove", "GearMove", "RustleSneak"]
 
 
 def tier(name):
@@ -93,6 +96,7 @@ def walk_fallbacks(out, archives):
             out[name] = out[other]
     out["ClothMove"] = out["ClothUp"] + [f for f in out["ClothDown"] if f not in out["ClothUp"]]
     out["GearMove"] = out["GearMetal"]
+    out["RustleSneak"] = out["RustleLight"]
 
 
 def decode(data):
@@ -120,38 +124,90 @@ def envelope(samples, seconds):
     return np.sqrt(np.convolve(samples ** 2, np.ones(size) / size, "same"))
 
 
-def material(clip, cutoff, evening):
-    """The part of a clip that sounds, without its thud and with its loud and quiet parts evened."""
-    clip = high_pass(clip, cutoff)
-    level = envelope(clip, 0.02)
-    sounding = np.nonzero(level > 0.15 * level.max())[0]
-    span = slice(sounding[0], sounding[-1] + 1)
-    clip = clip[span] / (level[span] + 0.15 * level.max()) ** evening
-    return clip / np.sqrt(np.mean(clip ** 2))
+def soften(clip):
+    """Fade in and out, so that a step's sound has no hard start or end."""
+    rise = min(int(RATE * 0.09), len(clip) // 4)
+    fall = len(clip) // 2
+    out = clip.copy()
+    out[:rise] *= np.sin(np.linspace(0, np.pi / 2, rise)) ** 2
+    out[-fall:] *= np.cos(np.linspace(0, np.pi / 2, fall)) ** 2
+    return out
 
 
-def loop(clips, settings, seed):
-    """A seamless rustle: overlapping pieces of the clips laid evenly around a circle, each lying
-    wholly inside its clip, so that none is cut off or has silence in it."""
-    level, cutoff, overlap, length, evening = settings
+def lay(out, position, grain):
+    """Add a piece to a loop, wrapping at its end."""
+    np.add.at(out, (position + np.arange(len(grain))) % len(out), grain)
+
+
+def finish(out, level):
+    out = out * (10 ** (level / 20) / np.sqrt(np.mean(out ** 2)))
+    return PEAK * np.tanh(out / PEAK)  # soft limit
+
+
+def rustle_loop(clips, level, cutoff, seconds, seed):
+    """A seamless rustle: long, overlapping stretches of the clips laid around a circle."""
     random = np.random.default_rng(seed)
-    sources = [material(clip, cutoff, evening) for clip in clips]
-    out = np.zeros(RATE * LOOP_SECONDS)
-    size = int(RATE * length)
-    count = int(np.ceil(len(out) * overlap / size))
+    sources = []
+    for clip in clips:
+        clip = high_pass(clip, cutoff)
+        loud = envelope(clip, 0.02)
+        sources.append((clip / np.sqrt(np.mean(clip ** 2)), np.nonzero(loud > 0.2 * loud.max())[0]))
+    out = np.zeros(RATE * seconds)
+    size = int(RATE * RUSTLE_PIECE)
+    window = np.hanning(size)
+    for position in range(0, len(out), size // RUSTLE_OVERLAP):
+        clip, sounding = sources[random.integers(len(sources))]
+        speed = random.uniform(0.9, 1.1)
+        start = max(random.choice(sounding) - size // 3, 0)
+        grain = resample(clip[start:start + int(size * speed) + 2], speed)[:size]
+        grain = np.pad(grain, (0, size - len(grain)))
+        lay(out, position + random.integers(size // RUSTLE_OVERLAP), grain * window)
+    return finish(out, level)
+
+
+def cloth_loop(clips, level, cutoff, seconds, seed, style):
+    """A cloth movement loop from what follows each clip's attack, so that no piece has a start of
+    its own, and few pieces at once, as many of them merge into the sound of running water."""
+    speed, overlap = CLOTH_STYLES[style]
+    random = np.random.default_rng(seed)
+    tails = []
+    for clip in clips:
+        clip = high_pass(clip, cutoff)
+        loud = envelope(clip, 0.03)
+        first = np.argmax(loud) + RATE // 50
+        span = slice(first, np.nonzero(loud > 0.1 * loud.max())[0][-1] + 1)
+        tail = clip[span] / (loud[span] + 0.05 * loud.max()) ** 0.8  # hold up the decay
+        if len(tail) > RATE // 10:
+            tails.append(resample(tail / np.sqrt(np.mean(tail ** 2)), speed))
+    out = np.zeros(RATE * seconds)
+    size = int(RATE * 0.5)
+    count = int(np.ceil(len(out) * overlap / np.mean([min(len(t), size) for t in tails])))
     queue = []
     for i in range(count):
         if not queue:
-            queue = list(random.permutation(len(sources)))  # no clip over itself, which phases
-        clip = sources[queue.pop()]
-        speed = random.uniform(0.9, 1.1)
-        need = min(int(size * speed) + 2, len(clip))
-        start = random.integers(len(clip) - need + 1)
-        grain = resample(clip[start:start + need], speed)[:size]
+            queue = list(random.permutation(len(tails)))  # no clip over itself, which phases
+        tail = tails[queue.pop()]
+        length = min(size, len(tail))
+        start = random.integers(len(tail) - length + 1)
         position = i * len(out) // count + random.integers(len(out) // count)
-        np.add.at(out, (position + np.arange(len(grain))) % len(out), grain * np.hanning(len(grain)))
-    out *= 10 ** (level / 20) / np.sqrt(np.mean(out ** 2))
-    return PEAK * np.tanh(out / PEAK)  # soft limit
+        lay(out, position, tail[start:start + length] * np.hanning(length))
+    return finish(out, level)
+
+
+def loop(name, clips, seed, style=CLOTH_STYLE, seconds=None):
+    level, cutoff, length, _ = LOOPS[name]
+    if name == "ClothMove":
+        return cloth_loop(clips, level, cutoff, seconds or length, seed, style)
+    return rustle_loop(clips, level, cutoff, seconds or length, seed)
+
+
+def audition(out, archives, folder):
+    """One sample per cloth style, to choose between by ear."""
+    folder.mkdir(parents=True, exist_ok=True)
+    clips = [decode(archives.read(find_file(archives, f, "sound"))) for f in out["ClothMove"]]
+    for style in CLOTH_STYLES:
+        write_wav(folder / f"cloth_{style}.wav", loop("ClothMove", clips, 0, style, seconds=9))
+    print(f"wrote {folder}")
 
 
 def trim_start(clip):
@@ -180,9 +236,10 @@ def make_audio(out, archives, folder):
         if not clips:
             made[name] = []
         elif name in LOOPS:
-            made[name] = [loop(clips, LOOPS[name], seed) for seed in range(LOOP_VARIANTS)]
+            made[name] = [loop(name, clips, seed) for seed in range(LOOPS[name][3])]
         else:
-            made[name] = [resample(trim_start(c), speed) * (PEAK / np.abs(c).max())
+            shape = soften if name == "GearMove" else (lambda c: c)
+            made[name] = [shape(resample(trim_start(c), speed)) * (PEAK / np.abs(c).max())
                           for c in clips for speed in SPEEDS.get(name, (1.0,))]
         for i, samples in enumerate(made[name]):
             write_wav(folder / f"{name}_{i}.wav", samples)
@@ -257,6 +314,10 @@ def main():
         missing = [f for f in out[name] if not find_file(archives, f, "sound")]
         out[name] = [f for f in out[name] if f not in missing]
         print(f"{name:18} {len(out[name]):3} files" + (f"  (skipped missing: {missing})" if missing else ""))
+    if "--audition" in sys.argv:
+        audition(out, archives, REPO / "build" / "audition")
+        return
+
     mods = os.environ.get("XSE_FO4_MODS_PATH")
     target = Path(mods) / "QuitRattling" if mods else REPO / "build" / "plugin-data"
     plugins = target / "F4SE" / "Plugins"

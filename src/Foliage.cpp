@@ -328,7 +328,8 @@ namespace Foliage
 			volume = Actors::Scale(a_actor, volume * Settings::values.foliage);
 		}
 		// Slow to die, to bridge the gaps between neighbouring plants.
-		a_state.rustle.Update(deepest && deepest->mesh->heavy ? Sound::kRustleHeavy : Sound::kRustleLight, a_actor,
-			volume, delta, 3.0F, 1.5F);
+		const auto light = a_state.sneaking ? Sound::kRustleSneak : Sound::kRustleLight;
+		a_state.rustle.Update(deepest && deepest->mesh->heavy ? Sound::kRustleHeavy : light, a_actor, volume, delta, 3.0F,
+			1.5F);
 	}
 }

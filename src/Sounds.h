@@ -21,8 +21,9 @@ namespace Sounds
 		kHitWoodSprint,
 		kHitMetalLight,
 		kHitMetalHeavy,
-		kClothMove,  // loops while moving
-		kGearMove,
+		kClothMove,  // a loop while moving
+		kGearMove,   // a soft-edged rattle per step
+		kRustleSneak,  // a loop
 		kTotal
 	};
 

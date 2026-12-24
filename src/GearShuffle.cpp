@@ -84,7 +84,8 @@ namespace GearShuffle
 			play(a_sound, a_state.metal);
 		}
 
-		// While moving, a continuous rustle that swells a little with each step, counted by distance.
+		// While moving, a continuous cloth rustle that swells a little with each step, counted by
+		// distance, and a rattle on each step for metal gear.
 		void Movement(RE::Actor& a_actor, Actors::State& a_state, float a_quiet)
 		{
 			const bool  moving = a_state.speed > 25.0F && !a_state.inAir;
@@ -100,6 +101,8 @@ namespace GearShuffle
 					a_state.stride = std::fmod(a_state.stride, next);
 					// Slightly uneven: an exact beat stands out at once.
 					a_state.strideScale = Random(0.9F, 1.1F);
+					Gear(a_actor, a_state, std::clamp(a_state.speed / 500.0F, 0.2F, 0.85F) * a_quiet * Random(0.6F, 0.9F),
+						Sound::kGearMove);
 				}
 				swell = 0.75F + 0.25F * std::sin(std::numbers::pi_v<float> * std::min(a_state.stride / next, 1.0F));
 				a_state.turnCooldown = std::max(a_state.turnCooldown, kTurnAfterStep);
@@ -110,14 +113,8 @@ namespace GearShuffle
 			a_state.moving = moving;
 
 			const auto volume = moving ? std::clamp(a_state.speed / 500.0F, 0.2F, 0.85F) * a_quiet : 0.0F;
-			const auto heaviness = std::min(a_state.metal / 40.0F, 1.0F);
 			const auto cloth = Settings::values.clothOn ? volume * Settings::values.cloth : 0.0F;
-			const auto gear = Settings::values.gearOn && a_state.metal > 0.0F ?
-			                      volume * Settings::values.gear * (0.6F + 0.4F * heaviness) :
-			                      0.0F;
 			a_state.clothLoop.Update(Sound::kClothMove, a_actor, Actors::Scale(a_actor, cloth), a_state.frameTime, 6.0F, 3.0F,
-				swell);
-			a_state.gearLoop.Update(Sound::kGearMove, a_actor, Actors::Scale(a_actor, gear), a_state.frameTime, 6.0F, 3.0F,
 				swell);
 		}
 	}
@@ -127,7 +124,6 @@ namespace GearShuffle
 		const auto race = a_actor.GetRace();
 		if (!race || !race->HasKeywordID(kActorTypeNPC) || RE::PowerArmor::ActorInPowerArmor(a_actor)) {
 			a_state.clothLoop.Stop();
-			a_state.gearLoop.Stop();
 			return;
 		}
 		const auto delta = a_state.frameTime;
