@@ -171,11 +171,11 @@ namespace Foliage
 			return std::clamp(size, kSmallest, 1.0F);
 		}
 
-		// Up in the branches, but not so high that it fades out with distance.
+		// Halfway up the tree, but not so high that it fades out with distance.
 		RE::NiPoint3 Crown(const Plant& a_plant)
 		{
 			auto position = a_plant.position;
-			position.z += std::clamp(a_plant.mesh->height * a_plant.scale * 0.75F, 150.0F, 350.0F);
+			position.z += std::clamp(a_plant.mesh->height * a_plant.scale * 0.5F, 150.0F, 900.0F);
 			return position;
 		}
 
@@ -249,12 +249,11 @@ namespace Foliage
 		return std::nullopt;
 	}
 
-	void ShakeLeaves(RE::Actor& a_actor, const RE::NiPoint3& a_crown, float a_volume)
+	void ShakeLeaves(Actors::State& a_state, const RE::NiPoint3& a_crown, float a_volume)
 	{
-		if (Settings::values.leavesOn) {
-			Sounds::Play(Sound::kLeavesAbove, a_actor, Actors::Scale(a_actor, a_volume * Settings::values.leaves), 1.0F,
-				nullptr, &a_crown);
-		}
+		a_state.leavesDelay = 0.2F;
+		a_state.leavesVolume = a_volume;
+		a_state.leavesAt = a_crown;
 	}
 
 	void Reset()
@@ -277,7 +276,11 @@ namespace Foliage
 		a_state.snapCooldown -= delta;
 		a_state.hitCooldown -= delta;
 		a_state.leavesCooldown -= delta;
-		const auto slow = Actors::SlowFactor(a_actor, a_state);
+		const auto pace = Actors::PaceFactor(a_actor, a_state);
+		if (a_state.leavesDelay > 0.0F && (a_state.leavesDelay -= delta) <= 0.0F && Settings::values.leavesOn) {
+			Sounds::Play(Sound::kLeavesAbove, a_actor,
+				Actors::Scale(a_actor, a_state.leavesVolume * Settings::values.leaves), 1.0F, nullptr, &a_state.leavesAt);
+		}
 
 		std::vector<std::uint32_t> touching;
 		const Plant*               deepest = nullptr;
@@ -286,7 +289,8 @@ namespace Foliage
 			const auto& mesh = *plant.mesh;
 			const auto  dx = a_state.position.x - plant.position.x;
 			const auto  dy = a_state.position.y - plant.position.y;
-			const auto  height = std::max(mesh.height * plant.scale, 60.0F);
+			// Rubble is picked without a height, and piles are walked over.
+			const auto  height = std::max(mesh.height * plant.scale, mesh.pebbles ? 150.0F : 60.0F);
 			const auto  dz = a_state.position.z - plant.position.z;
 			if (dz < -128.0F || dz > height) {
 				continue;
@@ -301,34 +305,41 @@ namespace Foliage
 			}
 			touching.push_back(plant.id);
 			const bool isNew = !std::ranges::contains(a_state.touching, plant.id);
+			if (isNew && Settings::values.debug && Actors::IsPlayer(a_actor)) {
+				REX::INFO("Into a plant at {:.0f} units/s{}: pace volume {:.2f}", a_state.speed,
+					a_state.sneaking ? ", crouched" : "", pace);
+			}
 			// A heavy plant wins over a light one; otherwise the deepest.
 			if (mesh.rustles && (!deepest || (mesh.heavy != deepest->mesh->heavy ? mesh.heavy : inside > depth))) {
 				deepest = &plant;
 				depth = inside;
 			}
-			if (isNew && mesh.snap && Settings::values.snapOn && a_state.speed > 40.0F && a_state.snapCooldown <= 0.0F) {
+			if (isNew && mesh.snap && Settings::values.snapOn && a_state.speed > 15.0F && a_state.snapCooldown <= 0.0F) {
 				a_state.snapCooldown = 1.0F;
 				Play(a_actor, Sound::kStickSnap,
-					(a_state.sneaking ? 0.6F : 1.0F) * slow * Settings::values.snap);
+					(a_state.sneaking ? 0.6F : 1.0F) * pace * Settings::values.snap);
 			}
-			if (isNew && mesh.pebbles && Settings::values.pebbleOn && a_state.speed > 40.0F && a_state.snapCooldown <= 0.0F) {
+			if (isNew && mesh.pebbles && Settings::values.pebbleOn && a_state.speed > 15.0F && a_state.snapCooldown <= 0.0F) {
 				a_state.snapCooldown = 0.5F;
-				Play(a_actor, Sound::kPebbles, (a_state.sneaking ? 0.6F : 1.0F) * slow * Settings::values.pebble);
+				Play(a_actor, Sound::kPebbles, (a_state.sneaking ? 0.6F : 1.0F) * pace * Settings::values.pebble);
 			}
 			if (isNew && mesh.overhead && !mesh.trunk && a_state.speed > 60.0F && a_state.leavesCooldown <= 0.0F) {
 				a_state.leavesCooldown = 2.0F;
-				ShakeLeaves(a_actor, Crown(plant), 0.5F);
+				ShakeLeaves(a_state, Crown(plant), 0.5F);
 			}
 		}
 		a_state.touching = std::move(touching);
 
 		// The rustle lasts as long as the actor is moving inside a plant.
 		float volume = 0.0F;
-		if (deepest && Settings::values.foliageOn && a_state.speed > 25.0F) {
+		if (deepest && Settings::values.foliageOn && a_state.speed > 15.0F) {
 			// Silent at the rim, full from halfway in.
 			const auto edge = std::min(depth * 2.0F, 1.0F);
-			volume = std::clamp(a_state.speed / 400.0F, a_state.sneaking ? 0.5F : 0.3F, 1.0F) * edge * edge *
-			         (3.0F - 2.0F * edge) * SizeVolume(*deepest) * (a_state.sneaking ? 0.8F : 1.0F) * slow;
+			// The player's follows PaceFactor; others keep a simple rise with speed.
+			const auto speed = Actors::IsPlayer(a_actor) ?
+			                       pace :
+			                       std::clamp(a_state.speed / 400.0F, a_state.sneaking ? 0.5F : 0.3F, 1.0F);
+			volume = speed * edge * edge * (3.0F - 2.0F * edge) * SizeVolume(*deepest) * (a_state.sneaking ? 0.8F : 1.0F);
 			volume = Actors::Scale(a_actor, volume * Settings::values.foliage);
 		}
 		// Quick to die away, so that leaving a plant is heard to end.

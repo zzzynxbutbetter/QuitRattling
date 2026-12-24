@@ -45,6 +45,9 @@ namespace Actors
 		float                      snapCooldown = 0.0F;
 		float                      hitCooldown = 0.0F;
 		float                      leavesCooldown = 0.0F;
+		float                      leavesDelay = 0.0F;  // until the shake is heard; 0 for none
+		float                      leavesVolume = 0.0F;
+		RE::NiPoint3               leavesAt;
 
 		// How long the actor has been all but still. Wall and trunk hits wait for kStopTime of it, as
 		// physics steps can leave single frames without movement.
@@ -74,8 +77,8 @@ namespace Actors
 		return IsPlayer(a_actor) ? a_volume : a_volume * NpcVolume();
 	}
 
-	// What is left of plant and pebble sounds: less when the player walks slowly, none if also crouched.
-	float SlowFactor(RE::Actor& a_actor, const State& a_state);
+	// How loud plants and pebbles are for how fast the player moves: 1 at a full run, less when slower.
+	float PaceFactor(RE::Actor& a_actor, const State& a_state);
 
 	// Called once per frame from the player's update.
 	void Update(float a_delta);

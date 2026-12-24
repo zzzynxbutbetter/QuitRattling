@@ -90,11 +90,11 @@ namespace Menu
 				Sound("Stick snaps", &V::snapOn, &V::snap, "Stepping into dry wood and brush.");
 				Sound("Pebbles", &V::pebbleOn, &V::pebble, "Stepping onto loose rock and rubble.");
 				Sound("Leaves above", &V::leavesOn, &V::leaves, "Branches shaking overhead.");
-				Number("Slow standing volume", &V::slowVolume);
+				Number("Walking volume", &V::slowVolume);
 				if (ImGui::IsItemHovered()) {
 					ImGui::SetTooltip("%s",
-						"Share of bush, stick and pebble volume left at MAIM walking speed (5 or lower). "
-						"Crouched at that speed they are silent.");
+						"Share of bush, stick and pebble volume left when walking (Caps Lock, or MAIM speed 5). It fades "
+						"to nothing below that and rises to the sliders above at speed 9. Crouched walking is silent.");
 				}
 			}
 

@@ -9,15 +9,38 @@ namespace Actors
 {
 	float NpcVolume() { return Settings::values.npc; }
 
-	float SlowFactor(RE::Actor& a_actor, const State& a_state)
+	float PaceFactor(RE::Actor& a_actor, const State& a_state)
 	{
-		// MAIM Speed sets the player's SpeedMult: 50 at its step 5, its fastest walk; 60 is a jog.
-		constexpr float kWalk = 55.0F;
-		const auto      values = RE::ActorValue::GetSingleton();
-		if (!IsPlayer(a_actor) || !values || !values->speedMult || a_actor.GetActorValue(*values->speedMult) > kWalk) {
+		// The game's own forward speeds, at SpeedMult 100.
+		constexpr float kRun = 370.0F;
+		constexpr float kWalk = 93.0F;
+		constexpr float kSneakRun = 205.0F;
+		constexpr float kSneakWalk = 90.0F;
+
+		const auto values = RE::ActorValue::GetSingleton();
+		if (!IsPlayer(a_actor) || !values || !values->speedMult) {
 			return 1.0F;
 		}
-		return a_state.sneaking ? 0.0F : Settings::values.slowVolume;
+		// MAIM Speed sets SpeedMult: 20 at its step 1, 50 at step 5, 100 at step 9.
+		const auto setting = std::max(a_actor.GetActorValue(*values->speedMult) / 100.0F, 0.01F);
+		const auto full = a_state.sneaking ? kSneakRun : kRun;
+		const auto walk = a_state.sneaking ? kSneakWalk : kWalk;
+		// The speed this would be at SpeedMult 100 tells walking (Caps Lock, aiming) from running.
+		const auto natural = a_state.speed / setting;
+		// 1 is a full run at step 9. A walk counts as half that, the same as running at step 5.
+		const auto pace = natural < (walk + full) / 2.0F ? 0.5F * setting * std::min(natural / walk, 1.2F) :
+		                                                   setting * std::min(natural / full, 1.4F);
+		if (pace >= 1.0F) {
+			return std::min(pace, 1.4F);
+		}
+		if (a_state.sneaking) {
+			return std::max(pace - 0.5F, 0.0F) * 2.0F;
+		}
+		const auto slow = Settings::values.slowVolume;
+		if (pace >= 0.5F) {
+			return slow + (1.0F - slow) * (pace - 0.5F) * 2.0F;
+		}
+		return slow * std::max(pace - 0.2F, 0.0F) / 0.3F;
 	}
 
 	namespace

@@ -19,7 +19,8 @@ namespace Foliage
 	// A solid tree trunk right ahead of the actor, if any.
 	std::optional<Trunk> TrunkAhead(const Actors::State& a_state);
 
-	void ShakeLeaves(RE::Actor& a_actor, const RE::NiPoint3& a_crown, float a_volume);
+	// Heard shortly after: the shake takes a moment to travel up.
+	void ShakeLeaves(Actors::State& a_state, const RE::NiPoint3& a_crown, float a_volume);
 
 	// Forgets the references cached around the player, after a load.
 	void Reset();
