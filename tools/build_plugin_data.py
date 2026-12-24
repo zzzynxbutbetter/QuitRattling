@@ -56,6 +56,24 @@ GLASS = [f"sound\\fx\\ui\\mods\\components\\glass\\ui_mods_components_glass_{i:0
 CREAK_SECONDS = 0.45
 CREAK_SPEED = 1.15
 CREAK_PIECES = 3  # from each file, at most
+# Foot slides, made from the surface's own footsteps: the game has no slide sounds. Length, the share
+# of energy (%) in each of SLIDE_BANDS and the loudness over the slide were measured from the average
+# of another game's run and walk slides. `source` is used when nothing is flagged for the surface.
+SLIDE_BANDS = [0, 150, 300, 600, 1200, 2400, 4800, 9600, 22050]
+SLIDES = {
+    "SlideConcrete": {"source": ("stonesolid", "concbroken"), "seconds": 0.85,
+                      "bands": [1, 1, 2, 5, 13, 33, 30, 15], "shape": [.24, .43, .56, .48, .45, .36, .27, .22, .1]},
+    "SlideWood": {"source": ("wood",), "seconds": 0.8,
+                  "bands": [1, 2, 2, 4, 14, 32, 25, 20], "shape": [.3, .56, .6, .49, .44, .42, .35, .16, .1]},
+    "SlideMetal": {"source": ("metala",), "seconds": 0.65,
+                   "bands": [1, 3, 4, 7, 14, 28, 27, 16], "shape": [.4, .54, .51, .42, .47, .41, .3, .22, .1]},
+    "SlideDirt": {"source": ("dirt", "dirtb"), "seconds": 0.75,
+                  "bands": [0, 2, 4, 3, 9, 24, 31, 27], "shape": [.2, .5, .52, .48, .46, .36, .45, .35, .1]},
+    "SlideGravel": {"source": ("gravel",), "seconds": 0.65,
+                    "bands": [1, 1, 3, 8, 9, 24, 24, 30], "shape": [.22, .55, .62, .47, .47, .42, .42, .3, .1]},
+}
+SLIDE_VARIANTS = 6
+SLIDE_LEVEL = -24  # dB RMS
 CANOPY_LEVEL = -28  # dB RMS over the first second
 # Baked-in space around it: when the first and last returns come back, how many there are and their
 # level against the dry sound.
@@ -119,6 +137,10 @@ def walk_fallbacks(out, archives):
                         ("ClothUp", "ClothDown"), ("ClothDown", "ClothUp")):
         if not out[name]:
             out[name] = out[other]
+    for name, recipe in SLIDES.items():
+        if not out[name]:
+            prefixes = tuple(f"sound\\fx\\fst\\player\\{folder}\\" for folder in recipe["source"])
+            out[name] = sorted(n for n in archives.files if n.startswith(prefixes) and "jumpup" not in n)
     out["ClothMove"] = out["ClothUp"] + [f for f in out["ClothDown"] if f not in out["ClothUp"]]
     out["GearMove"] = out["GearMetal"]
     # Of the glass component sounds only 06 to 14 suit; the picker can't flag part of a sound.
@@ -276,6 +298,52 @@ def creaks(clip):
     return pieces
 
 
+def slide(clips, recipe, seed):
+    """A scrape over a surface: grains of its footsteps with the strikes left out, packed so densely
+    that no step is heard, then given a slide's tone and swell."""
+    random = np.random.default_rng(seed)
+    size = int(RATE * 0.05)
+    grains = []
+    for clip in clips:
+        clip = high_pass(clip, 600)
+        strike = int(np.abs(clip).argmax())
+        for start in range(0, len(clip) - size, size // 2):
+            if strike - int(RATE * 0.07) < start < strike + int(RATE * 0.04):
+                continue
+            grain = clip[start:start + size]
+            level = np.sqrt(np.mean(grain ** 2))
+            if level > 0.02 * np.abs(clip).max():
+                grains.append(grain / level)
+    out = np.zeros(int(RATE * recipe["seconds"]))
+    at = 0
+    while at < len(out):
+        grain = resample(grains[random.integers(len(grains))], random.uniform(0.85, 1.2))
+        piece = (grain * np.hanning(len(grain)) * random.uniform(0.6, 1.0))[:len(out) - at]
+        out[at:at + len(piece)] += piece
+        at += int(RATE * random.uniform(0.006, 0.016))
+
+    # Tone: bring each band to its share.
+    spectrum = np.fft.rfft(out)
+    frequency = np.fft.rfftfreq(len(out), 1 / RATE)
+    centres, gains = [], []
+    total = np.sum(np.abs(spectrum) ** 2)
+    for low, high, share in zip(SLIDE_BANDS[:-1], SLIDE_BANDS[1:], recipe["bands"]):
+        now = np.sum(np.abs(spectrum[(frequency >= low) & (frequency < high)]) ** 2) / total
+        centres.append(np.log2(np.sqrt(max(low, 60) * high)))
+        gains.append(np.clip(np.sqrt(share / 100 / max(now, 1e-9)), 0.05, 8.0))
+    out = np.fft.irfft(spectrum * np.interp(np.log2(np.maximum(frequency, 30)), centres, gains), len(out))
+
+    # Swell: even out the grains' own loudness, then follow the measured shape, a little unevenly.
+    out /= np.maximum(envelope(out, 0.03), 1e-9) ** 0.8
+    time = np.linspace(0, 1, len(out))
+    flutter = np.interp(time, np.linspace(0, 1, 24), random.uniform(0.75, 1.25, 24))
+    out *= np.interp(time, np.linspace(0, 1, len(recipe["shape"])), recipe["shape"]) * flutter
+    rise, fall = int(RATE * 0.04), int(RATE * 0.12)
+    out[:rise] *= np.linspace(0, 1, rise) ** 2
+    out[-fall:] *= np.cos(np.linspace(0, np.pi / 2, fall)) ** 2
+    return limit(out * 10 ** (SLIDE_LEVEL / 20) / np.sqrt(np.mean(out ** 2)), 0)
+
+
 def canopy(clips, seed):
     """A light stir overhead, as from someone brushing the tree: a few short, thin pieces of the
     clips, one after another, dying away."""
@@ -342,6 +410,8 @@ def make_audio(out, archives, folder):
             made[name] = [canopy(clips, LEAF_TAKES.index(name))]
         elif name == "WoodCreak":
             made[name] = [piece for c in clips for piece in creaks(c)]
+        elif name in SLIDES:
+            made[name] = [slide(clips, SLIDES[name], seed) for seed in range(SLIDE_VARIANTS)]
         elif name in LOOPS:
             made[name] = [loop(name, clips, seed) for seed in range(LOOPS[name][3])]
         else:

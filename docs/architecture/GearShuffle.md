@@ -32,13 +32,18 @@ reading of it is from memory, not measured, and the numbers need tuning in game.
   there was heard as turns being silent on the move.
 - **Turns have their own channels:** a new one-shot replaces the last on its channel, so a crouched
   step or a landing was cutting turn rustles short.
+- **Slides are synthesized:** the game has none, and its footsteps sound like steps however they are
+  picked. `build_plugin_data.py` packs 50 ms grains of a surface's footsteps (strikes left out) and
+  shapes them to measurements of Bodycam's foley slides: 0.4 to 1.1 s, a soft swell peaking a third
+  to halfway in, almost nothing under 600 Hz. Only those numbers are used, none of its audio. Clips
+  flagged `slide...` for a surface replace the default footsteps as the source.
 - **Stopping and leaning:** leaning moves the actor enough to count as movement, so ending a lean
   plays the stop rustle. This is wanted.
 - **Foot slide:** on stopping only after 0.4 s of movement that reached 150 units/s, with no lean in
   the last 0.5 s (Uneducated Shooter rotates `COMInserted1st` in first person, as GunsAreHeavy reads
-  it) and no wall hit. No vanilla slide sound exists; it plays what
-  is flagged for the ground under the actor: concrete, wood, metal, dirt or gravel, from a ray
-  downward (`Impact::GroundBelow`, 1.10.163 only; unnamed terrain counts as dirt)
+  it) and no wall hit. The sound is picked for
+  the ground under the actor: concrete, wood, metal, dirt or gravel, from a ray downward
+  (`Impact::GroundBelow`, 1.10.163 only; unnamed terrain counts as dirt)
   (**verify** the thresholds and the lean test).
 - **Crouched:** no cloth loop; a single up or down rustle per step. A loop, even a sparse one, was
   heard as too dense for slow movement.
