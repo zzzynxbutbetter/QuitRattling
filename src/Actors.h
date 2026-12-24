@@ -77,6 +77,9 @@ namespace Actors
 		return IsPlayer(a_actor) ? a_volume : a_volume * NpcVolume();
 	}
 
+	// The load order's movement speeds, once forms exist.
+	void LoadSpeeds();
+
 	// How loud plants and pebbles are for how fast the player moves: 1 at a full run, less when slower.
 	float PaceFactor(RE::Actor& a_actor, const State& a_state);
 

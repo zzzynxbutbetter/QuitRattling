@@ -22,12 +22,15 @@
   entry). A mesh that doesn't rustle can still have a trunk hit.
 - **Pace volume:** the player's rustle, stick snaps and pebbles follow how fast they move
   (`Actors::PaceFactor`), like GunsAreHeavy's reference speed. The configured volume is a run at MAIM
-  Speed 9 (`SpeedMult` 100, 370 units/s); faster is louder, up to 1.4x (but never past full volume).
-  A walk (Caps Lock, 93 units/s) counts the same as running at MAIM 5 and gets `slowVolume`; below
-  that it fades to nothing at MAIM 1. `SpeedMult` alone missed Caps Lock, so gait is read from speed
-  divided by `SpeedMult`. Crouched, the run speed is 205 and anything at or below the walk point is
-  silent. NPCs are not paced. Meant for later NPC detection. The player's crouch speeds are taken
-  from `NPC_Sneaking` (**verify** with the "Into a plant" debug log line).
+  Speed 9 (`SpeedMult` 100); faster is louder, up to 1.4x (but never past full volume). A walk (Caps
+  Lock) counts the same as running at MAIM 5 and gets `slowVolume`; below that it fades to nothing at
+  MAIM 1. `SpeedMult` alone missed Caps Lock, so gait is read from speed divided by `SpeedMult`.
+  Crouched, anything at or below the walk point is silent. NPCs are not paced. Meant for later NPC
+  detection.
+- **Speeds come from the load order** (`Player_Default_MT`, `NPC_Sneaking`), because movement mods
+  replace them: MAIM Speed makes them 130/300 standing and 90/165 crouched, against vanilla's 93/373.
+  So a Caps Lock walk (130) really is close to a MAIM 5 run (150). The player's crouched type is
+  assumed to be `NPC_Sneaking` (**verify** with the "Into a plant" debug log line).
 - **Leaves above** is one light 1.6 s stir per shake (only the actor's brush against the tree causes
   it, so no dense 3.5 s wash), built offline from four short high-passed pieces of the flagged clips, and played 0.2 s after the contact, halfway up the plant (capped 900 units up, so distance doesn't
   swallow it) for the player too. At most one per 2 s from walking under leaves.

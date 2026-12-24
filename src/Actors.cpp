@@ -9,22 +9,48 @@ namespace Actors
 {
 	float NpcVolume() { return Settings::values.npc; }
 
+	namespace
+	{
+		struct Gait
+		{
+			float walk;
+			float run;
+		};
+		// Forward speeds at SpeedMult 100. Vanilla's until LoadSpeeds reads the load order's.
+		Gait standSpeeds{ 93.0F, 373.0F };
+		Gait sneakSpeeds{ 90.0F, 205.0F };
+
+		void LoadGait(RE::TESFormID a_form, Gait& a_gait)
+		{
+			const auto type = RE::TESDataHandler::GetSingleton()->LookupForm<RE::BGSMovementType>(a_form, "Fallout4.esm");
+			if (!type) {
+				return;
+			}
+			const auto& forward = type->movementTypeData.defaultData.speeds[std::to_underlying(RE::Movement::SPEED_DIRECTION::kForward)];
+			const Gait read{ forward[1], forward[2] };
+			if (read.walk > 20.0F && read.run > read.walk && read.run < 1000.0F) {
+				a_gait = read;
+			}
+		}
+	}
+
+	void LoadSpeeds()
+	{
+		LoadGait(0xA02B9, standSpeeds);  // Player_Default_MT
+		LoadGait(0x18A58, sneakSpeeds);  // NPC_Sneaking
+		REX::INFO("Walk and run speeds: {:.0f} and {:.0f}, crouched {:.0f} and {:.0f}", standSpeeds.walk, standSpeeds.run,
+			sneakSpeeds.walk, sneakSpeeds.run);
+	}
+
 	float PaceFactor(RE::Actor& a_actor, const State& a_state)
 	{
-		// The game's own forward speeds, at SpeedMult 100.
-		constexpr float kRun = 370.0F;
-		constexpr float kWalk = 93.0F;
-		constexpr float kSneakRun = 205.0F;
-		constexpr float kSneakWalk = 90.0F;
-
 		const auto values = RE::ActorValue::GetSingleton();
 		if (!IsPlayer(a_actor) || !values || !values->speedMult) {
 			return 1.0F;
 		}
 		// MAIM Speed sets SpeedMult: 20 at its step 1, 50 at step 5, 100 at step 9.
 		const auto setting = std::max(a_actor.GetActorValue(*values->speedMult) / 100.0F, 0.01F);
-		const auto full = a_state.sneaking ? kSneakRun : kRun;
-		const auto walk = a_state.sneaking ? kSneakWalk : kWalk;
+		const auto [walk, full] = a_state.sneaking ? sneakSpeeds : standSpeeds;
 		// The speed this would be at SpeedMult 100 tells walking (Caps Lock, aiming) from running.
 		const auto natural = a_state.speed / setting;
 		// 1 is a full run at step 9. A walk counts as half that, the same as running at step 5.

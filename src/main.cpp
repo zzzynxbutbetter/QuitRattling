@@ -36,6 +36,7 @@ namespace
 				installed = true;
 				const auto sounds = Sounds::Load();
 				const auto meshes = Foliage::Load();
+				Actors::LoadSpeeds();
 				REX::INFO("{} sounds, {} plant meshes", sounds, meshes);
 				if (sounds == 0) {
 					REX::WARN("QuitRattling.esl is not enabled; nothing to play");
