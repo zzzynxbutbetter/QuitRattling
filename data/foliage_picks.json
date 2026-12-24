@@ -1,5 +1,153 @@
 {
   "meshes": {
+    "actors\\dlc03\\robot\\parts\\robobrain\\dlc03_robobraincorpse.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|04F4A8"
+      ],
+      "glass": false,
+      "meat": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 64,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "actors\\dlc03\\robot\\parts\\robobrain\\dlc03_robobraincorpsebert.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|04F542"
+      ],
+      "glass": false,
+      "meat": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 64,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "actors\\dlc04\\bloodworm\\bloatedbrahmiluffcorpse01.nif": {
+      "density": "none",
+      "forms": [
+        "DLCNukaWorld.esm|0489D1"
+      ],
+      "glass": false,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 141,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "actors\\dlc04\\bloodworm\\bloatedbrahmiluffcorpse02.nif": {
+      "density": "none",
+      "forms": [
+        "DLCNukaWorld.esm|0489D2"
+      ],
+      "glass": false,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 122,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "actors\\dlc04\\bloodworm\\bloatedbrahmincorpse01.nif": {
+      "angle": 96,
+      "boxX": 6,
+      "boxY": 2,
+      "density": "none",
+      "forms": [
+        "DLCNukaWorld.esm|0489D3"
+      ],
+      "glass": false,
+      "length": 218,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 121,
+      "wood": false
+    },
+    "actors\\dlc04\\bloodworm\\bloatedbrahmincorpse02.nif": {
+      "angle": 101,
+      "boxX": -2,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "DLCNukaWorld.esm|0489D4"
+      ],
+      "glass": false,
+      "length": 221,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 123,
+      "wood": false
+    },
+    "actors\\dlc04\\bloodworm\\bloatedbrahmincorpse03.nif": {
+      "density": "none",
+      "forms": [
+        "DLCNukaWorld.esm|0489D0"
+      ],
+      "glass": false,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 122,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "actors\\synths\\synthdead.nif": {
+      "angle": 83,
+      "boxX": -3,
+      "boxY": 11,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1A0D2D"
+      ],
+      "glass": false,
+      "length": 136,
+      "meat": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 48,
+      "wood": false
+    },
     "architecture\\airport\\gantryexit01\\gantryplank01.nif": {
       "angle": 90,
       "boxX": 0,
@@ -2045,6 +2193,216 @@
       "snap": false,
       "trunk": true,
       "trunkRadius": 18
+    },
+    "dlc03\\setdressing\\fishracks\\fishdead01_dlc03.nif": {
+      "angle": 6,
+      "boxX": -4,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|033DC7"
+      ],
+      "glass": false,
+      "length": 39,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 14,
+      "wood": false
+    },
+    "dlc03\\setdressing\\fishracks\\fishdead02_dlc03.nif": {
+      "angle": 1,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|033DC8"
+      ],
+      "glass": false,
+      "length": 31,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 16,
+      "wood": false
+    },
+    "dlc03\\setdressing\\fishracks\\fishdead03_dlc03.nif": {
+      "angle": 6,
+      "boxX": 5,
+      "boxY": 1,
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|033DC9"
+      ],
+      "glass": false,
+      "length": 31,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 14,
+      "wood": false
+    },
+    "dlc03\\setdressing\\fishracks\\fishdeadhaddock01.nif": {
+      "angle": 0,
+      "boxX": -25,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|0024E4"
+      ],
+      "glass": false,
+      "length": 58,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 13,
+      "wood": false
+    },
+    "dlc03\\setdressing\\fishracks\\fishdeadhaddock02.nif": {
+      "angle": 177,
+      "boxX": -17,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|002B73"
+      ],
+      "glass": false,
+      "length": 42,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 12,
+      "wood": false
+    },
+    "dlc03\\setdressing\\fishracks\\fishdeadhaddock03.nif": {
+      "angle": 178,
+      "boxX": -17,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|002B74"
+      ],
+      "glass": false,
+      "length": 41,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 12,
+      "wood": false
+    },
+    "dlc03\\setdressing\\fishracks\\fishdeadmackerel01.nif": {
+      "angle": 0,
+      "boxX": -14,
+      "boxY": 1,
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|002601"
+      ],
+      "glass": false,
+      "length": 32,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 7,
+      "wood": false
+    },
+    "dlc03\\setdressing\\fishracks\\fishdeadmackerel02.nif": {
+      "angle": 171,
+      "boxX": -5,
+      "boxY": 1,
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|002B75"
+      ],
+      "glass": false,
+      "length": 14,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 6,
+      "wood": false
+    },
+    "dlc03\\setdressing\\fishracks\\fishdeadmackerel03.nif": {
+      "angle": 10,
+      "boxX": -2,
+      "boxY": 1,
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|002B76"
+      ],
+      "glass": false,
+      "length": 9,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 5,
+      "wood": false
+    },
+    "dlc03\\setdressing\\fishracks\\fishdeadmirelurkspawn01.nif": {
+      "angle": 174,
+      "boxX": -25,
+      "boxY": 2,
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|0024F6"
+      ],
+      "glass": false,
+      "length": 54,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 28,
+      "wood": false
     },
     "dlc03\\setdressing\\quest\\fogcondensor\\fogcondensorjugflora01.nif": {
       "density": "none",
@@ -8949,6 +9307,137 @@
       "snap": false,
       "trunk": false
     },
+    "props\\creatureparts\\meat.nif": {
+      "angle": 165,
+      "boxX": -3,
+      "boxY": 3,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|15EFB9"
+      ],
+      "glass": false,
+      "length": 64,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 26,
+      "wood": false
+    },
+    "props\\supermutant\\meatbag_fallen.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0F4682"
+      ],
+      "glass": false,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 137,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "props\\supermutant\\meatbag_fallen02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1B5F36"
+      ],
+      "glass": false,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 70,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "props\\supermutant\\meatbag_fallen03.nif": {
+      "angle": 178,
+      "boxX": -5,
+      "boxY": 25,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1B5F37"
+      ],
+      "glass": false,
+      "length": 127,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 66,
+      "wood": false
+    },
+    "props\\supermutant\\meatbag_fallen04.nif": {
+      "angle": 0,
+      "boxX": 3,
+      "boxY": 36,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1B5F38"
+      ],
+      "glass": false,
+      "length": 124,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 62,
+      "wood": false
+    },
+    "props\\supermutant\\meatbag_floor01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|245AA7"
+      ],
+      "glass": false,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 56,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "props\\supermutant\\meatbag_floor02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|245AA8"
+      ],
+      "glass": false,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 60,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
     "setdressing\\animated\\plankhinges\\plankhinge01.nif": {
       "angle": 90,
       "boxX": 0,
@@ -8988,6 +9477,151 @@
       "trunk": false,
       "width": 50,
       "wood": true
+    },
+    "setdressing\\brahmincorpse\\brahmincorpse01.nif": {
+      "angle": 164,
+      "boxX": -10,
+      "boxY": -9,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|18752E",
+        "Fallout4.esm|10103C",
+        "Fallout4.esm|076442"
+      ],
+      "glass": false,
+      "length": 228,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 121,
+      "wood": false
+    },
+    "setdressing\\corpses\\corpsemolerat01.nif": {
+      "angle": 2,
+      "boxX": 0,
+      "boxY": -12,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|123592"
+      ],
+      "glass": false,
+      "length": 136,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 71,
+      "wood": false
+    },
+    "setdressing\\corpses\\corpsesuckedbrahmin01.nif": {
+      "angle": 89,
+      "boxX": -2,
+      "boxY": -6,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|020C71"
+      ],
+      "glass": false,
+      "length": 231,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 113,
+      "wood": false
+    },
+    "setdressing\\corpses\\corpseyaoguai01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|123591"
+      ],
+      "glass": false,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 142,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\deadfish\\fishdead01.nif": {
+      "angle": 6,
+      "boxX": -4,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0CA9C5"
+      ],
+      "glass": false,
+      "length": 39,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 14,
+      "wood": false
+    },
+    "setdressing\\deadfish\\fishdead02.nif": {
+      "angle": 1,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0CF443"
+      ],
+      "glass": false,
+      "length": 31,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 16,
+      "wood": false
+    },
+    "setdressing\\deadfish\\fishdead03.nif": {
+      "angle": 6,
+      "boxX": 5,
+      "boxY": 1,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0CF446"
+      ],
+      "glass": false,
+      "length": 31,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 14,
+      "wood": false
     },
     "setdressing\\glowingsea\\debrispileglowingsea01.nif": {
       "density": "none",
@@ -13112,6 +13746,49 @@
       "trunk": false,
       "wood": false
     },
+    "setdressing\\whale\\whalebeached01.nif": {
+      "angle": 88,
+      "boxX": 27,
+      "boxY": 23,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1DE490",
+        "Fallout4.esm|09B539"
+      ],
+      "glass": false,
+      "length": 311,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 101,
+      "wood": false
+    },
+    "setdressing\\whale\\whalebeached02.nif": {
+      "angle": 85,
+      "boxX": 33,
+      "boxY": 21,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0D1FA7"
+      ],
+      "glass": false,
+      "length": 312,
+      "meat": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 116,
+      "wood": false
+    },
     "setdressing\\woodpallets\\woodpallet01.nif": {
       "density": "none",
       "forms": [
@@ -13178,6 +13855,19 @@
     }
   },
   "sounds": {
+    "DLCCoast.esm|04DA81": {
+      "edid": "DLC03FXPaintballImpactFlesh",
+      "files": [
+        "sound\\fx\\dlc03\\fx\\paintball\\impact\\fx_paintball_impact_flesh_03.xwm",
+        "sound\\fx\\dlc03\\fx\\paintball\\impact\\fx_paintball_impact_flesh_01.xwm",
+        "sound\\fx\\dlc03\\fx\\paintball\\impact\\fx_paintball_impact_flesh_02.xwm"
+      ],
+      "formID": "04DA81",
+      "plugin": "DLCCoast.esm",
+      "roles": [
+        "meat"
+      ]
+    },
     "Fallout4.esm|0196B2": {
       "edid": "UIWorkshopModeItemPickUpWood1Small",
       "files": [
@@ -13503,6 +14193,18 @@
       "plugin": "Fallout4.esm",
       "roles": [
         "hitWood"
+      ]
+    },
+    "Fallout4.esm|07B348": {
+      "edid": "ITMIngredientMeatUpx",
+      "files": [
+        "sound\\fx\\itm\\itm_ingredient_meat_up_02.xwm",
+        "sound\\fx\\itm\\itm_ingredient_meat_up_01.xwm"
+      ],
+      "formID": "07B348",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "meat"
       ]
     },
     "Fallout4.esm|07F41F": {
