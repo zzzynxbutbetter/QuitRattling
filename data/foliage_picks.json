@@ -1,5 +1,1295 @@
 {
   "meshes": {
+    "architecture\\airport\\gantryexit01\\gantryplank01.nif": {
+      "angle": 90,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|182F54"
+      ],
+      "glass": false,
+      "length": 208,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 96,
+      "wood": false
+    },
+    "architecture\\buildings\\residential\\res01modernrubble01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|06B148",
+        "Fallout4.esm|029BAF"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 768,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "architecture\\buildings\\residential\\res01modernrubble03.nif": {
+      "angle": 70,
+      "boxX": -39,
+      "boxY": 30,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|07FA88"
+      ],
+      "glass": false,
+      "length": 852,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 547,
+      "wood": false
+    },
+    "architecture\\buildings\\residential\\res01modernrubblecarport01.nif": {
+      "angle": 90,
+      "boxX": -147,
+      "boxY": 10,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|07FF1B"
+      ],
+      "glass": false,
+      "length": 859,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 294,
+      "wood": false
+    },
+    "architecture\\buildings\\residential\\res01modernrubblemed01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|02A651"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 462,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "architecture\\buildings\\residential\\res01modernrubblemed02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|02A668"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 416,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "architecture\\buildings\\residential\\res01modernrubblesm01.nif": {
+      "angle": 84,
+      "boxX": -1,
+      "boxY": -13,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01A34C",
+        "Fallout4.esm|029461"
+      ],
+      "glass": false,
+      "length": 312,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 208,
+      "wood": false
+    },
+    "architecture\\buildings\\residential\\res01modernrubblesm02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|07FF1C"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 262,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "architecture\\buildings\\residential\\tilesrubble01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|02F3D9"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 180,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "architecture\\buildings\\residential\\tilesrubble02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|046AF3"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 135,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "architecture\\buildings\\residential\\workshop_res01modernrubble02c.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1A760F"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "architecture\\diamondcity\\stadium_ext\\diamondrubblemudtrash01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0010C6"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 579,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "architecture\\diamondcity\\stadium_ext\\diamondrubblemudtrash02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0010C7"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 582,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "architecture\\diamondcity\\stadium_ext\\diamondrubblemudtrash03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0010C9"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 582,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "architecture\\diamondcity\\stadium_ext\\diamondrubblemudtrash04.nif": {
+      "angle": 87,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0010C8"
+      ],
+      "glass": false,
+      "length": 1023,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 596,
+      "wood": false
+    },
+    "architecture\\diamondcity\\stadium_ext\\diamondrubblemudtrash05.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0010CB"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 382,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "architecture\\diamondcity\\stadium_ext\\diamondrubblemudtrash07.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0010C4"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 1167,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "architecture\\diamondcity\\stadium_ext\\diamondrubblemudtrash08.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0010C3"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "radius": 1167,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "architecture\\diamondcity\\stadium_ext\\diamondrubblemudtrash09.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0010C5"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 1619,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "architecture\\diamondcity\\stadium_ext\\diamondrubbletrash01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0010AD"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "radius": 579,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "architecture\\diamondcity\\stadium_ext\\diamondrubbletrash02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|120015",
+        "Fallout4.esm|0010AE"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "radius": 582,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "architecture\\diamondcity\\stadium_ext\\diamondrubbletrash03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0010B2"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "radius": 582,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "architecture\\diamondcity\\stadium_ext\\diamondrubbletrash04.nif": {
+      "angle": 87,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|12000F",
+        "Fallout4.esm|0010B0",
+        "DLCCoast.esm|00DA64"
+      ],
+      "glass": false,
+      "length": 1023,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 596,
+      "wood": false
+    },
+    "architecture\\diamondcity\\stadium_ext\\diamondrubbletrash05.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|120012",
+        "Fallout4.esm|0010B1"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "radius": 382,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "architecture\\diamondcity\\stadium_ext\\diamondrubbletrash06.nif": {
+      "angle": 3,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|167110",
+        "Fallout4.esm|120133",
+        "Fallout4.esm|120018",
+        "Fallout4.esm|0010AF"
+      ],
+      "glass": false,
+      "length": 703,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 425,
+      "wood": false
+    },
+    "architecture\\diamondcity\\stadium_ext\\diamondrubbletrash07.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0010B5"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "radius": 1167,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "architecture\\diamondcity\\stadium_ext\\diamondrubbletrash08.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0010B6"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "radius": 1167,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "architecture\\diamondcity\\stadium_ext\\diamondrubbletrash09.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0010B4"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "radius": 1619,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "architecture\\diamondcity\\stadium_ext\\diamondrubbletrashburnpile01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0010EF"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "radius": 502,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "architecture\\diamondcity\\stadium_ext\\diamondrubbletrashburnpile02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0010FB"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "radius": 396,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "architecture\\diamondcity\\stadium_ext\\diamondrubbletrashburnpile03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0010F1"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 396,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "architecture\\diamondcity\\stadium_ext\\diamondrubbletrashburnpile04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0010F2"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 265,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "architecture\\diamondcity\\stadium_ext\\diamondrubbletrashburnpile05.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0010F3"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 286,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "architecture\\quarry\\mounds\\qrymoundlargegravel01.nif": {
+      "angle": 16,
+      "boxX": 0,
+      "boxY": 77,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|10DF5D",
+        "Fallout4.esm|04F332"
+      ],
+      "length": 1403,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 738
+    },
+    "architecture\\quarry\\qryrubbleraisedfloor01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|10DF53",
+        "Fallout4.esm|02E0B7"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 326,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "architecture\\shacks\\shack_single_plank01.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|062300"
+      ],
+      "glass": false,
+      "length": 169,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 16,
+      "wood": true
+    },
+    "architecture\\shacks\\shack_single_plank01_brkn.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|062301"
+      ],
+      "glass": false,
+      "length": 130,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 16,
+      "wood": true
+    },
+    "architecture\\shacks\\shack_single_plank02.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|062302"
+      ],
+      "glass": false,
+      "length": 169,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 16,
+      "wood": true
+    },
+    "architecture\\shacks\\shack_single_plank02_brkn.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|062303"
+      ],
+      "glass": false,
+      "length": 167,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 16,
+      "wood": true
+    },
+    "architecture\\shacks\\shack_single_plank03.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|062304"
+      ],
+      "glass": false,
+      "length": 169,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 20,
+      "wood": true
+    },
+    "architecture\\shacks\\shack_single_plank03_brkn.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|062305"
+      ],
+      "glass": false,
+      "length": 139,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 20,
+      "wood": true
+    },
+    "architecture\\shacks\\shack_single_plank04.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|062306"
+      ],
+      "glass": false,
+      "length": 169,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 20,
+      "wood": true
+    },
+    "architecture\\shacks\\shack_single_plank04_brkn.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|062307"
+      ],
+      "glass": false,
+      "length": 150,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 20,
+      "wood": true
+    },
+    "architecture\\shacks\\shack_single_plank05.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|062308"
+      ],
+      "glass": false,
+      "length": 169,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 16,
+      "wood": true
+    },
+    "architecture\\shacks\\shack_single_plank05_brkn.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|062309"
+      ],
+      "glass": false,
+      "length": 132,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 16,
+      "wood": true
+    },
+    "architecture\\shacks\\shack_single_planklng01.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|06230A"
+      ],
+      "glass": false,
+      "length": 254,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 16,
+      "wood": true
+    },
+    "architecture\\shacks\\shack_single_planklng01_brkn.nif": {
+      "angle": 0,
+      "boxX": 4,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|06230B"
+      ],
+      "glass": false,
+      "length": 175,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 16,
+      "wood": true
+    },
+    "architecture\\shacks\\shack_single_planklng02.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|06230C"
+      ],
+      "glass": false,
+      "length": 254,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 16,
+      "wood": true
+    },
+    "architecture\\shacks\\shack_single_planklng02_brkn.nif": {
+      "angle": 0,
+      "boxX": 13,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|06230D"
+      ],
+      "glass": false,
+      "length": 228,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 16,
+      "wood": true
+    },
+    "architecture\\shacks\\shack_single_planklng03.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|06230E"
+      ],
+      "glass": false,
+      "length": 254,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 20,
+      "wood": true
+    },
+    "architecture\\shacks\\shack_single_planklng03_brkn.nif": {
+      "angle": 0,
+      "boxX": -15,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|06230F"
+      ],
+      "glass": false,
+      "length": 224,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 20,
+      "wood": true
+    },
+    "architecture\\shacks\\shack_single_planklng04.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|062310"
+      ],
+      "glass": false,
+      "length": 254,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 20,
+      "wood": true
+    },
+    "architecture\\shacks\\shack_single_planklng04_brkn.nif": {
+      "angle": 0,
+      "boxX": -7,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|062311"
+      ],
+      "glass": false,
+      "length": 240,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 20,
+      "wood": true
+    },
+    "architecture\\shacks\\shack_single_planklng05.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|062312"
+      ],
+      "glass": false,
+      "length": 254,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 16,
+      "wood": true
+    },
+    "architecture\\shacks\\shack_single_planklng05_brkn.nif": {
+      "angle": 0,
+      "boxX": 4,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|062313"
+      ],
+      "glass": false,
+      "length": 247,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 16,
+      "wood": true
+    },
+    "architecture\\unique\\loose planks 01.nif": {
+      "angle": 179,
+      "boxX": -1,
+      "boxY": -9,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01F76D"
+      ],
+      "glass": false,
+      "length": 240,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 82,
+      "wood": true
+    },
+    "architecture\\unique\\loose planks 02.nif": {
+      "angle": 4,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01F770"
+      ],
+      "glass": false,
+      "length": 207,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 19,
+      "wood": true
+    },
+    "architecture\\unique\\thecastle\\castleartillerydebris01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|21781F"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 205,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "architecture\\warehouse\\wrhsplanks01.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": -1,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08A52C"
+      ],
+      "glass": false,
+      "length": 268,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 21,
+      "wood": true
+    },
+    "architecture\\warehouse\\wrhsplanks02.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08A52D"
+      ],
+      "glass": false,
+      "length": 266,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 21,
+      "wood": true
+    },
+    "architecture\\warehouse\\wrhsplanks03.nif": {
+      "angle": 0,
+      "boxX": -2,
+      "boxY": -2,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08A52E"
+      ],
+      "glass": false,
+      "length": 266,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 42,
+      "wood": true
+    },
+    "architecture\\warehouse\\wrhsplanks04.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": -1,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08A532"
+      ],
+      "glass": false,
+      "length": 140,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 21,
+      "wood": true
+    },
+    "architecture\\warehouse\\wrhsplanks05.nif": {
+      "angle": 0,
+      "boxX": 2,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08A533"
+      ],
+      "glass": false,
+      "length": 155,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 18,
+      "wood": true
+    },
+    "dlc03\\architecture\\barn\\barnplanks01.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": -1,
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|003682"
+      ],
+      "glass": false,
+      "length": 268,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 21,
+      "wood": true
+    },
+    "dlc03\\architecture\\barn\\barnplanks02.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|003683"
+      ],
+      "glass": false,
+      "length": 266,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 21,
+      "wood": true
+    },
+    "dlc03\\architecture\\barn\\barnplanks03.nif": {
+      "angle": 0,
+      "boxX": -2,
+      "boxY": -2,
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|003684"
+      ],
+      "glass": false,
+      "length": 266,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 42,
+      "wood": true
+    },
+    "dlc03\\architecture\\barn\\barnplanks04.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": -1,
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|003685"
+      ],
+      "glass": false,
+      "length": 140,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 21,
+      "wood": true
+    },
+    "dlc03\\architecture\\barn\\barnplanks05.nif": {
+      "angle": 0,
+      "boxX": 2,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|003686"
+      ],
+      "glass": false,
+      "length": 155,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 18,
+      "wood": true
+    },
+    "dlc03\\architecture\\hotel\\hotelglassdebrisa.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|024FE5"
+      ],
+      "glass": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 149,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "dlc03\\architecture\\hotel\\hotelglassdebrisb.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|024FE6"
+      ],
+      "glass": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 119,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "dlc03\\architecture\\hotel\\hotelglassdebrisc.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|024FE4"
+      ],
+      "glass": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 110,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
     "dlc03\\landscape\\plants\\anglerplant01.nif": {
       "density": "low",
       "forms": [
@@ -318,31 +1608,54 @@
       "trunk": false
     },
     "dlc03\\landscape\\plants\\kelppile08_trashclump01.nif": {
-      "density": "none",
+      "density": "low",
       "forms": [
         "DLCCoast.esm|002BFC"
       ],
+      "glass": false,
+      "height": 28,
+      "metal": false,
       "overhead": false,
+      "pebbles": false,
+      "radius": 137,
+      "shape": "cylinder",
       "snap": false,
-      "trunk": false
+      "trash": true,
+      "trunk": false,
+      "wood": false
     },
     "dlc03\\landscape\\plants\\kelppile08_trashclump02.nif": {
-      "density": "none",
+      "density": "low",
       "forms": [
         "DLCCoast.esm|0026FF"
       ],
+      "glass": false,
+      "height": 26,
+      "metal": false,
       "overhead": false,
+      "pebbles": false,
+      "radius": 150,
+      "shape": "cylinder",
       "snap": false,
-      "trunk": false
+      "trash": true,
+      "trunk": false,
+      "wood": false
     },
     "dlc03\\landscape\\plants\\kelppile08_trashclump03.nif": {
       "density": "none",
       "forms": [
         "DLCCoast.esm|002C12"
       ],
+      "glass": false,
+      "metal": false,
       "overhead": false,
+      "pebbles": false,
+      "radius": 126,
+      "shape": "cylinder",
       "snap": false,
-      "trunk": false
+      "trash": true,
+      "trunk": false,
+      "wood": false
     },
     "dlc03\\landscape\\plants\\kelppile09_lg.nif": {
       "density": "low",
@@ -742,6 +2055,126 @@
       "snap": false,
       "trunk": false
     },
+    "dlc03\\setdressing\\rubble\\trashclump03_dlc03.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|00FBF3"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "radius": 126,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "dlc03\\setdressing\\rubble\\trashedge02_dlc03.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 1,
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|00FBF4"
+      ],
+      "glass": false,
+      "length": 239,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 99,
+      "wood": false
+    },
+    "dlc03\\setdressing\\rubble\\trashpilecorin01_dlc03.nif": {
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|00FBF7"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "radius": 211,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "dlc03\\setdressing\\rubble\\trashpilewall02_dlc03.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "DLCCoast.esm|00FBF6"
+      ],
+      "glass": false,
+      "length": 526,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 150,
+      "wood": false
+    },
+    "dlc04\\architecture\\overlook\\glassdebrisa_dlc04.nif": {
+      "density": "none",
+      "forms": [
+        "DLCNukaWorld.esm|03F660"
+      ],
+      "glass": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 149,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "dlc04\\architecture\\overlook\\glassdebrisb_dlc04.nif": {
+      "density": "none",
+      "forms": [
+        "DLCNukaWorld.esm|03F65E"
+      ],
+      "glass": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 119,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "dlc04\\architecture\\overlook\\glassdebrisc_dlc04.nif": {
+      "density": "none",
+      "forms": [
+        "DLCNukaWorld.esm|03F65F"
+      ],
+      "glass": true,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 110,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
     "dlc04\\landscape\\grass\\dlc04_largegrasscluster01.nif": {
       "density": "low",
       "forms": [
@@ -798,6 +2231,38 @@
       "overhead": false,
       "snap": false,
       "trunk": false
+    },
+    "dlc04\\landscape\\mudtrash\\dlc04_debrismound01_wetmud.nif": {
+      "density": "none",
+      "forms": [
+        "DLCNukaWorld.esm|00B40B"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 880,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "dlc04\\landscape\\mudtrash\\dlc04_debrispile01_wetmud.nif": {
+      "density": "none",
+      "forms": [
+        "DLCNukaWorld.esm|00B408"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 284,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
     },
     "dlc04\\landscape\\plants\\alder_bush01.nif": {
       "density": "high",
@@ -1079,6 +2544,58 @@
       "trunk": true,
       "trunkRadius": 29
     },
+    "dlc04\\setdressing\\trashobjects\\dlc04_trashclump01.nif": {
+      "density": "none",
+      "forms": [
+        "DLCNukaWorld.esm|02A18A"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 119,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "dlc04\\setdressing\\trashobjects\\dlc04_trashclump02.nif": {
+      "density": "none",
+      "forms": [
+        "DLCNukaWorld.esm|02B5FF"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 119,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "dlc04\\setdressing\\trashobjects\\dlc04_trashedge01.nif": {
+      "angle": 178,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "DLCNukaWorld.esm|02B615"
+      ],
+      "glass": false,
+      "length": 239,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 96,
+      "wood": false
+    },
     "dlc06\\props\\pipboycrate\\dlc06pipboycrate01.nif": {
       "density": "none",
       "forms": [
@@ -1087,6 +2604,1237 @@
       "overhead": false,
       "snap": false,
       "trunk": false
+    },
+    "interiors\\building\\debrispiles\\debrispilelargebrick01.nif": {
+      "angle": 5,
+      "boxX": -3,
+      "boxY": -2,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08C808"
+      ],
+      "length": 395,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 248
+    },
+    "interiors\\building\\debrispiles\\debrispilelargebrick01noalpha.nif": {
+      "angle": 3,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|24612A"
+      ],
+      "length": 354,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 214
+    },
+    "interiors\\building\\debrispiles\\debrispilelargebrick01scrap.nif": {
+      "angle": 5,
+      "boxX": -3,
+      "boxY": -2,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0BAFB0"
+      ],
+      "length": 395,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 248
+    },
+    "interiors\\building\\debrispiles\\debrispilelargebrick02.nif": {
+      "angle": 101,
+      "boxX": 14,
+      "boxY": 12,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08C809"
+      ],
+      "length": 566,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 303
+    },
+    "interiors\\building\\debrispiles\\debrispilelargebrick02noalpha.nif": {
+      "angle": 100,
+      "boxX": 15,
+      "boxY": 11,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|24612B"
+      ],
+      "length": 521,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 278
+    },
+    "interiors\\building\\debrispiles\\debrispilelargebrick03.nif": {
+      "angle": 100,
+      "boxX": -37,
+      "boxY": 28,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|189867",
+        "Fallout4.esm|08C80A"
+      ],
+      "length": 674,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 404
+    },
+    "interiors\\building\\debrispiles\\debrispilelargebrick03noalpha.nif": {
+      "angle": 100,
+      "boxX": -34,
+      "boxY": 28,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|24612C"
+      ],
+      "length": 608,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 365
+    },
+    "interiors\\building\\debrispiles\\debrispilelargebrick04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08C80B"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 384,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "interiors\\building\\debrispiles\\debrispilelargebrick04noalpha.nif": {
+      "angle": 98,
+      "boxX": 4,
+      "boxY": 20,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|24612D"
+      ],
+      "length": 612,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 502
+    },
+    "interiors\\building\\debrispiles\\debrispilelargebrick05.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|18986B",
+        "Fallout4.esm|08C80C"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 374,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "interiors\\building\\debrispiles\\debrispilelargebrick05noalpha.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|24612E"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 353,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "interiors\\building\\debrispiles\\debrispilelargebrick06.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|189865",
+        "Fallout4.esm|11890D",
+        "Fallout4.esm|08C7F7"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 489,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "interiors\\building\\debrispiles\\debrispilelargebrick06noalpha.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|24612F"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 450,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "interiors\\building\\debrispiles\\debrispilelargeconc01.nif": {
+      "angle": 5,
+      "boxX": -3,
+      "boxY": -2,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08C7F8"
+      ],
+      "length": 395,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 248
+    },
+    "interiors\\building\\debrispiles\\debrispilelargeconc02.nif": {
+      "angle": 101,
+      "boxX": 14,
+      "boxY": 12,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08C7F9"
+      ],
+      "length": 566,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 303
+    },
+    "interiors\\building\\debrispiles\\debrispilelargeconc03.nif": {
+      "angle": 100,
+      "boxX": -37,
+      "boxY": 28,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08C7FA"
+      ],
+      "length": 674,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 404
+    },
+    "interiors\\building\\debrispiles\\debrispilelargeconc04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08C7FB"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 384,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "interiors\\building\\debrispiles\\debrispilelargeconc05.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08C7FC"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 374,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "interiors\\building\\debrispiles\\debrispilelargeconc06.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08C7FD"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 489,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "interiors\\building\\debrispiles\\debrispilelargewood01.nif": {
+      "angle": 5,
+      "boxX": -3,
+      "boxY": -2,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|07ED8E"
+      ],
+      "glass": false,
+      "length": 395,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 248,
+      "wood": true
+    },
+    "interiors\\building\\debrispiles\\debrispilelargewood02.nif": {
+      "angle": 101,
+      "boxX": 14,
+      "boxY": 12,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|07ED8F"
+      ],
+      "glass": false,
+      "length": 566,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 303,
+      "wood": true
+    },
+    "interiors\\building\\debrispiles\\debrispilelargewood03.nif": {
+      "angle": 100,
+      "boxX": -37,
+      "boxY": 28,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|07ED90"
+      ],
+      "glass": false,
+      "length": 674,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 404,
+      "wood": true
+    },
+    "interiors\\building\\debrispiles\\debrispilelargewood04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|07ED8B"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 384,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": true
+    },
+    "interiors\\building\\debrispiles\\debrispilelargewood05.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|07ED8C"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 374,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": true
+    },
+    "interiors\\building\\debrispiles\\debrispilelargewood06.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|12B6D6",
+        "Fallout4.esm|118911",
+        "Fallout4.esm|07ED8D"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 489,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": true
+    },
+    "interiors\\building\\debrispiles\\debrispilesmallbrick01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08C7FE"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 141,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "interiors\\building\\debrispiles\\debrispilesmallbrick02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08C7FF"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 133,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "interiors\\building\\debrispiles\\debrispilesmallbrick03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08C800"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 171,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "interiors\\building\\debrispiles\\debrispilesmallbrick04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08C801"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 127,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "interiors\\building\\debrispiles\\debrispilesmallbrick05.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08C802"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 118,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "interiors\\building\\debrispiles\\debrispilesmallconc01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08C803"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 141,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "interiors\\building\\debrispiles\\debrispilesmallconc02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08C804"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 133,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "interiors\\building\\debrispiles\\debrispilesmallconc03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08C805"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 171,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "interiors\\building\\debrispiles\\debrispilesmallconc04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08C806"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 127,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "interiors\\building\\debrispiles\\debrispilesmallconc05.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08C807"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 118,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "interiors\\building\\debrispiles\\debrispilesmallwood01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08029E"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 141,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": true
+    },
+    "interiors\\building\\debrispiles\\debrispilesmallwood02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08029F"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 133,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": true
+    },
+    "interiors\\building\\debrispiles\\debrispilesmallwood03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08029B"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 171,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": true
+    },
+    "interiors\\building\\debrispiles\\debrispilesmallwood04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08029C"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 127,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": true
+    },
+    "interiors\\building\\debrispiles\\debrispilesmallwood05.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08029D"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 118,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": true
+    },
+    "interiors\\diamond\\shackparts\\dckitplankbroke01.nif": {
+      "angle": 90,
+      "boxX": 0,
+      "boxY": -2,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0C574F"
+      ],
+      "glass": false,
+      "length": 178,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 14,
+      "wood": true
+    },
+    "interiors\\diamond\\shackparts\\dckitplankbroke02.nif": {
+      "angle": 90,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0C5750"
+      ],
+      "glass": false,
+      "length": 144,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 14,
+      "wood": true
+    },
+    "interiors\\diamond\\shackparts\\dckitplanklong01.nif": {
+      "angle": 90,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0C5751"
+      ],
+      "glass": false,
+      "length": 535,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 8,
+      "wood": true
+    },
+    "interiors\\diamond\\shackparts\\dckitplanklong02.nif": {
+      "angle": 90,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0C5734"
+      ],
+      "glass": false,
+      "length": 535,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 8,
+      "wood": true
+    },
+    "interiors\\diamond\\shackparts\\dckitplankmed01.nif": {
+      "angle": 90,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0C5735"
+      ],
+      "glass": false,
+      "length": 252,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 8,
+      "wood": true
+    },
+    "interiors\\diamond\\shackparts\\dckitplankmed02.nif": {
+      "angle": 90,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0C5736"
+      ],
+      "glass": false,
+      "length": 248,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 14,
+      "wood": true
+    },
+    "interiors\\diamond\\shackparts\\dckitplankmed03.nif": {
+      "angle": 90,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0C5737"
+      ],
+      "glass": false,
+      "length": 248,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 14,
+      "wood": true
+    },
+    "interiors\\diamond\\shackparts\\dckitplankmed04.nif": {
+      "angle": 90,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0C5738"
+      ],
+      "glass": false,
+      "length": 190,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 11,
+      "wood": true
+    },
+    "interiors\\diamond\\shackparts\\dckitplanknails01.nif": {
+      "angle": 90,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0C5739"
+      ],
+      "glass": false,
+      "length": 214,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 45,
+      "wood": true
+    },
+    "interiors\\diamond\\shackparts\\dckitplankshort01.nif": {
+      "angle": 90,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0C573A"
+      ],
+      "glass": false,
+      "length": 63,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 8,
+      "wood": true
+    },
+    "interiors\\diamond\\shackparts\\dckitplankshort02.nif": {
+      "angle": 90,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0C573B"
+      ],
+      "glass": false,
+      "length": 63,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 8,
+      "wood": true
+    },
+    "interiors\\diamond\\shackparts\\dckitplanksupport01.nif": {
+      "angle": 90,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0C573C"
+      ],
+      "glass": false,
+      "length": 225,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 14,
+      "wood": true
+    },
+    "interiors\\hightech\\debrispiles\\hitdebrischunklgroom01.nif": {
+      "angle": 179,
+      "boxX": 0,
+      "boxY": 1,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|090E96"
+      ],
+      "glass": false,
+      "length": 128,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 48,
+      "wood": false
+    },
+    "interiors\\hightech\\debrispiles\\hitdebrischunklgroom02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|090E94"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 159,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "interiors\\hightech\\debrispiles\\hitdebrischunklgroom03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|090E95"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 160,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "interiors\\hightech\\debrispiles\\hitdebrischunkpipe01.nif": {
+      "angle": 144,
+      "boxX": -14,
+      "boxY": -5,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|090E92"
+      ],
+      "glass": false,
+      "length": 81,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 35,
+      "wood": false
+    },
+    "interiors\\hightech\\debrispiles\\hitdebrischunkpipe02.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|090E93"
+      ],
+      "glass": false,
+      "length": 128,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 10,
+      "wood": false
+    },
+    "interiors\\hightech\\debrispiles\\hitdebrischunksmhall01.nif": {
+      "angle": 1,
+      "boxX": -1,
+      "boxY": -4,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|090E90"
+      ],
+      "glass": false,
+      "length": 247,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 46,
+      "wood": false
+    },
+    "interiors\\hightech\\debrispiles\\hitdebrischunksmhall02.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|090E91"
+      ],
+      "glass": false,
+      "length": 248,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 93,
+      "wood": false
+    },
+    "interiors\\hightech\\debrispiles\\hitdebrischunksmhall03.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|090E8F"
+      ],
+      "glass": false,
+      "length": 248,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 36,
+      "wood": false
+    },
+    "interiors\\hightech\\debrispiles\\hitdebrischunksmroom01.nif": {
+      "angle": 177,
+      "boxX": -1,
+      "boxY": 5,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|090E8D"
+      ],
+      "glass": false,
+      "length": 187,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 54,
+      "wood": false
+    },
+    "interiors\\hightech\\debrispiles\\hitdebrischunksmroom02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|090E8E"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 159,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "interiors\\hightech\\debrispiles\\hitdebrischunksmroom03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|090E8B"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 160,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "interiors\\hightech\\debrispiles\\hitdebrispile01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08933B"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 255,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "interiors\\hightech\\debrispiles\\hitdebrispile01dmgtiles01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1C5AC8"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 255,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "interiors\\hightech\\debrispiles\\hitdebrispile02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|090E8C"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 255,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "interiors\\hightech\\debrispiles\\hitdebrispile03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|090E89"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 202,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "interiors\\hightech\\debrispiles\\hitdebrispile04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|090E8A"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 250,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "interiors\\hightech\\debrispiles\\hitdebrispileceiling02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0F2548"
+      ],
+      "overhead": false,
+      "pebbles": false,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "interiors\\hightech\\debrispiles\\hitdebrispileflat01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08933C"
+      ],
+      "overhead": false,
+      "pebbles": false,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "interiors\\hightech\\debrispiles\\hitdebrispilepathblocker01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|090E88"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 153,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "interiors\\hightech\\debrispiles\\hitdebrispiletiles01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08933E"
+      ],
+      "overhead": false,
+      "pebbles": false,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "interiors\\hightech\\debrispiles\\hitlgroomdebrispile01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|089365"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 255,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "interiors\\hightech\\debrispiles\\hitlgroomdebrispile02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|089366"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 202,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "interiors\\hightech\\debrispiles\\hitsmhalldebrispile01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|089338"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 255,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "interiors\\hightech\\debrispiles\\hitsmhalldebrispile02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|089350"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 202,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "interiors\\hightech\\debrispiles\\hitsmroomdebrispile01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|089359"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 255,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "interiors\\hightech\\debrispiles\\hitsmroomdebrispile02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08935A"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 202,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
     },
     "landscape\\forest\\blastedforestleafpile01.nif": {
       "density": "low",
@@ -1388,6 +4136,87 @@
       "overhead": false,
       "snap": false,
       "trunk": false
+    },
+    "landscape\\grassmounds\\grassmoundsmall01_dirtgravel01.nif": {
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|1A97D3",
+        "Fallout4.esm|1A97CC",
+        "DLCNukaWorld.esm|0108C4",
+        "DLCNukaWorld.esm|01078E"
+      ],
+      "height": 66,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 82,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\grassmounds\\grassmoundsmall02_dirtgravel01.nif": {
+      "angle": 1,
+      "boxX": 0,
+      "boxY": -1,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|1ABC08",
+        "Fallout4.esm|1A97D4",
+        "Fallout4.esm|1A97CD",
+        "DLCNukaWorld.esm|0108C5",
+        "DLCNukaWorld.esm|01078F"
+      ],
+      "height": 77,
+      "length": 246,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 105
+    },
+    "landscape\\grassmounds\\grassmoundsmall03_dirtgravel01.nif": {
+      "angle": 45,
+      "boxX": -36,
+      "boxY": 36,
+      "density": "low",
+      "forms": [
+        "Fallout4.esm|1AAE14",
+        "Fallout4.esm|1A97D6",
+        "Fallout4.esm|1A97D5",
+        "Fallout4.esm|1A97CE",
+        "DLCNukaWorld.esm|014648",
+        "DLCNukaWorld.esm|010E9B",
+        "DLCNukaWorld.esm|0108C6",
+        "DLCNukaWorld.esm|010790"
+      ],
+      "height": 79,
+      "length": 308,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 202
+    },
+    "landscape\\pier\\piergangplank01.nif": {
+      "angle": 90,
+      "boxX": 2,
+      "boxY": -1,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|111E61"
+      ],
+      "glass": false,
+      "length": 262,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 66,
+      "wood": true
     },
     "landscape\\plants\\beachgrassblufflarge.nif": {
       "angle": 172,
@@ -4095,6 +6924,83 @@
       "trunk": false,
       "width": 76
     },
+    "landscape\\retainingwall\\stone\\rwstonerubble01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|021774"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 59,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\retainingwall\\stone\\rwstonerubble03.nif": {
+      "angle": 0,
+      "boxX": 19,
+      "boxY": -16,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|021DD0"
+      ],
+      "length": 70,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 18
+    },
+    "landscape\\rocks\\rockcoast06.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0B7F45"
+      ],
+      "overhead": false,
+      "pebbles": false,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\rocks\\rockcoastsm01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0AEFAD"
+      ],
+      "overhead": false,
+      "pebbles": false,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\rocks\\rockcoastsm02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0AEFAE"
+      ],
+      "overhead": false,
+      "pebbles": false,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\stonewallold\\stonewalloldrubble.nif": {
+      "angle": 111,
+      "boxX": 3,
+      "boxY": 3,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|05C24B"
+      ],
+      "length": 77,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 39
+    },
     "landscape\\trees\\blastedforestburntbranch01.nif": {
       "density": "none",
       "forms": [
@@ -6018,9 +8924,4284 @@
       "snap": false,
       "trunk": true,
       "trunkRadius": 45
+    },
+    "landscape\\water\\waterdebrisa.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0B3748"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 362,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "landscape\\water\\waterdebrisb.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0C041C"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 227,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\animated\\plankhinges\\plankhinge01.nif": {
+      "angle": 90,
+      "boxX": 0,
+      "boxY": 128,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|118312"
+      ],
+      "glass": false,
+      "length": 255,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 50,
+      "wood": true
+    },
+    "setdressing\\animated\\plankhinges\\plankhinge02.nif": {
+      "angle": 90,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|118F12"
+      ],
+      "glass": false,
+      "length": 255,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 50,
+      "wood": true
+    },
+    "setdressing\\glowingsea\\debrispileglowingsea01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0EAF3B"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 284,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\debrisinteriorwoodpile01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01E952"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 152,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": true
+    },
+    "setdressing\\rubble\\debrisinteriorwoodpile01trash.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01E953"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 197,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": true
+    },
+    "setdressing\\rubble\\debrisinteriorwoodpile02.nif": {
+      "angle": 90,
+      "boxX": -62,
+      "boxY": 10,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01E954"
+      ],
+      "glass": false,
+      "length": 242,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 124,
+      "wood": true
+    },
+    "setdressing\\rubble\\debrisinteriorwoodpile02trash.nif": {
+      "angle": 90,
+      "boxX": -70,
+      "boxY": 12,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01E955"
+      ],
+      "glass": false,
+      "length": 248,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 141,
+      "wood": true
+    },
+    "setdressing\\rubble\\debrisinteriorwoodpile03.nif": {
+      "angle": 87,
+      "boxX": 31,
+      "boxY": 12,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01E956"
+      ],
+      "glass": false,
+      "length": 334,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 132,
+      "wood": true
+    },
+    "setdressing\\rubble\\debrisinteriorwoodpile03trash.nif": {
+      "angle": 93,
+      "boxX": 8,
+      "boxY": 10,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01E957"
+      ],
+      "glass": false,
+      "length": 337,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 174,
+      "wood": true
+    },
+    "setdressing\\rubble\\debrisinteriorwoodpile04.nif": {
+      "angle": 90,
+      "boxX": -33,
+      "boxY": 3,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01E958"
+      ],
+      "glass": false,
+      "length": 634,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 62,
+      "wood": true
+    },
+    "setdressing\\rubble\\debrisinteriorwoodpile04trash.nif": {
+      "angle": 91,
+      "boxX": -59,
+      "boxY": 3,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01E959"
+      ],
+      "glass": false,
+      "length": 651,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 125,
+      "wood": true
+    },
+    "setdressing\\rubble\\debrisinteriorwoodpilebg01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01E95C"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 304,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": true
+    },
+    "setdressing\\rubble\\debrisinteriorwoodpilebg02.nif": {
+      "angle": 90,
+      "boxX": -123,
+      "boxY": 19,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01E95D"
+      ],
+      "glass": false,
+      "length": 485,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 247,
+      "wood": true
+    },
+    "setdressing\\rubble\\debrisinteriorwoodpilebg03.nif": {
+      "angle": 90,
+      "boxX": 65,
+      "boxY": 24,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01E95A"
+      ],
+      "glass": false,
+      "length": 671,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 255,
+      "wood": true
+    },
+    "setdressing\\rubble\\debrisinteriorwoodpilebg04.nif": {
+      "angle": 90,
+      "boxX": -66,
+      "boxY": 8,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01E95B"
+      ],
+      "glass": false,
+      "length": 1302,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 148,
+      "wood": true
+    },
+    "setdressing\\rubble\\debrisinteriorwoodpilebg05.nif": {
+      "angle": 90,
+      "boxX": -61,
+      "boxY": 6,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01E95F"
+      ],
+      "glass": false,
+      "length": 1268,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 137,
+      "wood": true
+    },
+    "setdressing\\rubble\\debrisinteriorwoodpilesm01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01E94D"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 120,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": true
+    },
+    "setdressing\\rubble\\debrisinteriorwoodpilesm02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01E94E"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 105,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": true
+    },
+    "setdressing\\rubble\\debrisinteriorwoodpilesm03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01E94F"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 74,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": true
+    },
+    "setdressing\\rubble\\debrisinteriorwoodpilesm04.nif": {
+      "angle": 131,
+      "boxX": 6,
+      "boxY": 10,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01E950"
+      ],
+      "glass": false,
+      "length": 135,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 88,
+      "wood": true
+    },
+    "setdressing\\rubble\\debrisinteriorwoodpilesm05.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01E951"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 87,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": true
+    },
+    "setdressing\\rubble\\debrispile01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|189862",
+        "Fallout4.esm|01D166"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 142,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\debrispile01trash.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D1A0"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "radius": 197,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\debrispile02.nif": {
+      "angle": 90,
+      "boxX": -58,
+      "boxY": 11,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D181"
+      ],
+      "length": 222,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 116
+    },
+    "setdressing\\rubble\\debrispile02trash.nif": {
+      "angle": 90,
+      "boxX": -70,
+      "boxY": 18,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D199"
+      ],
+      "glass": false,
+      "length": 236,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 141,
+      "wood": false
+    },
+    "setdressing\\rubble\\debrispile03.nif": {
+      "angle": 92,
+      "boxX": 2,
+      "boxY": 4,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D191"
+      ],
+      "length": 326,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 160
+    },
+    "setdressing\\rubble\\debrispile03trash.nif": {
+      "angle": 92,
+      "boxX": 2,
+      "boxY": 4,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D1BA"
+      ],
+      "glass": false,
+      "length": 326,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 160,
+      "wood": false
+    },
+    "setdressing\\rubble\\debrispile04.nif": {
+      "angle": 90,
+      "boxX": -27,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D1C7"
+      ],
+      "length": 600,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 50
+    },
+    "setdressing\\rubble\\debrispile04trash.nif": {
+      "angle": 90,
+      "boxX": -62,
+      "boxY": -3,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D1CF"
+      ],
+      "glass": false,
+      "length": 624,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 120,
+      "wood": false
+    },
+    "setdressing\\rubble\\debrispileroad01trash.nif": {
+      "angle": 0,
+      "boxX": -4,
+      "boxY": -26,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D1A6"
+      ],
+      "glass": false,
+      "length": 374,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 98,
+      "wood": false
+    },
+    "setdressing\\rubble\\debrispileroad02trash.nif": {
+      "angle": 0,
+      "boxX": -24,
+      "boxY": 68,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D549"
+      ],
+      "glass": false,
+      "length": 332,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 143,
+      "wood": false
+    },
+    "setdressing\\rubble\\debriswoodpile01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D8F6"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 138,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": true
+    },
+    "setdressing\\rubble\\debriswoodpile01trash.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D8F7"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 197,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": true
+    },
+    "setdressing\\rubble\\debriswoodpile02.nif": {
+      "angle": 90,
+      "boxX": -58,
+      "boxY": 11,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D8F8"
+      ],
+      "glass": false,
+      "length": 222,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 116,
+      "wood": true
+    },
+    "setdressing\\rubble\\debriswoodpile02trash.nif": {
+      "angle": 90,
+      "boxX": -70,
+      "boxY": 17,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D8F9"
+      ],
+      "glass": false,
+      "length": 237,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 141,
+      "wood": true
+    },
+    "setdressing\\rubble\\debriswoodpile03.nif": {
+      "angle": 87,
+      "boxX": 24,
+      "boxY": 12,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D8FA"
+      ],
+      "glass": false,
+      "length": 313,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 118,
+      "wood": true
+    },
+    "setdressing\\rubble\\debriswoodpile03trash.nif": {
+      "angle": 92,
+      "boxX": 2,
+      "boxY": 4,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D8FB"
+      ],
+      "glass": false,
+      "length": 326,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 160,
+      "wood": true
+    },
+    "setdressing\\rubble\\debriswoodpile04.nif": {
+      "angle": 90,
+      "boxX": -27,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D8FC"
+      ],
+      "glass": false,
+      "length": 600,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 50,
+      "wood": true
+    },
+    "setdressing\\rubble\\debriswoodpile04trash.nif": {
+      "angle": 91,
+      "boxX": -59,
+      "boxY": -4,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D8F3"
+      ],
+      "glass": false,
+      "length": 623,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 124,
+      "wood": true
+    },
+    "setdressing\\rubble\\debriswoodpileroad01trash.nif": {
+      "angle": 0,
+      "boxX": -4,
+      "boxY": -26,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D8F4"
+      ],
+      "glass": false,
+      "length": 374,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 98,
+      "wood": true
+    },
+    "setdressing\\rubble\\debriswoodpileroad02trash.nif": {
+      "angle": 0,
+      "boxX": -24,
+      "boxY": 67,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D8F5"
+      ],
+      "glass": false,
+      "length": 332,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 145,
+      "wood": true
+    },
+    "setdressing\\rubble\\debriswoodpilesm01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D908"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 120,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": true
+    },
+    "setdressing\\rubble\\debriswoodpilesm02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D909"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 105,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": true
+    },
+    "setdressing\\rubble\\debriswoodpilesm03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D905"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 74,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": true
+    },
+    "setdressing\\rubble\\debriswoodpilesm04.nif": {
+      "angle": 131,
+      "boxX": 6,
+      "boxY": 10,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D906"
+      ],
+      "glass": false,
+      "length": 135,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 88,
+      "wood": true
+    },
+    "setdressing\\rubble\\debriswoodpilesm05.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D907"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 87,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": true
+    },
+    "setdressing\\rubble\\decaldebris04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1914C2"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 91,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\decaldebris05.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1914C9"
+      ],
+      "overhead": false,
+      "pebbles": false,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\decaldebris06.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1914DB"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 51,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\decaldebrise01.nif": {
+      "angle": 90,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|001B58"
+      ],
+      "length": 502,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 184
+    },
+    "setdressing\\rubble\\decaldebrise02.nif": {
+      "angle": 91,
+      "boxX": 3,
+      "boxY": -3,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|001B57"
+      ],
+      "length": 525,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 178
+    },
+    "setdressing\\rubble\\decaldebrise03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|001B56"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 202,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_bricks_clump01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|03CFD4"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 77,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_bricks_clump02.nif": {
+      "angle": 159,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|03CFD8"
+      ],
+      "length": 110,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 72
+    },
+    "setdressing\\rubble\\extrubble_bricks_clump03.nif": {
+      "angle": 57,
+      "boxX": -3,
+      "boxY": 7,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|03CFD5"
+      ],
+      "length": 106,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 64
+    },
+    "setdressing\\rubble\\extrubble_bricks_clump04.nif": {
+      "angle": 94,
+      "boxX": -1,
+      "boxY": -1,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|03CFD6"
+      ],
+      "length": 124,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 63
+    },
+    "setdressing\\rubble\\extrubble_bricks_clump05.nif": {
+      "angle": 117,
+      "boxX": -2,
+      "boxY": -2,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|03CFD7"
+      ],
+      "length": 70,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 40
+    },
+    "setdressing\\rubble\\extrubble_bricks_med_high01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|14EC4F"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 1058,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_bricks_med_high02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|14EC4A"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 763,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_bricks_med_mid01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|14EC49"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 941,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_bricks_med_mid02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|14EC4C"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 716,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_bricks_med_mid03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|14EC4D"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 765,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_bricks_med_mid04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|14EC4E"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 831,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_bricks_med_mid05.nif": {
+      "angle": 90,
+      "boxX": -6,
+      "boxY": -7,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|14EC45"
+      ],
+      "length": 2032,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 1283
+    },
+    "setdressing\\rubble\\extrubble_bricks_med_midhalf01.nif": {
+      "angle": 90,
+      "boxX": -290,
+      "boxY": -18,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|14EC48"
+      ],
+      "length": 1372,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 723
+    },
+    "setdressing\\rubble\\extrubble_bricks_med_midhalf02.nif": {
+      "angle": 90,
+      "boxX": 15,
+      "boxY": -493,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|14EC4B"
+      ],
+      "length": 1158,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 980
+    },
+    "setdressing\\rubble\\extrubble_bricks_med_short01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|14EC46"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 840,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_bricks_med_short02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|14EC47"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 896,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_bricks_sm_high01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|15506A"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 437,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_bricks_sm_high02.nif": {
+      "angle": 154,
+      "boxX": -411,
+      "boxY": -56,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|176AD2"
+      ],
+      "length": 572,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 129
+    },
+    "setdressing\\rubble\\extrubble_bricks_sm_high03.nif": {
+      "angle": 26,
+      "boxX": 155,
+      "boxY": -56,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|176AD3"
+      ],
+      "length": 572,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 129
+    },
+    "setdressing\\rubble\\extrubble_bricks_sm_high04.nif": {
+      "angle": 135,
+      "boxX": -313,
+      "boxY": -313,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|176AD5"
+      ],
+      "length": 724,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 162
+    },
+    "setdressing\\rubble\\extrubble_bricks_sm_highhalf01.nif": {
+      "angle": 90,
+      "boxX": -182,
+      "boxY": -31,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0B881C"
+      ],
+      "length": 1090,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 492
+    },
+    "setdressing\\rubble\\extrubble_bricks_sm_highquarter01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0B02E0"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 369,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_bricks_sm_mid01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|147003"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 421,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_bricks_sm_mid02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|147004"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 460,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_bricks_sm_mid03.nif": {
+      "angle": 89,
+      "boxX": -1,
+      "boxY": -13,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|147005"
+      ],
+      "length": 1098,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 547
+    },
+    "setdressing\\rubble\\extrubble_bricks_sm_mid04.nif": {
+      "angle": 85,
+      "boxX": 20,
+      "boxY": -21,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|147007"
+      ],
+      "length": 986,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 631
+    },
+    "setdressing\\rubble\\extrubble_bricks_sm_midcor01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|03CFC8"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 520,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_bricks_sm_midhalf01.nif": {
+      "angle": 90,
+      "boxX": -262,
+      "boxY": -16,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|147008"
+      ],
+      "length": 1287,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 637
+    },
+    "setdressing\\rubble\\extrubble_bricks_sm_midhalf02.nif": {
+      "angle": 90,
+      "boxX": 2,
+      "boxY": -337,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|147009"
+      ],
+      "length": 795,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 662
+    },
+    "setdressing\\rubble\\extrubble_bricks_sm_short01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1504C5"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 481,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_bricks_sm_short02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1504C6"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 492,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_bricks_sm_shorthalf01.nif": {
+      "angle": 90,
+      "boxX": -261,
+      "boxY": -16,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|14700A"
+      ],
+      "length": 1287,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 640
+    },
+    "setdressing\\rubble\\extrubble_bricks_sm_shorthalf02.nif": {
+      "angle": 90,
+      "boxX": 2,
+      "boxY": -344,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|14700B"
+      ],
+      "length": 808,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 662
+    },
+    "setdressing\\rubble\\extrubble_bricks_tiny_mid01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|14700C"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 276,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_bricks_tiny_mid02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|14700D"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 276,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_bricks_tiny_short01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|14700E"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 212,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_bricks_tiny_short02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|14700F"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 276,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_brickslrg_clump01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|03CFD3"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 127,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_brickslrg_med_mid01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|03CFAD"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 764,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_brickslrg_sm_mid01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|03CF96"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 421,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_brickslrg_sm_mid02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|03CF94"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 460,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_brickslrg_sm_midcor01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|03CFAB"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 520,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_brickslrg_sm_midhalf01.nif": {
+      "angle": 90,
+      "boxX": -262,
+      "boxY": -16,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|03CFA7"
+      ],
+      "length": 1287,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 637
+    },
+    "setdressing\\rubble\\extrubble_brickslrg_sm_midhalf02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|03CFA9"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 741,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_brickslrg_sm_short01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|03CF98"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 481,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_brickslrg_sm_shorthalf01.nif": {
+      "angle": 89,
+      "boxX": -255,
+      "boxY": -12,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|03CFA2"
+      ],
+      "length": 1287,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 642
+    },
+    "setdressing\\rubble\\extrubble_brickslrg_tiny_mid01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|03CFAF"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 276,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_brickslrg_tiny_short01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|03CF9A"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 212,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_brickslrg_tiny_short02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|03CF9C"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 276,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_concrete_lg_mid01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1328AD"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 1288,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_debris01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|02D587"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 376,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_debris02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|04471B"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 405,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_debris03.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|135790"
+      ],
+      "glass": false,
+      "length": 217,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 64,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_debris04.nif": {
+      "angle": 179,
+      "boxX": -1,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|13578B"
+      ],
+      "glass": false,
+      "length": 258,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 73,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_debris05.nif": {
+      "angle": 3,
+      "boxX": 0,
+      "boxY": 1,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|13578C"
+      ],
+      "glass": false,
+      "length": 304,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 33,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_debris06.nif": {
+      "angle": 2,
+      "boxX": 2,
+      "boxY": -2,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|13578D"
+      ],
+      "glass": false,
+      "length": 495,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 165,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_debris07.nif": {
+      "angle": 1,
+      "boxX": 2,
+      "boxY": -1,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|13578E"
+      ],
+      "glass": false,
+      "length": 175,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 34,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_debris08.nif": {
+      "angle": 170,
+      "boxX": 10,
+      "boxY": 26,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|13578F"
+      ],
+      "glass": false,
+      "length": 268,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 151,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_lg_exhigh01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1328B0"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 1584,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_lg_high01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1328B3"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 1211,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_lg_high02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|13356A"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 1723,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_lg_mid01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1324E0"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 1412,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_lg_midhalf01.nif": {
+      "angle": 90,
+      "boxX": -529,
+      "boxY": -26,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|134CFE"
+      ],
+      "glass": false,
+      "length": 2399,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 1278,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_lg_midhalf02.nif": {
+      "angle": 90,
+      "boxX": 21,
+      "boxY": -656,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|134D04"
+      ],
+      "glass": false,
+      "length": 1537,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 1300,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_lg_short01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|12BE4F"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 1469,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_med_corner01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|053571"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 1138,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_med_corner01_debries01.nif": {
+      "angle": 138,
+      "boxX": 123,
+      "boxY": 83,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0787B1"
+      ],
+      "glass": false,
+      "length": 1728,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 1115,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_med_corner02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|053574"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 724,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_med_corner02_debries01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0787B0"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 582,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_med_high01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|13355A"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 1058,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_med_mid01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1328A6"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 941,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_med_mid02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|134CFA"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 716,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_med_mid03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|134CFB"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 765,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_med_mid04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|134CF0"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 831,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_med_mid05.nif": {
+      "angle": 90,
+      "boxX": -6,
+      "boxY": -7,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|134114"
+      ],
+      "glass": false,
+      "length": 2032,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 1283,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_med_midhalf01.nif": {
+      "angle": 90,
+      "boxX": -290,
+      "boxY": -18,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|134D05"
+      ],
+      "glass": false,
+      "length": 1372,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 723,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_med_midhalf02.nif": {
+      "angle": 90,
+      "boxX": 15,
+      "boxY": -493,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|134D06"
+      ],
+      "glass": false,
+      "length": 1158,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 980,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_med_midhalf03.nif": {
+      "angle": 90,
+      "boxX": -285,
+      "boxY": -24,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|044720"
+      ],
+      "glass": false,
+      "length": 1961,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 713,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_med_midhalf03_debries.nif": {
+      "angle": 88,
+      "boxX": -211,
+      "boxY": -69,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|044729"
+      ],
+      "glass": false,
+      "length": 1699,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 150,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_med_midhalf04.nif": {
+      "angle": 90,
+      "boxX": -269,
+      "boxY": 17,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|047FC6"
+      ],
+      "glass": false,
+      "length": 1476,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 686,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_med_midhalf04_debries.nif": {
+      "angle": 94,
+      "boxX": -217,
+      "boxY": 49,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|047FC9"
+      ],
+      "glass": false,
+      "length": 1578,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 408,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_med_midhalf05.nif": {
+      "angle": 90,
+      "boxX": -248,
+      "boxY": 3,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|047FCD"
+      ],
+      "glass": false,
+      "length": 1030,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 643,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_med_midhalf05_debries.nif": {
+      "angle": 87,
+      "boxX": -228,
+      "boxY": 35,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1D98AF"
+      ],
+      "glass": false,
+      "length": 1046,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 386,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_med_short01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1328B2"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 840,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_sm_high01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|098E99"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 437,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_sm_mid01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|13355B"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 421,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_sm_mid02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|14185E"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 460,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_sm_mid03.nif": {
+      "angle": 89,
+      "boxX": -1,
+      "boxY": -13,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1340CB"
+      ],
+      "glass": false,
+      "length": 1098,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 547,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_sm_mid04.nif": {
+      "angle": 91,
+      "boxX": 0,
+      "boxY": -27,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|134113"
+      ],
+      "glass": false,
+      "length": 1085,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 500,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_sm_mid05.nif": {
+      "angle": 85,
+      "boxX": 20,
+      "boxY": -21,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|137B9D"
+      ],
+      "glass": false,
+      "length": 986,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 631,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_sm_mid06.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|137B9E",
+        "DLCCoast.esm|0061EC"
+      ],
+      "overhead": false,
+      "pebbles": false,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_sm_midhalf01.nif": {
+      "angle": 90,
+      "boxX": -262,
+      "boxY": -16,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|134D11"
+      ],
+      "glass": false,
+      "length": 1287,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 637,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_sm_midhalf02.nif": {
+      "angle": 90,
+      "boxX": 2,
+      "boxY": -337,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|134D12"
+      ],
+      "glass": false,
+      "length": 795,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 662,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_sm_short01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|133564"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 481,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_sm_short02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|134D09"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 492,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_sm_shorthalf01.nif": {
+      "angle": 90,
+      "boxX": -261,
+      "boxY": -16,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|134D16"
+      ],
+      "glass": false,
+      "length": 1287,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 640,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_sm_shorthalf02.nif": {
+      "angle": 90,
+      "boxX": 2,
+      "boxY": -344,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|134D1B"
+      ],
+      "glass": false,
+      "length": 808,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 662,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_tiny_mid01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|14185F"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 212,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_tiny_mid02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|141861",
+        "DLCworkshop03.esm|00140A"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 276,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_tiny_short01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|141888"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 212,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_hitec_tiny_short02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|141889"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 276,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\extrubble_plain_lg_high01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144AB5"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 1254,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_plain_lg_mid01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144AB4"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 1473,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_plain_lg_midhalf01.nif": {
+      "angle": 90,
+      "boxX": -548,
+      "boxY": -34,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144AB7"
+      ],
+      "length": 2656,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 1302
+    },
+    "setdressing\\rubble\\extrubble_plain_lg_midhalf02.nif": {
+      "angle": 90,
+      "boxX": 3,
+      "boxY": -655,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144AB8"
+      ],
+      "length": 1538,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 1255
+    },
+    "setdressing\\rubble\\extrubble_plain_lg_short01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144AB9"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 1469,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_plain_med_corner01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0ACC86"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 1138,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_plain_med_high01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144ABB"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 1058,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_plain_med_high02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144ABA"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 763,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_plain_med_mid01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144ABC"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 941,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_plain_med_mid02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144ABD"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 716,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_plain_med_mid03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144ABE"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 765,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_plain_med_mid04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144ABF"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 831,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_plain_med_mid05.nif": {
+      "angle": 90,
+      "boxX": -6,
+      "boxY": -7,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144AD6"
+      ],
+      "length": 2032,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 1283
+    },
+    "setdressing\\rubble\\extrubble_plain_med_midhalf01.nif": {
+      "angle": 90,
+      "boxX": -290,
+      "boxY": -18,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144AC0"
+      ],
+      "length": 1372,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 723
+    },
+    "setdressing\\rubble\\extrubble_plain_med_midhalf02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144AC1"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 1081,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_plain_med_midhalf05.nif": {
+      "angle": 90,
+      "boxX": -248,
+      "boxY": 3,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0ACCE5"
+      ],
+      "length": 1030,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 643
+    },
+    "setdressing\\rubble\\extrubble_plain_med_short01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144AC2"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 840,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_plain_med_short02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144AC3"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 941,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_plain_sm_mid01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144AC4"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 421,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_plain_sm_mid02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144AC5"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 460,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_plain_sm_mid03.nif": {
+      "angle": 89,
+      "boxX": -1,
+      "boxY": -13,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144AC6"
+      ],
+      "length": 1098,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 547
+    },
+    "setdressing\\rubble\\extrubble_plain_sm_mid04.nif": {
+      "angle": 91,
+      "boxX": 0,
+      "boxY": -27,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144AC7"
+      ],
+      "length": 1085,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 500
+    },
+    "setdressing\\rubble\\extrubble_plain_sm_mid05.nif": {
+      "angle": 85,
+      "boxX": 20,
+      "boxY": -21,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144AC8"
+      ],
+      "length": 986,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 631
+    },
+    "setdressing\\rubble\\extrubble_plain_sm_mid06.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144AC9"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 430,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_plain_sm_midhalf01.nif": {
+      "angle": 90,
+      "boxX": -262,
+      "boxY": -16,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144ACA"
+      ],
+      "length": 1287,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 637
+    },
+    "setdressing\\rubble\\extrubble_plain_sm_midhalf02.nif": {
+      "angle": 90,
+      "boxX": 2,
+      "boxY": -337,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144ACB"
+      ],
+      "length": 795,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 662
+    },
+    "setdressing\\rubble\\extrubble_plain_sm_short01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144ACC"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 481,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_plain_sm_short02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144ACD"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 492,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_plain_sm_shorthalf01.nif": {
+      "angle": 90,
+      "boxX": -261,
+      "boxY": -16,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144ACE"
+      ],
+      "length": 1287,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 640
+    },
+    "setdressing\\rubble\\extrubble_plain_sm_shorthalf02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144ACF"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 754,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_plain_tiny_mid01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144AD0"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 212,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_plain_tiny_mid02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144AD1",
+        "DLCCoast.esm|0061E3"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 276,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_plain_tiny_short01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144AD2",
+        "DLCCoast.esm|0061EA"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 212,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\extrubble_plain_tiny_short02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|144AD3"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 276,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\hightechdebris01.nif": {
+      "angle": 179,
+      "boxX": -8,
+      "boxY": -26,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|19A6AE"
+      ],
+      "glass": false,
+      "length": 322,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 63,
+      "wood": false
+    },
+    "setdressing\\rubble\\hightechdebris02.nif": {
+      "angle": 179,
+      "boxX": -9,
+      "boxY": -26,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|19A6AF"
+      ],
+      "glass": false,
+      "length": 204,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 58,
+      "wood": false
+    },
+    "setdressing\\rubble\\hightechdebris03.nif": {
+      "angle": 15,
+      "boxX": 5,
+      "boxY": 1,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|19A6B0"
+      ],
+      "glass": false,
+      "length": 262,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 167,
+      "wood": false
+    },
+    "setdressing\\rubble\\hightechdebris04.nif": {
+      "angle": 174,
+      "boxX": 3,
+      "boxY": -9,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|19A6B1"
+      ],
+      "glass": false,
+      "length": 219,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 133,
+      "wood": false
+    },
+    "setdressing\\rubble\\hightechdebris05.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|19A6B2"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 72,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\hightechdebris06.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|19A6B3"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 113,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\hightechdebris07.nif": {
+      "angle": 0,
+      "boxX": 9,
+      "boxY": 19,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|19A6B4"
+      ],
+      "glass": false,
+      "length": 299,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 107,
+      "wood": false
+    },
+    "setdressing\\rubble\\hightechdebris08.nif": {
+      "angle": 0,
+      "boxX": 4,
+      "boxY": 15,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|19A6B5"
+      ],
+      "glass": false,
+      "length": 446,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "width": 115,
+      "wood": false
+    },
+    "setdressing\\rubble\\hightechdebrisdecal01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|19A6B6"
+      ],
+      "overhead": false,
+      "pebbles": false,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\hightechdebrisdecal02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|19A6B7"
+      ],
+      "overhead": false,
+      "pebbles": false,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\rubble_flat_trash_catwalks_01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1E491C"
+      ],
+      "overhead": false,
+      "pebbles": false,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\rubble_flat_trash_catwalks_02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1E491D"
+      ],
+      "overhead": false,
+      "pebbles": false,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\rubble_flat_trash_catwalks_03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1E491F"
+      ],
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\rubble_flat_trash_catwalks_04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1E491E"
+      ],
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\rubble_flat_trash_catwalks_05.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1E4920"
+      ],
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\rubble_flat_trash_catwalks_06.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1E4921"
+      ],
+      "overhead": false,
+      "pebbles": false,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\rubble_flat_trash_edge01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|106936"
+      ],
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\rubble_flat_trash_edge02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|106937"
+      ],
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\rubble_flat_trash_edge03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|106938"
+      ],
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\rubble_flat_trash_lg01a.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0F393D"
+      ],
+      "overhead": false,
+      "pebbles": false,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\rubble_flat_trash_lg01b.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|106939"
+      ],
+      "overhead": false,
+      "pebbles": false,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\rubble_flat_trash_lg01c.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|10693A"
+      ],
+      "overhead": false,
+      "pebbles": false,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\rubble_flat_trash_sm01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|10693B"
+      ],
+      "overhead": false,
+      "pebbles": false,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\rubble_flat_trash_sm02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|10693C"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "shape": "box",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\rubble_flat_trash_sm03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|10693D"
+      ],
+      "overhead": false,
+      "pebbles": false,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\rubble_flat_trash_sm04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|10693E"
+      ],
+      "overhead": false,
+      "pebbles": false,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\rubble_flat_trash_sm05.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|10693F"
+      ],
+      "overhead": false,
+      "pebbles": false,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\rubble_pile_debris_01.nif": {
+      "angle": 2,
+      "boxX": 25,
+      "boxY": -32,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|191498"
+      ],
+      "length": 313,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 89
+    },
+    "setdressing\\rubble\\rubble_pile_debris_02.nif": {
+      "angle": 179,
+      "boxX": 9,
+      "boxY": -21,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|19149E"
+      ],
+      "length": 159,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 75
+    },
+    "setdressing\\rubble\\rubble_pile_debris_03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|19149F"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 74,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\rubble_pile_debris_04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1914A2"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 83,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\rubble_pile_debris_05.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1914A5"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 113,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\rubble_pile_debris_06.nif": {
+      "angle": 0,
+      "boxX": 4,
+      "boxY": 15,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1914C0"
+      ],
+      "length": 446,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 115
+    },
+    "setdressing\\rubble\\rubble_pile_debris_07.nif": {
+      "angle": 0,
+      "boxX": 9,
+      "boxY": 19,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|191624"
+      ],
+      "length": 299,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 107
+    },
+    "setdressing\\rubble\\rubble_pile_dirt_sm01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0F393E"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 221,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\rubble_pile_trash_lrg01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0F393F"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 502,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\rubble_pile_trash_lrg02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|106940"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 510,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\rubble_pile_trash_med01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|106951"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "radius": 279,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\rubbricks01.nif": {
+      "angle": 95,
+      "boxX": 1,
+      "boxY": -1,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|001B5A"
+      ],
+      "length": 100,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 63
+    },
+    "setdressing\\rubble\\rubbricks02.nif": {
+      "angle": 3,
+      "boxX": 1,
+      "boxY": -1,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|001B5B"
+      ],
+      "length": 191,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 94
+    },
+    "setdressing\\rubble\\rubbricks03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01E689"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 161,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\rubbricks04.nif": {
+      "angle": 1,
+      "boxX": 0,
+      "boxY": 1,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01E680"
+      ],
+      "length": 372,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 242
+    },
+    "setdressing\\rubble\\rubchunkiessmall01.nif": {
+      "angle": 29,
+      "boxX": 8,
+      "boxY": -14,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|001B55"
+      ],
+      "length": 230,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 130
+    },
+    "setdressing\\rubble\\rubchunkiessmall02.nif": {
+      "angle": 69,
+      "boxX": 8,
+      "boxY": 7,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|001B54"
+      ],
+      "length": 216,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 114
+    },
+    "setdressing\\rubble\\rubconcrete01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|001B53"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 301,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\rubconcrete02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1C982B"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 151,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\swbrickchunk01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01F4A1"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 16,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\swbrickchunk02.nif": {
+      "angle": 1,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01F4A0"
+      ],
+      "length": 37,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trunk": false,
+      "width": 24
+    },
+    "setdressing\\rubble\\swbrickchunk03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01F49F"
+      ],
+      "overhead": false,
+      "pebbles": true,
+      "radius": 26,
+      "shape": "cylinder",
+      "snap": false,
+      "trunk": false
+    },
+    "setdressing\\rubble\\trashclump01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1BB8CF",
+        "Fallout4.esm|179B46",
+        "Fallout4.esm|1453D7",
+        "Fallout4.esm|12B6DA",
+        "Fallout4.esm|123A6C",
+        "Fallout4.esm|11A91C",
+        "Fallout4.esm|08954A",
+        "DLCRobot.esm|0109E2",
+        "DLCCoast.esm|00FBF9",
+        "DLCNukaWorld.esm|00CCE7",
+        "DLCNukaWorld.esm|00CCE0",
+        "DLCNukaWorld.esm|00CBAD",
+        "DLCNukaWorld.esm|00CBA9"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "radius": 137,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\trashclump02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1BB8D3",
+        "Fallout4.esm|179B48",
+        "Fallout4.esm|1453D8",
+        "Fallout4.esm|12B6DE",
+        "Fallout4.esm|123A6B",
+        "Fallout4.esm|11A91B",
+        "Fallout4.esm|08954E",
+        "DLCRobot.esm|0109E1",
+        "DLCCoast.esm|00FBF8",
+        "DLCNukaWorld.esm|00CCE5",
+        "DLCNukaWorld.esm|00CCDE",
+        "DLCNukaWorld.esm|00CBB2",
+        "DLCNukaWorld.esm|00CBB0"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "radius": 134,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\trashclump03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1BB8D4",
+        "Fallout4.esm|179B45",
+        "Fallout4.esm|1453D9",
+        "Fallout4.esm|12B6E2",
+        "Fallout4.esm|123A6A",
+        "Fallout4.esm|11A91A",
+        "Fallout4.esm|08B671",
+        "DLCRobot.esm|0109E0",
+        "DLCNukaWorld.esm|00CCE6",
+        "DLCNukaWorld.esm|00CCDF",
+        "DLCNukaWorld.esm|00CBB5",
+        "DLCNukaWorld.esm|00CBB4"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "radius": 126,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\trashclump03_nochunks.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1ADB1F"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "radius": 126,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\trashdecal01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D184"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "radius": 130,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\trashdecal02.nif": {
+      "angle": 90,
+      "boxX": -3,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D18E"
+      ],
+      "glass": false,
+      "length": 229,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 128,
+      "wood": false
+    },
+    "setdressing\\rubble\\trashdecal03.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D1AF"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "radius": 122,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\trashdecal04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D1B5"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 86,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\trashdecal05.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|01D1C3"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 96,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\trashedge01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08A5D7",
+        "DLCCoast.esm|00FBFA",
+        "DLCNukaWorld.esm|00CCCD"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "radius": 98,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\trashedge02.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 1,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08A5E0",
+        "DLCNukaWorld.esm|00CCED"
+      ],
+      "glass": false,
+      "length": 239,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 99,
+      "wood": false
+    },
+    "setdressing\\rubble\\trashedge03.nif": {
+      "angle": 178,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08B5FD",
+        "DLCCoast.esm|00FBFB",
+        "DLCNukaWorld.esm|00CCEF"
+      ],
+      "glass": false,
+      "length": 239,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 96,
+      "wood": false
+    },
+    "setdressing\\rubble\\trashedge03_nochunks.nif": {
+      "angle": 178,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1ADB1D"
+      ],
+      "glass": false,
+      "length": 239,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 96,
+      "wood": false
+    },
+    "setdressing\\rubble\\trashedge04.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|08B618",
+        "DLCCoast.esm|00FBFC",
+        "DLCNukaWorld.esm|00CCF3"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "radius": 105,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\trashedge04_nochunks.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1ADB1E"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "radius": 98,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\trashpilecor01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|123AD0",
+        "Fallout4.esm|08B604",
+        "DLCNukaWorld.esm|00CCFB",
+        "DLCNukaWorld.esm|00CCFA",
+        "DLCNukaWorld.esm|00CCF9",
+        "DLCNukaWorld.esm|00CCF8"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "radius": 236,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\trashpilecorin01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|19FAA1",
+        "Fallout4.esm|179B43",
+        "Fallout4.esm|11A917",
+        "Fallout4.esm|08B648",
+        "DLCNukaWorld.esm|00CCE9",
+        "DLCNukaWorld.esm|00CCE3",
+        "DLCNukaWorld.esm|00CBBD",
+        "DLCNukaWorld.esm|00CBBB"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "radius": 211,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\trashpilecorin01_nochunks.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1ADB21"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "radius": 211,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\rubble\\trashpilerectangle01.nif": {
+      "angle": 90,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|122E1F"
+      ],
+      "glass": false,
+      "length": 94,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 61,
+      "wood": false
+    },
+    "setdressing\\rubble\\trashpilewall01.nif": {
+      "angle": 174,
+      "boxX": -5,
+      "boxY": 9,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|179B44",
+        "Fallout4.esm|123A61",
+        "Fallout4.esm|11A8E8",
+        "Fallout4.esm|08B5F6",
+        "DLCCoast.esm|00FBFD",
+        "DLCNukaWorld.esm|00CCE8",
+        "DLCNukaWorld.esm|00CCE1",
+        "DLCNukaWorld.esm|00CBC0",
+        "DLCNukaWorld.esm|00CBBE"
+      ],
+      "glass": false,
+      "length": 549,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 248,
+      "wood": false
+    },
+    "setdressing\\rubble\\trashpilewall01_nochunks.nif": {
+      "angle": 174,
+      "boxX": -5,
+      "boxY": 9,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1ADB22"
+      ],
+      "glass": false,
+      "length": 549,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 248,
+      "wood": false
+    },
+    "setdressing\\rubble\\trashpilewall02.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|123A66",
+        "Fallout4.esm|11A918",
+        "Fallout4.esm|08B5F5",
+        "DLCNukaWorld.esm|00CCEA",
+        "DLCNukaWorld.esm|00CCE2",
+        "DLCNukaWorld.esm|00CBC3",
+        "DLCNukaWorld.esm|00CBC1"
+      ],
+      "glass": false,
+      "length": 526,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 150,
+      "wood": false
+    },
+    "setdressing\\rubble\\trashpilewall02_nochunks.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1ADB20"
+      ],
+      "glass": false,
+      "length": 526,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 150,
+      "wood": false
+    },
+    "setdressing\\rubble\\trashpilewall03.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1C9AF1",
+        "Fallout4.esm|11A919",
+        "Fallout4.esm|08B617",
+        "DLCCoast.esm|00FBFE",
+        "DLCNukaWorld.esm|00CCEB",
+        "DLCNukaWorld.esm|00CCE4",
+        "DLCNukaWorld.esm|00CBC6",
+        "DLCNukaWorld.esm|00CBC4"
+      ],
+      "glass": false,
+      "length": 448,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 158,
+      "wood": false
+    },
+    "setdressing\\rubble\\trashpilewall03_nochunks.nif": {
+      "angle": 0,
+      "boxX": 0,
+      "boxY": 0,
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1ADB23"
+      ],
+      "glass": false,
+      "length": 448,
+      "metal": false,
+      "overhead": false,
+      "pebbles": true,
+      "shape": "box",
+      "snap": false,
+      "trash": true,
+      "trunk": false,
+      "width": 158,
+      "wood": false
+    },
+    "setdressing\\scrap\\scrapmetal01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|12588C"
+      ],
+      "glass": false,
+      "metal": true,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 95,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": false
+    },
+    "setdressing\\woodpallets\\woodpallet01.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0C3884"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 92,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": true
+    },
+    "setdressing\\woodpallets\\woodpallet01dmg.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1D15DC"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 92,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": true
+    },
+    "setdressing\\woodpallets\\woodpallet02.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|0C3885"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 92,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": true
+    },
+    "setdressing\\woodpallets\\woodpallet02dmg.nif": {
+      "density": "none",
+      "forms": [
+        "Fallout4.esm|1D15DD"
+      ],
+      "glass": false,
+      "metal": false,
+      "overhead": false,
+      "pebbles": false,
+      "radius": 92,
+      "shape": "cylinder",
+      "snap": false,
+      "trash": false,
+      "trunk": false,
+      "wood": true
     }
   },
   "sounds": {
+    "Fallout4.esm|0196B2": {
+      "edid": "UIWorkshopModeItemPickUpWood1Small",
+      "files": [
+        "sound\\fx\\ui\\workshop\\place\\ui_workshop_mode_item_pickup_wood_small_02.xwm",
+        "sound\\fx\\ui\\workshop\\place\\ui_workshop_mode_item_pickup_wood_small_01.xwm"
+      ],
+      "formID": "0196B2",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "woodDebris"
+      ]
+    },
+    "Fallout4.esm|0196BC": {
+      "edid": "UIWorkshopModeItemPutDownWood1Small",
+      "files": [
+        "sound\\fx\\ui\\workshop\\place\\ui_workshop_mode_item_put_down_wood_small_02.xwm",
+        "sound\\fx\\ui\\workshop\\place\\ui_workshop_mode_item_put_down_wood_small_01.xwm"
+      ],
+      "formID": "0196BC",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "woodDebris"
+      ]
+    },
     "Fallout4.esm|020736": {
       "edid": "WPNHandmadeRiflePipeAReloadMagIn",
       "files": [
@@ -6152,6 +13333,84 @@
         "clothMove"
       ]
     },
+    "Fallout4.esm|03CE5A": {
+      "edid": "PHYGenericMetalSmallH",
+      "files": [
+        "sound\\fx\\phy\\generic\\phy_generic_metal_small_h_03.xwm",
+        "sound\\fx\\phy\\generic\\phy_generic_metal_small_h_01.xwm",
+        "sound\\fx\\phy\\generic\\phy_generic_metal_small_h_02.xwm"
+      ],
+      "formID": "03CE5A",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "metalDebris"
+      ]
+    },
+    "Fallout4.esm|03CEC2": {
+      "edid": "PHYGenericMetalSmallL",
+      "files": [
+        "sound\\fx\\phy\\generic\\phy_generic_metal_small_l_02.xwm",
+        "sound\\fx\\phy\\generic\\phy_generic_metal_small_l_03.xwm",
+        "sound\\fx\\phy\\generic\\phy_generic_metal_small_l_01.xwm"
+      ],
+      "formID": "03CEC2",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "metalDebris"
+      ]
+    },
+    "Fallout4.esm|03F350": {
+      "edid": "PHYGenericWoodSmallH",
+      "files": [
+        "sound\\fx\\phy\\generic\\phy_generic_wood_small_h_03.xwm",
+        "sound\\fx\\phy\\generic\\phy_generic_wood_small_h_01.xwm",
+        "sound\\fx\\phy\\generic\\phy_generic_wood_small_h_02.xwm"
+      ],
+      "formID": "03F350",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "woodDebris"
+      ]
+    },
+    "Fallout4.esm|03F355": {
+      "edid": "PHYGenericWoodSmallL",
+      "files": [
+        "sound\\fx\\phy\\generic\\phy_generic_wood_small_l_01.xwm",
+        "sound\\fx\\phy\\generic\\phy_generic_wood_small_l_02.xwm",
+        "sound\\fx\\phy\\generic\\phy_generic_wood_small_l_03.xwm"
+      ],
+      "formID": "03F355",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "woodDebris"
+      ]
+    },
+    "Fallout4.esm|03F3E5": {
+      "edid": "PHYGenericWoodMediumH",
+      "files": [
+        "sound\\fx\\phy\\generic\\phy_generic_wood_medium_h_01.xwm",
+        "sound\\fx\\phy\\generic\\phy_generic_wood_medium_h_02.xwm",
+        "sound\\fx\\phy\\generic\\phy_generic_wood_medium_h_03.xwm"
+      ],
+      "formID": "03F3E5",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "woodDebris"
+      ]
+    },
+    "Fallout4.esm|03F3EA": {
+      "edid": "PHYGenericWoodMediumL",
+      "files": [
+        "sound\\fx\\phy\\generic\\phy_generic_wood_medium_l_03.xwm",
+        "sound\\fx\\phy\\generic\\phy_generic_wood_medium_l_01.xwm",
+        "sound\\fx\\phy\\generic\\phy_generic_wood_medium_l_02.xwm"
+      ],
+      "formID": "03F3EA",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "woodDebris"
+      ]
+    },
     "Fallout4.esm|0464F2": {
       "edid": "FSTPlayerBushCollisionTestSneak",
       "files": [
@@ -6202,7 +13461,8 @@
       "formID": "05CEF5",
       "plugin": "Fallout4.esm",
       "roles": [
-        "hitMetal"
+        "hitMetal",
+        "metalDebris"
       ]
     },
     "Fallout4.esm|05CEF6": {
@@ -6215,7 +13475,8 @@
       "formID": "05CEF6",
       "plugin": "Fallout4.esm",
       "roles": [
-        "hitMetal"
+        "hitMetal",
+        "metalDebris"
       ]
     },
     "Fallout4.esm|05CEFA": {
@@ -6244,6 +13505,22 @@
         "hitWood"
       ]
     },
+    "Fallout4.esm|07F41F": {
+      "edid": "FSTPlayerGravelRun",
+      "files": [
+        "sound\\fx\\fst\\player\\gravel\\walk\\fst_player_gravel_walk_01.xwm",
+        "sound\\fx\\fst\\player\\gravel\\walk\\fst_player_gravel_walk_02.xwm",
+        "sound\\fx\\fst\\player\\gravel\\walk\\fst_player_gravel_walk_03.xwm",
+        "sound\\fx\\fst\\player\\gravel\\walk\\fst_player_gravel_walk_04.xwm",
+        "sound\\fx\\fst\\player\\gravel\\walk\\fst_player_gravel_walk_05.xwm",
+        "sound\\fx\\fst\\player\\gravel\\walk\\fst_player_gravel_walk_06.xwm"
+      ],
+      "formID": "07F41F",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "pebble"
+      ]
+    },
     "Fallout4.esm|096449": {
       "edid": "PHYBodyMetalMediumL",
       "files": [
@@ -6255,6 +13532,61 @@
       "plugin": "Fallout4.esm",
       "roles": [
         "hitMetal"
+      ]
+    },
+    "Fallout4.esm|0A7C36": {
+      "edid": "PHYMetalCanTinH",
+      "files": [
+        "sound\\fx\\phy\\metalcantin\\phy_metal_cantin_h_01.xwm",
+        "sound\\fx\\phy\\metalcantin\\phy_metal_cantin_h_02.xwm",
+        "sound\\fx\\phy\\metalcantin\\phy_metal_cantin_h_03.xwm",
+        "sound\\fx\\phy\\metalcantin\\phy_metal_cantin_h_04.xwm"
+      ],
+      "formID": "0A7C36",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "trash"
+      ]
+    },
+    "Fallout4.esm|0A7C37": {
+      "edid": "PHYMetalCanTinL",
+      "files": [
+        "sound\\fx\\phy\\metalcantin\\phy_metal_cantin_l_01.xwm",
+        "sound\\fx\\phy\\metalcantin\\phy_metal_cantin_l_02.xwm",
+        "sound\\fx\\phy\\metalcantin\\phy_metal_cantin_l_03.xwm",
+        "sound\\fx\\phy\\metalcantin\\phy_metal_cantin_l_04.xwm"
+      ],
+      "formID": "0A7C37",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "trash"
+      ]
+    },
+    "Fallout4.esm|0AC643": {
+      "edid": "PHYPaperBoxCardboardL",
+      "files": [
+        "sound\\fx\\phy\\boxcardboard\\phy_boxcardboard_l_01.xwm",
+        "sound\\fx\\phy\\boxcardboard\\phy_boxcardboard_l_02.xwm",
+        "sound\\fx\\phy\\boxcardboard\\phy_boxcardboard_l_03.xwm"
+      ],
+      "formID": "0AC643",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "trash"
+      ]
+    },
+    "Fallout4.esm|0AC644": {
+      "edid": "PHYPaperBoxCardboardH",
+      "files": [
+        "sound\\fx\\phy\\boxcardboard\\phy_boxcardboard_h_01.xwm",
+        "sound\\fx\\phy\\boxcardboard\\phy_boxcardboard_h_02.xwm",
+        "sound\\fx\\phy\\boxcardboard\\phy_boxcardboard_h_03.xwm",
+        "sound\\fx\\phy\\boxcardboard\\phy_boxcardboard_h_04.xwm"
+      ],
+      "formID": "0AC644",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "trash"
       ]
     },
     "Fallout4.esm|0B8117": {
@@ -6335,6 +13667,34 @@
         "gearMetal"
       ]
     },
+    "Fallout4.esm|0F8C85": {
+      "edid": "PHYWoodBoardL",
+      "files": [
+        "sound\\fx\\phy\\woodboard\\phy_wood_board_l_01.xwm",
+        "sound\\fx\\phy\\woodboard\\phy_wood_board_l_02.xwm",
+        "sound\\fx\\phy\\woodboard\\phy_wood_board_l_03.xwm",
+        "sound\\fx\\phy\\woodboard\\phy_wood_board_l_04.xwm"
+      ],
+      "formID": "0F8C85",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "woodDebris"
+      ]
+    },
+    "Fallout4.esm|11DA26": {
+      "edid": "TRPFloorWoodCreak",
+      "files": [
+        "sound\\fx\\trp\\floorbreak\\trp_floor_wood_creak_01.xwm",
+        "sound\\fx\\trp\\floorbreak\\trp_floor_wood_creak_02.xwm",
+        "sound\\fx\\trp\\floorbreak\\trp_floor_wood_creak_03.xwm",
+        "sound\\fx\\trp\\floorbreak\\trp_floor_wood_creak_04.xwm"
+      ],
+      "formID": "11DA26",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "woodCreak"
+      ]
+    },
     "Fallout4.esm|16D544": {
       "edid": "WPNShotgunDoubleBarrelReloadBoltOpen",
       "files": [
@@ -6344,6 +13704,23 @@
       "plugin": "Fallout4.esm",
       "roles": [
         "gearMetal"
+      ]
+    },
+    "Fallout4.esm|16FC20": {
+      "edid": "UIModsComponentsPlastic",
+      "files": [
+        "sound\\fx\\ui\\mods\\components\\plastic\\ui_mods_components_plastic_03.xwm",
+        "sound\\fx\\ui\\mods\\components\\plastic\\ui_mods_components_plastic_04.xwm",
+        "sound\\fx\\ui\\mods\\components\\plastic\\ui_mods_components_plastic_05.xwm",
+        "sound\\fx\\ui\\mods\\components\\plastic\\ui_mods_components_plastic_06.xwm",
+        "sound\\fx\\ui\\mods\\components\\plastic\\ui_mods_components_plastic_07.xwm",
+        "sound\\fx\\ui\\mods\\components\\plastic\\ui_mods_components_plastic_01.xwm",
+        "sound\\fx\\ui\\mods\\components\\plastic\\ui_mods_components_plastic_02.xwm"
+      ],
+      "formID": "16FC20",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "trash"
       ]
     },
     "Fallout4.esm|19DDF6": {
@@ -6399,6 +13776,74 @@
       "plugin": "Fallout4.esm",
       "roles": [
         "gearMetal"
+      ]
+    },
+    "Fallout4.esm|1D4A5C": {
+      "edid": "PHYWoodBroomH",
+      "files": [
+        "sound\\fx\\phy\\woodbroom\\phy_wood_broom_h_02.xwm",
+        "sound\\fx\\phy\\woodbroom\\phy_wood_broom_h_03.xwm",
+        "sound\\fx\\phy\\woodbroom\\phy_wood_broom_h_01.xwm"
+      ],
+      "formID": "1D4A5C",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "woodDebris"
+      ]
+    },
+    "Fallout4.esm|1E3285": {
+      "edid": "PHYPaperBoxSmallH",
+      "files": [
+        "sound\\fx\\phy\\paperboxsmall\\phy_paper_boxsmall_h_01.xwm",
+        "sound\\fx\\phy\\paperboxsmall\\phy_paper_boxsmall_h_02.xwm",
+        "sound\\fx\\phy\\paperboxsmall\\phy_paper_boxsmall_h_03.xwm",
+        "sound\\fx\\phy\\paperboxsmall\\phy_paper_boxsmall_h_04.xwm"
+      ],
+      "formID": "1E3285",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "trash"
+      ]
+    },
+    "Fallout4.esm|1E3288": {
+      "edid": "PHYPaperBoxSmallL",
+      "files": [
+        "sound\\fx\\phy\\paperboxsmall\\phy_paper_boxsmall_l_01.xwm",
+        "sound\\fx\\phy\\paperboxsmall\\phy_paper_boxsmall_l_02.xwm",
+        "sound\\fx\\phy\\paperboxsmall\\phy_paper_boxsmall_l_03.xwm",
+        "sound\\fx\\phy\\paperboxsmall\\phy_paper_boxsmall_l_04.xwm"
+      ],
+      "formID": "1E3288",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "trash"
+      ]
+    },
+    "Fallout4.esm|1EC666": {
+      "edid": "PHYPaperMagazineH",
+      "files": [
+        "sound\\fx\\phy\\papermagazine\\phy_paper_magazine_h_04_l.xwm",
+        "sound\\fx\\phy\\papermagazine\\phy_paper_magazine_h_01_r.xwm",
+        "sound\\fx\\phy\\papermagazine\\phy_paper_magazine_h_02_l.xwm",
+        "sound\\fx\\phy\\papermagazine\\phy_paper_magazine_h_03_l.xwm"
+      ],
+      "formID": "1EC666",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "trash"
+      ]
+    },
+    "Fallout4.esm|1EC667": {
+      "edid": "PHYPaperMagazineL",
+      "files": [
+        "sound\\fx\\phy\\papermagazine\\phy_paper_magazine_l_01_l.xwm",
+        "sound\\fx\\phy\\papermagazine\\phy_paper_magazine_l_02_l.xwm",
+        "sound\\fx\\phy\\papermagazine\\phy_paper_magazine_l_03_r.xwm"
+      ],
+      "formID": "1EC667",
+      "plugin": "Fallout4.esm",
+      "roles": [
+        "trash"
       ]
     },
     "Fallout4.esm|222C4C": {
