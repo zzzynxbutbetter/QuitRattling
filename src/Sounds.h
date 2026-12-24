@@ -41,6 +41,10 @@ namespace Sounds
 	struct Loop
 	{
 		RE::BSSoundHandle handle;
+		RE::BSSoundHandle previous;       // the variant being faded out
+		float             blend = 1.0F;   // how far the crossfade to handle has got
+		float             waited = 0.0F;  // for handle to be heard
+		bool              swapping = false;
 		float             level = 0.0F;
 		float             age = 0.0F;   // since the last swap
 		float             life = 0.0F;  // when to swap

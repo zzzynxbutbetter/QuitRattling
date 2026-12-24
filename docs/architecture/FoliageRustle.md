@@ -9,9 +9,10 @@
   light plants); the standing loops are 3 s. Keep it unless asked. Rejected: three pieces at once
   (sparse), dense tiny grains with a volume swell (sweeping a broom), many more evened pieces.
 - **Swapping** (`Sounds::Loop`, also used by GearShuffle): another variant takes over every 0.8 to
-  1.5 s, fading in over 0.2 s while the old one fades over 0.35 s; equal fades left audible cuts
-  (**verify** that this fixes them). A heavy plant wins over a light one, and the volume dies away
-  slowly, which bridges gaps between neighbouring plants.
+  1.5 s with a 0.2 s equal-power crossfade, driven each frame through the volume of both and held back
+  until the new one is playing. The engine's `FadeInPlay` and `FadeOutAndRelease` left audible cuts at
+  each swap, with equal or unequal fade times (**verify** that driving it here fixes them). A heavy
+  plant wins over a light one, and the volume dies away slowly, which bridges gaps between plants.
 - **Volume:** silent at the rim of the area and full from halfway in, so entering and leaving fade.
   Smaller plants are quieter, by footprint and height times reference scale; `cattails01` and larger
   play at full volume.

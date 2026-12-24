@@ -91,17 +91,18 @@ namespace Sounds
 
 	namespace
 	{
-		constexpr std::uint16_t kFadeIn = 200;  // milliseconds
-		// The old variant outlasts the new one's fade, which may start late: no gap or dip between them.
-		constexpr std::uint16_t kSwapOut = 350;
+		constexpr float         kCrossfade = 0.2F;  // seconds
+		constexpr float         kStartWait = 0.25F;  // longest to hold the old variant for the new one
+		constexpr std::uint16_t kRelease = 30;       // milliseconds, of an already silent variant
 		constexpr std::uint16_t kFadeOut = 600;
 
-		bool Start(Sound a_sound, const RE::Actor& a_actor, float a_volume, RE::BSSoundHandle& a_handle)
+		// Starts silent; Loop::Update raises it.
+		bool Start(Sound a_sound, const RE::Actor& a_actor, RE::BSSoundHandle& a_handle)
 		{
-			if (!Make(a_sound, a_actor, a_volume, a_handle)) {
+			if (!Make(a_sound, a_actor, 0.0F, a_handle)) {
 				return false;
 			}
-			const bool played = a_handle.FadeInPlay(kFadeIn);
+			const bool played = a_handle.Play();
 			if (Settings::values.debug) {
 				REX::INFO("{} {:08X} loop starts{}", kNames[std::to_underlying(a_sound)], a_actor.GetFormID(),
 					played ? "" : " (failed)");
@@ -110,6 +111,7 @@ namespace Sounds
 		}
 	}
 
+	// The crossfade is done here, not with the engine's fades: those were heard to cut.
 	void Loop::Update(Sound a_sound, const RE::Actor& a_actor, float a_target, float a_delta, float a_rise,
 		float a_fall, float a_shape)
 	{
@@ -119,21 +121,40 @@ namespace Sounds
 			return;
 		}
 		age += a_delta;
-		const bool swap = playing && a_target > 0.0F && age >= life;
-		if (swap || (!playing && a_target > 0.0F && level > 0.02F)) {
+		if (a_target > 0.0F && (playing ? age >= life : level > 0.02F)) {
 			RE::BSSoundHandle next;
-			if (Start(a_sound, a_actor, level * a_shape, next)) {
-				if (swap) {
-					handle.FadeOutAndRelease(kSwapOut);
+			if (Start(a_sound, a_actor, next)) {
+				if (swapping) {
+					previous.FadeOutAndRelease(kRelease);
 				}
+				swapping = playing;
+				previous = handle;
 				handle = next;
 				playing = true;
+				blend = waited = 0.0F;
 			}
 			static std::minstd_rand engine{ std::random_device{}() };
 			age = 0.0F;
 			life = std::uniform_real_distribution<float>(0.8F, 1.5F)(engine);
-		} else if (playing) {
-			SetVolume(handle, level * a_shape);
+		}
+		if (!playing) {
+			return;
+		}
+		// A new variant may take a few frames to sound, and the old one must not fade before it does.
+		if (blend < 1.0F && (handle.IsPlaying() || (waited += a_delta) > kStartWait)) {
+			blend = std::min(blend + a_delta / kCrossfade, 1.0F);
+		}
+		// Equal power: the loudness holds through the crossfade.
+		const auto angle = blend * std::numbers::pi_v<float> / 2.0F;
+		SetVolume(handle, level * a_shape * std::sin(angle));
+		if (swapping) {
+			if (blend < 1.0F) {
+				SetVolume(previous, level * a_shape * std::cos(angle));
+			} else {
+				previous.FadeOutAndRelease(kRelease);
+				previous = {};
+				swapping = false;
+			}
 		}
 	}
 
@@ -143,6 +164,11 @@ namespace Sounds
 			handle.FadeOutAndRelease(kFadeOut);
 			handle = {};
 			playing = false;
+		}
+		if (swapping) {
+			previous.FadeOutAndRelease(kFadeOut);
+			previous = {};
+			swapping = false;
 		}
 		level = 0.0F;
 	}
