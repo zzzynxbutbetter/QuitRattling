@@ -137,7 +137,11 @@ namespace Actors
 			if (event) {
 				a_state.eventlessTime = 0.0F;
 			} else if (moving) {
+				const auto before = a_state.eventlessTime;
 				a_state.eventlessTime += a_state.frameTime;
+				if (before <= 1.0F && a_state.eventlessTime > 1.0F && IsPlayer(a_actor) && Settings::values.debug) {
+					REX::INFO("No footstep events; counting steps by distance");
+				}
 			}
 			const auto stride = a_state.speed < 200.0F ? 80.0F : a_state.speed < 450.0F ? 135.0F : 170.0F;
 			const bool counted = a_state.eventlessTime > 1.0F && a_state.stepDistance >= stride;
