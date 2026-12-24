@@ -24,6 +24,7 @@ namespace Sounds
 		kClothMove,  // a loop while moving
 		kGearMove,   // a soft-edged rattle per step
 		kRustleSneak,  // a loop
+		kClothSneak,   // a sparser cloth loop
 		kTotal
 	};
 
@@ -52,8 +53,8 @@ namespace Sounds
 
 		// a_rise and a_fall are how fast the volume follows, per second. a_shape scales it unsmoothed.
 		void Update(Sound a_sound, const RE::Actor& a_actor, float a_target, float a_delta, float a_rise,
-			float a_fall, float a_shape = 1.0F);
-		void Stop();
+			float a_fall, float a_shape = 1.0F, std::uint16_t a_release = 600);
+		void Stop(std::uint16_t a_release = 600);  // milliseconds
 	};
 
 	void SetVolume(RE::BSSoundHandle& a_handle, float a_volume);

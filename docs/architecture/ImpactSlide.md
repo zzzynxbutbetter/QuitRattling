@@ -8,6 +8,9 @@
 - **Misses:** with a single ray along the latest movement, angled hits and corners were missed; the
   kept direction and side rays target that (**verify**). The debug log notes stops with no wall, which
   includes ordinary stops in the open.
+- **One path for walls and trunks:** same speed, stop, cooldown, volume and setting. A trunk is found
+  from the mesh list (all actors, any runtime), a wall by rays (player, 1.10.163); only a trunk shakes
+  leaves.
 - **Hit sound by what was hit:** concrete, metal and wood differ. Tree trunks use the wood sounds.
   Walls go by the hit shape's collision material (`bhkUtilFunctions::GetMaterialForShape`, as
   `TES::GetMaterialType` uses it), matched by material name; soft ground and flesh are silent, unknown

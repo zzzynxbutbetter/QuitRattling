@@ -48,19 +48,35 @@ namespace Menu
 			ImGui::PopID();
 		}
 
+		void Motion(const char* a_label, bool Settings::Values::*a_on)
+		{
+			changed |= ImGui::Checkbox(a_label, &(Settings::values.*a_on));
+			Reset(a_label, a_on);
+		}
+
 		void __stdcall Render()
 		{
 			using V = Settings::Values;
 			Number("Master volume", &V::master);
 
-			ImGui::SeparatorText("Sounds");
-			Sound("Cloth movement", &V::clothOn, &V::cloth, "Clothing as you move, turn, crouch and jump.");
+			ImGui::SeparatorText("Movement sounds");
+			Sound("Cloth", &V::clothOn, &V::cloth, "Clothing as you move.");
 			Sound("Metal gear", &V::gearOn, &V::gear, "Rattle on top of the cloth while wearing metal armor.");
+			ImGui::Text("Heard when:");
+			Motion("Walking and running", &V::moveOn);
+			Motion("Turning", &V::turnOn);
+			Motion("Crouching and standing up", &V::crouchOn);
+			Motion("Jumping", &V::jumpOn);
+			Motion("Landing", &V::landOn);
+			Motion("Coming to a stop", &V::stopOn);
+
+			ImGui::SeparatorText("World sounds");
 			Sound("Bush rustle", &V::foliageOn, &V::foliage, "Pushing through plants.");
 			Sound("Stick snaps", &V::snapOn, &V::snap, "Stepping into dry wood and brush.");
 			Sound("Leaves above", &V::leavesOn, &V::leaves, "Branches shaking overhead.");
-			Sound("Wall hits", &V::impactOn, &V::impact, "Running into a wall.");
-			Sound("Tree trunk hits", &V::trunkOn, &V::trunk, "Running into a tree.");
+
+			ImGui::SeparatorText("Impacts");
+			Sound("Walls and trees", &V::impactOn, &V::impact, "Running into a wall or a tree trunk.");
 
 			ImGui::SeparatorText("Other characters");
 			Sound("NPC volume", &V::npcOn, &V::npc, "Sounds made by NPCs, on top of the volumes above.");

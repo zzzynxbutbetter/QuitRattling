@@ -10,8 +10,10 @@ namespace Foliage
 
 	void Update(RE::Actor& a_actor, Actors::State& a_state);
 
-	// Is this reference a mesh with a solid trunk? Its hit sound comes from here, not from Impact.
-	bool HasTrunk(const RE::TESObjectREFR& a_refr);
+	// A solid tree trunk right ahead of the actor, if any: whether it has leaves above.
+	std::optional<bool> TrunkAhead(const Actors::State& a_state);
+
+	void ShakeLeaves(RE::Actor& a_actor, float a_volume);
 
 	// Forgets the references cached around the player, after a load.
 	void Reset();

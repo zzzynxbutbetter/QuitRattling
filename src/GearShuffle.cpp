@@ -101,20 +101,22 @@ namespace GearShuffle
 					a_state.stride = std::fmod(a_state.stride, next);
 					// Slightly uneven: an exact beat stands out at once.
 					a_state.strideScale = Random(0.9F, 1.1F);
-					Gear(a_actor, a_state, std::clamp(a_state.speed / 500.0F, 0.2F, 0.85F) * a_quiet * Random(0.6F, 0.9F),
+					if (Settings::values.moveOn) {
+						Gear(a_actor, a_state, std::clamp(a_state.speed / 500.0F, 0.2F, 0.85F) * a_quiet * Random(0.6F, 0.9F),
 						Sound::kGearMove);
+					}
 				}
 				swell = 0.75F + 0.25F * std::sin(std::numbers::pi_v<float> * std::min(a_state.stride / next, 1.0F));
 				a_state.turnCooldown = std::max(a_state.turnCooldown, kTurnAfterStep);
-			} else if (a_state.moving && !a_state.inAir) {
+			} else if (a_state.moving && !a_state.inAir && Settings::values.stopOn) {
 				Cloth(a_actor, a_state, Sound::kClothDown, 0.45F * a_quiet);
 				Gear(a_actor, a_state, 0.5F * a_quiet);
 			}
 			a_state.moving = moving;
 
-			const auto volume = moving ? std::clamp(a_state.speed / 500.0F, 0.2F, 0.85F) * a_quiet : 0.0F;
+			const auto volume = moving && Settings::values.moveOn ? std::clamp(a_state.speed / 500.0F, 0.2F, 0.85F) * a_quiet : 0.0F;
 			const auto cloth = Settings::values.clothOn ? volume * Settings::values.cloth : 0.0F;
-			a_state.clothLoop.Update(Sound::kClothMove, a_actor, Actors::Scale(a_actor, cloth), a_state.frameTime, 6.0F, 3.0F,
+			a_state.clothLoop.Update(a_state.sneaking ? Sound::kClothSneak : Sound::kClothMove, a_actor, Actors::Scale(a_actor, cloth), a_state.frameTime, 6.0F, 3.0F,
 				swell);
 		}
 	}
@@ -146,7 +148,7 @@ namespace GearShuffle
 		} else {
 			a_state.turned = 0.0F;
 		}
-		if (a_state.turned > kTurnAngle && a_state.turnCooldown <= 0.0F) {
+		if (a_state.turned > kTurnAngle && a_state.turnCooldown <= 0.0F && Settings::values.turnOn) {
 			a_state.turned = 0.0F;
 			a_state.turnCooldown = kTurnGap;
 			// Squared, so that slow turns are close to silent.
@@ -158,7 +160,7 @@ namespace GearShuffle
 		}
 
 		// Stance.
-		if (a_state.sneaking != a_state.wasSneaking) {
+		if (a_state.sneaking != a_state.wasSneaking && Settings::values.crouchOn) {
 			Cloth(a_actor, a_state, a_state.sneaking ? Sound::kClothDown : Sound::kClothUp, 0.9F);
 			Gear(a_actor, a_state, 0.7F);
 		}
@@ -168,7 +170,7 @@ namespace GearShuffle
 		// Jumping and landing.
 		if (a_state.inAir) {
 			a_state.airTime += delta;
-			if (!a_state.wasInAir) {
+			if (!a_state.wasInAir && Settings::values.jumpOn) {
 				Cloth(a_actor, a_state, Sound::kClothUp, 0.8F);
 				Gear(a_actor, a_state, 0.8F);
 			}
@@ -176,7 +178,7 @@ namespace GearShuffle
 		}
 		if (a_state.wasInAir) {
 			// Steps off kerbs and stairs leave the ground for a few frames only.
-			if (a_state.airTime > 0.2F) {
+			if (a_state.airTime > 0.2F && Settings::values.landOn) {
 				Cloth(a_actor, a_state, Sound::kClothDown, 1.0F);
 				Gear(a_actor, a_state, 1.0F);
 			}

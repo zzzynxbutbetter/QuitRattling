@@ -27,6 +27,7 @@ reading of it is from memory, not measured, and the numbers need tuning in game.
   cloth looped from whole pieces, many at once (chained one-shots and running water); gear as a loop.
   The current loop uses only what follows each clip's attack, few pieces at once (**verify** by ear).
   Stopping adds one settle. Turn, stance and jump one-shots fade out the actor's last one.
+- **Crouched:** its own sparser cloth loop (`ClothSneak`).
 - **Stance:** crouch and lean play `Up` on rising or leaning out, `Down` on lowering or returning.
 - **Variation:** few files, so jitter pitch and volume and never repeat the last file.
 - **Gear layer:** metal rattle for metal armor, on top of the cloth; other armor adds nothing. Heavier gear is louder

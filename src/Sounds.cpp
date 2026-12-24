@@ -11,7 +11,7 @@ namespace Sounds
 			"RustleHeavy", "LeavesAbove", "StickSnap", "HitConcreteWalk", "HitConcreteRun", "HitConcreteSprint",
 			"HitWoodWalk", "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy",
 			"ClothMove", "GearMove",
-			"RustleSneak" };
+			"RustleSneak", "ClothSneak" };
 		static_assert(std::size(kNames) == kTotal);
 
 		std::array<RE::BGSSoundDescriptorForm*, kTotal> playerForms{};
@@ -94,7 +94,6 @@ namespace Sounds
 		constexpr float         kCrossfade = 0.2F;  // seconds
 		constexpr float         kStartWait = 0.25F;  // longest to hold the old variant for the new one
 		constexpr std::uint16_t kRelease = 30;       // milliseconds, of an already silent variant
-		constexpr std::uint16_t kFadeOut = 600;
 
 		// Starts silent; Loop::Update raises it.
 		bool Start(Sound a_sound, const RE::Actor& a_actor, RE::BSSoundHandle& a_handle)
@@ -113,11 +112,11 @@ namespace Sounds
 
 	// The crossfade is done here, not with the engine's fades: those were heard to cut.
 	void Loop::Update(Sound a_sound, const RE::Actor& a_actor, float a_target, float a_delta, float a_rise,
-		float a_fall, float a_shape)
+		float a_fall, float a_shape, std::uint16_t a_release)
 	{
 		level += (a_target - level) * std::min(a_delta * (a_target > level ? a_rise : a_fall), 1.0F);
 		if (a_target <= 0.0F && level < 0.03F) {
-			Stop();
+			Stop(a_release);
 			return;
 		}
 		age += a_delta;
@@ -158,15 +157,15 @@ namespace Sounds
 		}
 	}
 
-	void Loop::Stop()
+	void Loop::Stop(std::uint16_t a_release)
 	{
 		if (playing) {
-			handle.FadeOutAndRelease(kFadeOut);
+			handle.FadeOutAndRelease(a_release);
 			handle = {};
 			playing = false;
 		}
 		if (swapping) {
-			previous.FadeOutAndRelease(kFadeOut);
+			previous.FadeOutAndRelease(a_release);
 			previous = {};
 			swapping = false;
 		}

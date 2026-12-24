@@ -12,7 +12,8 @@
   1.5 s with a 0.2 s equal-power crossfade, driven each frame through the volume of both and held back
   until the new one is playing. The engine's `FadeInPlay` and `FadeOutAndRelease` left audible cuts at
   each swap, with equal or unequal fade times (**verify** that driving it here fixes them). A heavy
-  plant wins over a light one, and the volume dies away slowly, which bridges gaps between plants.
+  plant wins over a light one, and the volume dies away quickly
+  on leaving (a slow tail was heard to linger).
 - **Volume:** silent at the rim of the area and full from halfway in, so entering and leaving fade.
   Smaller plants are quieter, by footprint and height times reference scale; `cattails01` and larger
   play at full volume.

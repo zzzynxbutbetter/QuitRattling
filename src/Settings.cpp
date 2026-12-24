@@ -19,11 +19,13 @@ namespace Settings
 
 		constexpr Number kNumbers[] = { { "master", &Values::master }, { "cloth", &Values::cloth },
 			{ "gear", &Values::gear }, { "foliage", &Values::foliage }, { "snap", &Values::snap },
-			{ "leaves", &Values::leaves }, { "impact", &Values::impact }, { "trunk", &Values::trunk },
+			{ "leaves", &Values::leaves }, { "impact", &Values::impact },
 			{ "npc", &Values::npc }, { "npcDistance", &Values::npcDistance }, { "npcCount", &Values::npcCount } };
 		constexpr Switch kSwitches[] = { { "clothOn", &Values::clothOn }, { "gearOn", &Values::gearOn },
 			{ "foliageOn", &Values::foliageOn }, { "snapOn", &Values::snapOn }, { "leavesOn", &Values::leavesOn },
-			{ "impactOn", &Values::impactOn }, { "trunkOn", &Values::trunkOn }, { "npcOn", &Values::npcOn },
+			{ "impactOn", &Values::impactOn }, { "npcOn", &Values::npcOn }, { "moveOn", &Values::moveOn },
+			{ "turnOn", &Values::turnOn }, { "crouchOn", &Values::crouchOn }, { "jumpOn", &Values::jumpOn },
+			{ "landOn", &Values::landOn }, { "stopOn", &Values::stopOn },
 			{ "debug", &Values::debug } };
 	}
 

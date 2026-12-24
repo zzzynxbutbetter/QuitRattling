@@ -175,25 +175,6 @@ namespace Foliage
 			Sounds::Play(a_sound, a_actor, Actors::Scale(a_actor, a_volume));
 		}
 
-		void Leaves(RE::Actor& a_actor, float a_volume)
-		{
-			if (Settings::values.leavesOn) {
-				Play(a_actor, Sound::kLeavesAbove, a_volume * Settings::values.leaves);
-			}
-		}
-
-		void HitTrunk(RE::Actor& a_actor, Actors::State& a_state, const Plant& a_plant)
-		{
-			const auto speed = a_state.peakSpeed;
-			const auto sound = speed < 200.0F ? Sound::kHitWoodWalk : speed < 450.0F ? Sound::kHitWoodRun : Sound::kHitWoodSprint;
-			if (Settings::values.trunkOn) {
-				Play(a_actor, sound, std::clamp(speed / 450.0F, 0.5F, 1.0F) * Settings::values.trunk);
-			}
-			if (a_plant.mesh->overhead) {
-				Leaves(a_actor, std::clamp(speed / 400.0F, 0.4F, 1.0F));
-			}
-			a_state.hitCooldown = 0.6F;
-		}
 
 	}
 
@@ -235,11 +216,34 @@ namespace Foliage
 		return meshes.size();
 	}
 
-	bool HasTrunk(const RE::TESObjectREFR& a_refr)
+	std::optional<bool> TrunkAhead(const Actors::State& a_state)
 	{
-		const auto base = a_refr.GetObjectReference();
-		const auto mesh = base ? Find(base) : nullptr;
-		return mesh && mesh->trunk;
+		for (const auto& plant : plants) {
+			const auto& mesh = *plant.mesh;
+			if (!mesh.trunk) {
+				continue;
+			}
+			const auto dx = a_state.position.x - plant.position.x;
+			const auto dy = a_state.position.y - plant.position.y;
+			const auto dz = a_state.position.z - plant.position.z;
+			if (dz < -128.0F || dz > std::max(mesh.height * plant.scale, 60.0F)) {
+				continue;
+			}
+			// The trunk is solid, so touching it is as close as an actor gets.
+			const auto distance = std::hypot(dx, dy);
+			if (distance < mesh.trunkRadius * plant.scale + kActorRadius + 10.0F && distance > 0.0F &&
+				-(dx * a_state.direction.x + dy * a_state.direction.y) / distance > 0.4F) {
+				return mesh.overhead;
+			}
+		}
+		return std::nullopt;
+	}
+
+	void ShakeLeaves(RE::Actor& a_actor, float a_volume)
+	{
+		if (Settings::values.leavesOn) {
+			Play(a_actor, Sound::kLeavesAbove, a_volume * Settings::values.leaves);
+		}
 	}
 
 	void Reset()
@@ -275,25 +279,6 @@ namespace Foliage
 				continue;
 			}
 
-			if (mesh.trunk) {
-				// The trunk is solid, so touching it is as close as an actor gets.
-				const auto distance = std::hypot(dx, dy);
-				if (distance < mesh.trunkRadius * plant.scale + kActorRadius + 10.0F) {
-					const auto id = plant.id ^ 0x80000000;
-					const bool towards = distance > 0 && -(dx * a_state.direction.x + dy * a_state.direction.y) / distance > 0.4F;
-					// One hit per contact, and only once the trunk has actually stopped the actor.
-					bool hit = std::ranges::contains(a_state.touching, id);
-					if (!hit && towards && a_state.peakSpeed > 60.0F && a_state.slowTime >= Actors::State::kStopTime &&
-						a_state.hitCooldown <= 0.0F) {
-						HitTrunk(a_actor, a_state, plant);
-						hit = true;
-					}
-					if (hit) {
-						touching.push_back(id);
-					}
-				}
-			}
-
 			if (!mesh.rustles && !mesh.snap && !(mesh.overhead && !mesh.trunk)) {
 				continue;
 			}
@@ -313,7 +298,7 @@ namespace Foliage
 				Play(a_actor, Sound::kStickSnap, (a_state.sneaking ? 0.6F : 1.0F) * Settings::values.snap);
 			}
 			if (isNew && mesh.overhead && !mesh.trunk && a_state.speed > 60.0F) {
-				Leaves(a_actor, 0.5F);
+				ShakeLeaves(a_actor, 0.5F);
 			}
 		}
 		a_state.touching = std::move(touching);
@@ -327,9 +312,9 @@ namespace Foliage
 			         (3.0F - 2.0F * edge) * SizeVolume(*deepest) * (a_state.sneaking ? 0.8F : 1.0F);
 			volume = Actors::Scale(a_actor, volume * Settings::values.foliage);
 		}
-		// Slow to die, to bridge the gaps between neighbouring plants.
 		const auto light = a_state.sneaking ? Sound::kRustleSneak : Sound::kRustleLight;
+		// Quick to die away, so that leaving a plant is heard to end.
 		a_state.rustle.Update(deepest && deepest->mesh->heavy ? Sound::kRustleHeavy : light, a_actor, volume, delta, 3.0F,
-			1.5F);
+			8.0F, 1.0F, 250);
 	}
 }

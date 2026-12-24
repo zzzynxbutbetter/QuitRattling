@@ -90,15 +90,9 @@ namespace Impact
 			pick.SetStartEnd(a_from, a_to);
 			*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::byte*>(&pick) + 0x0C) = kCharController << 16;
 			pick.customCollideLayers = *reinterpret_cast<const std::uint64_t*>(base + 0x1A0 + kCharController * 8) & ~kIgnored;
-			const auto object = a_cell.Pick(pick);
+			static_cast<void>(a_cell.Pick(pick));  // the hit object isn't needed
 			if (!pick.HasHit() || pick.GetHitFraction() >= 1.0F) {
 				return {};
-			}
-			// A trunk makes its own sound in Foliage.
-			if (object) {
-				if (const auto refr = RE::TESObjectREFR::FindReferenceFor3D(object); refr && Foliage::HasTrunk(*refr)) {
-					return {};
-				}
 			}
 			auto hit = Classify(MaterialAt(pick));
 			hit.distance = pick.GetHitFraction() * a_from.GetDistance(a_to);
@@ -108,6 +102,40 @@ namespace Impact
 		constexpr float kMinimumSpeed = 60.0F;  // going into the bump
 		constexpr float kReach = 40.0F;         // from the actor's centre
 		constexpr float kSide = 0.6F;           // radians
+
+		// Straight ahead, then to each side for corners and angled walls. At kSide a ray stays within
+		// the actor's own width, so a wall walked alongside isn't reached.
+		Hit WallAhead(RE::TESObjectCELL& a_cell, const Actors::State& a_state)
+		{
+			const auto& ahead = a_state.direction;
+			for (const float angle : { 0.0F, kSide, -kSide }) {
+				const auto c = std::cos(angle), s = std::sin(angle);
+				for (const float height : { 90.0F, 50.0F }) {
+					auto from = a_state.position;
+					from.z += height;
+					auto to = from;
+					to.x += (ahead.x * c - ahead.y * s) * kReach;
+					to.y += (ahead.x * s + ahead.y * c) * kReach;
+					if (const auto hit = Cast(a_cell, from, to); hit.surface != Surface::kNone) {
+						return hit;
+					}
+				}
+			}
+			return {};
+		}
+
+		Sound SoundFor(Surface a_surface, float a_speed)
+		{
+			const int tier = a_speed < 200.0F ? 0 : a_speed < 450.0F ? 1 : 2;
+			switch (a_surface) {
+			case Surface::kWood:
+				return std::array{ Sound::kHitWoodWalk, Sound::kHitWoodRun, Sound::kHitWoodSprint }[tier];
+			case Surface::kMetal:
+				return tier == 2 ? Sound::kHitMetalHeavy : Sound::kHitMetalLight;
+			default:
+				return std::array{ Sound::kHitConcreteWalk, Sound::kHitConcreteRun, Sound::kHitConcreteSprint }[tier];
+			}
+		}
 	}
 
 	void Update(RE::Actor& a_actor, Actors::State& a_state)
@@ -116,35 +144,22 @@ namespace Impact
 		if (a_state.slowTime <= 0.0F) {
 			a_state.missLogged = false;
 		}
-		if (!REX::FModule::IsRuntimeOG() || a_state.hitCooldown > 0.0F || a_state.inAir || !Settings::values.impactOn ||
-			a_state.peakSpeed < kMinimumSpeed || a_state.slowTime < Actors::State::kStopTime) {
+		if (a_state.hitCooldown > 0.0F || a_state.inAir || !Settings::values.impactOn || a_state.peakSpeed < kMinimumSpeed ||
+			a_state.slowTime < Actors::State::kStopTime) {
 			return;
 		}
-		const auto cell = a_actor.GetParentCell();
 		const auto speed = a_state.peakSpeed;
 
-		// Straight ahead, then to each side for corners and angled walls. At kSide a ray stays within
-		// the actor's own width, so a wall walked alongside isn't reached.
-		Hit         hit;
-		const auto& ahead = a_state.direction;
-		for (const float angle : { 0.0F, kSide, -kSide }) {
-			const auto c = std::cos(angle), s = std::sin(angle);
-			for (const float height : { 90.0F, 50.0F }) {
-				auto from = a_state.position;
-				from.z += height;
-				auto to = from;
-				to.x += (ahead.x * c - ahead.y * s) * kReach;
-				to.y += (ahead.x * s + ahead.y * c) * kReach;
-				hit = Cast(*cell, from, to);
-				if (hit.surface != Surface::kNone) {
-					break;
-				}
-			}
-			if (hit.surface != Surface::kNone) {
-				break;
-			}
+		// Tree trunks come from the mesh list, for everyone; walls from rays, for the player on 1.10.163.
+		const auto trunk = Foliage::TrunkAhead(a_state);
+		Hit        hit;
+		if (trunk) {
+			hit = { Surface::kWood, "tree trunk", 0.0F };
+		} else if (Actors::IsPlayer(a_actor) && REX::FModule::IsRuntimeOG()) {
+			hit = WallAhead(*a_actor.GetParentCell(), a_state);
+		} else {
+			return;
 		}
-
 		if (hit.surface == Surface::kNone) {
 			if (Settings::values.debug && !a_state.missLogged) {
 				a_state.missLogged = true;
@@ -152,24 +167,14 @@ namespace Impact
 			}
 			return;
 		}
-
-		const int  tier = speed < 200.0F ? 0 : speed < 450.0F ? 1 : 2;
-		Sound      sound{};
-		switch (hit.surface) {
-		case Surface::kWood:
-			sound = std::array{ Sound::kHitWoodWalk, Sound::kHitWoodRun, Sound::kHitWoodSprint }[tier];
-			break;
-		case Surface::kMetal:
-			sound = tier == 2 ? Sound::kHitMetalHeavy : Sound::kHitMetalLight;
-			break;
-		default:
-			sound = std::array{ Sound::kHitConcreteWalk, Sound::kHitConcreteRun, Sound::kHitConcreteSprint }[tier];
-			break;
-		}
 		if (Settings::values.debug) {
 			REX::INFO("Bump at {:.0f} units/s into {}, {:.0f} units away", speed, hit.material, hit.distance);
 		}
-		Sounds::Play(sound, a_actor, std::clamp(speed / 450.0F, 0.5F, 1.0F) * Settings::values.impact);
+		Sounds::Play(SoundFor(hit.surface, speed), a_actor,
+			Actors::Scale(a_actor, std::clamp(speed / 450.0F, 0.5F, 1.0F) * Settings::values.impact));
+		if (trunk.value_or(false)) {
+			Foliage::ShakeLeaves(a_actor, std::clamp(speed / 400.0F, 0.4F, 1.0F));
+		}
 		a_state.hitCooldown = 0.8F;
 		a_state.peakSpeed = 0.0F;
 	}

@@ -40,19 +40,21 @@ LOOPS = {
     "RustleHeavy": (-22, 180, 3, 16),
     "RustleSneak": (-29, 350, 9, 6),
     "ClothMove": (-22, 100, 3, 16),
+    "ClothSneak": (-22, 100, 3, 16),
 }
 RUSTLE_PIECE = 0.9  # seconds
 RUSTLE_OVERLAP = 7  # pieces sounding at once
 # Cloth: "tail" or "slow", see CLOTH_STYLES. --audition writes a sample of each.
 CLOTH_STYLE = "tail"
 CLOTH_STYLES = {"tail": (1.0, 4), "slow": (0.6, 3)}  # playback speed, pieces at once
+CLOTH_SNEAK_OVERLAP = 2  # pieces at once while crouched: sparser
 # One-shots with few files are also written played slower and faster.
 SPEEDS = {"ClothUp": (0.93, 1.0, 1.08), "ClothDown": (0.93, 1.0, 1.08)}
 
 # Order fixes each record's form ID and must match the Sound enum in src/Sounds.h.
 SOUNDS = ["ClothUp", "ClothDown", "GearMetal", "RustleLight", "RustleHeavy", "LeavesAbove",
           "StickSnap", "HitConcreteWalk", "HitConcreteRun", "HitConcreteSprint", "HitWoodWalk",
-          "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy", "ClothMove", "GearMove", "RustleSneak"]
+          "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy", "ClothMove", "GearMove", "RustleSneak", "ClothSneak"]
 
 
 def tier(name):
@@ -97,6 +99,7 @@ def walk_fallbacks(out, archives):
     out["ClothMove"] = out["ClothUp"] + [f for f in out["ClothDown"] if f not in out["ClothUp"]]
     out["GearMove"] = out["GearMetal"]
     out["RustleSneak"] = out["RustleLight"]
+    out["ClothSneak"] = out["ClothMove"]
 
 
 def decode(data):
@@ -165,10 +168,11 @@ def rustle_loop(clips, level, cutoff, seconds, seed):
     return finish(out, level)
 
 
-def cloth_loop(clips, level, cutoff, seconds, seed, style):
+def cloth_loop(clips, level, cutoff, seconds, seed, style, overlap=None):
     """A cloth movement loop from what follows each clip's attack, so that no piece has a start of
     its own, and few pieces at once, as many of them merge into the sound of running water."""
-    speed, overlap = CLOTH_STYLES[style]
+    speed, usual = CLOTH_STYLES[style]
+    overlap = overlap or usual
     random = np.random.default_rng(seed)
     tails = []
     for clip in clips:
@@ -196,8 +200,9 @@ def cloth_loop(clips, level, cutoff, seconds, seed, style):
 
 def loop(name, clips, seed, style=CLOTH_STYLE, seconds=None):
     level, cutoff, length, _ = LOOPS[name]
-    if name == "ClothMove":
-        return cloth_loop(clips, level, cutoff, seconds or length, seed, style)
+    if name.startswith("Cloth"):
+        sparse = CLOTH_SNEAK_OVERLAP if name == "ClothSneak" else None
+        return cloth_loop(clips, level, cutoff, seconds or length, seed, style, sparse)
     return rustle_loop(clips, level, cutoff, seconds or length, seed)
 
 

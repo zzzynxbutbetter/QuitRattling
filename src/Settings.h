@@ -12,8 +12,7 @@ namespace Settings
 		float foliage = 0.45F;  // bush rustle
 		float snap = 0.45F;
 		float leaves = 0.45F;
-		float impact = 1.0F;  // wall hits
-		float trunk = 1.0F;
+		float impact = 1.0F;  // walls and tree trunks
 		float npc = 0.8F;  // on top of the above, for everyone but the player
 
 		float npcDistance = 1800.0F;
@@ -25,8 +24,14 @@ namespace Settings
 		bool snapOn = true;
 		bool leavesOn = true;
 		bool impactOn = true;
-		bool trunkOn = true;
 		bool npcOn = true;
+		// Which motions make cloth and gear sounds.
+		bool moveOn = true;
+		bool turnOn = true;
+		bool crouchOn = true;
+		bool jumpOn = true;
+		bool landOn = true;
+		bool stopOn = true;
 		bool debug = true;
 	};
 

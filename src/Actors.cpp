@@ -82,9 +82,7 @@ namespace Actors
 
 			GearShuffle::Update(a_actor, state, turn);
 			Foliage::Update(a_actor, state);
-			if (IsPlayer(a_actor)) {
-				Impact::Update(a_actor, state);
-			}
+			Impact::Update(a_actor, state);
 		}
 	}
 
