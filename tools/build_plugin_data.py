@@ -62,22 +62,27 @@ CREAK_PIECES = 3  # from each file, at most
 SLIDE_BANDS = [0, 150, 300, 600, 1200, 2400, 4800, 9600, 22050]
 SWEEP = "npc\\human\\sweep\\npc_human_sweep_"
 ROCKFALL = "amb\\interiors\\cave\\amb_int_cave_debris_rockfall_"
+SLIDE_SECONDS = 0.6
+# Brightness: the sources stop near 12 kHz, so the top is copied up from below, then the highs raised.
+SLIDE_SHELF = 3  # dB above about 3.5 kHz
 SLIDES = {
-    "SlideConcrete": {"grit": 2.0, "seconds": 0.85, "bands": [9, 15, 18, 18, 15, 10, 11, 4],
+    "SlideConcrete": {"grit": 2.0, "seconds": SLIDE_SECONDS, "bands": [9, 15, 18, 18, 15, 10, 11, 4],
                       "shape": [.11, .57, .61, .49, .39, .26, .21, .13, .08],
                       "layers": [("npc\\deathclaw\\ambush\\npc_deathclaw_ambush_wall_slide_01", 1.0),
                                  ("drs\\drs_warehouse_slide_open_01", 0.5), (SWEEP + "a_01", 0.4)]},
-    "SlideWood": {"grit": 0.0, "seconds": 0.55, "bands": [17, 26, 12, 15, 10, 10, 9, 2],
+    "SlideWood": {"grit": 0.0, "seconds": SLIDE_SECONDS, "bands": [17, 26, 12, 15, 10, 10, 9, 2],
                   "shape": [.8, .62, .4, .33, .28, .22, .17, .12, .05],
-                  "layers": [(SWEEP + "b_01", 1.0), (SWEEP + "b_02", 0.7)]},
-    "SlideMetal": {"grit": 0.3, "seconds": 0.45, "bands": [13, 21, 12, 15, 9, 11, 13, 7],
+                  "layers": [(SWEEP + "b_01", 1.0), (SWEEP + "b_02", 0.7)],
+                  "creak": ("trp\\floorbreak\\trp_floor_wood_creak_", 0.25)},
+    "SlideMetal": {"grit": 0.3, "seconds": SLIDE_SECONDS, "bands": [13, 21, 12, 15, 9, 11, 13, 7],
                    "shape": [.69, .67, .4, .27, .25, .21, .19, .12, .06],
                    "layers": [("drs\\drs_metal_jail_slide_open_01", 1.0),
-                              ("phy\\generic\\phy_generic_metal_small_h_01", 0.5)]},
-    "SlideDirt": {"grit": 1.0, "seconds": 0.65, "bands": [12, 5, 6, 17, 11, 8, 20, 22],
+                              ("phy\\generic\\phy_generic_metal_small_h_01", 0.15)]},
+    "SlideDirt": {"shelf": 0, "grit": 1.0, "seconds": SLIDE_SECONDS, "bands": [12, 5, 6, 17, 11, 8, 20, 22],
                   "shape": [.12, .81, .76, .54, .39, .33, .24, .16, .08],
-                  "layers": [("amb\\interiors\\cave\\amb_int_cave_region_debris_a_01", 1.0), (SWEEP + "a_02", 0.6)]},
-    "SlideGravel": {"grit": 2.5, "seconds": 0.95, "bands": [30, 9, 9, 9, 12, 14, 10, 6],
+                  "layers": [("npc\\mirelurkhunter\\npc_mirelurkhunter_digin_01", 1.0),
+                             ("phy\\generic\\phy_generic_dirt_medium_h_01", 0.5), (SWEEP + "a_02", 0.5)]},
+    "SlideGravel": {"grit": 2.5, "seconds": SLIDE_SECONDS, "bands": [30, 9, 9, 9, 12, 14, 10, 6],
                     "shape": [.14, .71, .6, .56, .58, .53, .47, .24, .08],
                     "layers": [(ROCKFALL + "01", 1.0), (ROCKFALL + "02", 0.7),
                                ("npc\\deathclaw\\ambush\\npc_deathclaw_ambush_wall_slide_01", 0.3)]},
@@ -154,6 +159,8 @@ def walk_fallbacks(out, archives):
             if not found:
                 raise SystemExit(f"{name}: nothing matches {path}")
             out[name].append(found[0])
+        if "creak" in recipe:
+            out[name] += sorted(n for n in archives.files if n.startswith("sound\\fx\\" + recipe["creak"][0]))
     out["ClothMove"] = out["ClothUp"] + [f for f in out["ClothDown"] if f not in out["ClothUp"]]
     out["GearMove"] = out["GearMetal"]
     # Of the glass component sounds only 06 to 14 suit; the picker can't flag part of a sound.
@@ -311,7 +318,7 @@ def creaks(clip):
     return pieces
 
 
-def slide(layers, recipe, seed):
+def slide(layers, recipe, seed, creak=None):
     """A scrape over a surface: a continuous stretch of each layer, then given a slide's tone and
     swell. layers is (clip, level) pairs."""
     random = np.random.default_rng(seed)
@@ -338,7 +345,11 @@ def slide(layers, recipe, seed):
         centres.append(np.log2(np.sqrt(max(low, 60) * high)))
         gains.append(np.clip(np.sqrt(share / 100 / max(now, 1e-9)), 0.1, 6.0))
     out = np.fft.irfft(spectrum * np.interp(np.log2(np.maximum(frequency, 30)), centres, gains), size)
-    out = high_pass(out, 60)
+    spectrum = np.fft.rfft(high_pass(out, 60))
+    top = np.nonzero((frequency >= 11000) & (frequency < 17000))[0]
+    spectrum[top] += 0.6 * spectrum[top - np.searchsorted(frequency, 5500)]
+    shelf = recipe.get("shelf", SLIDE_SHELF) / (1 + (3500 / np.maximum(frequency, 1)) ** 3)
+    out = np.fft.irfft(spectrum * 10 ** (shelf / 20), size)
 
     # Swell: take out most of the sources' own rise and fall, keeping their grit, and follow the shape.
     out /= np.maximum(envelope(out, 0.08), 1e-9) ** 0.7
@@ -349,6 +360,9 @@ def slide(layers, recipe, seed):
     decay = np.exp(-np.arange(int(RATE * 0.012)) / (RATE * 0.003))
     out *= 1 + recipe["grit"] * np.convolve(ticks, decay)[:size]
     rise, fall = int(RATE * 0.012), int(RATE * 0.08)
+    if creak is not None:  # added after the shaping, which would bring it up to the slide's level
+        piece = creak[:size] * np.sqrt(np.mean(out ** 2) / np.mean(creak[:size] ** 2))
+        out[:len(piece)] += recipe["creak"][1] * piece
     out[:rise] *= np.linspace(0, 1, rise) ** 2
     out[-fall:] *= np.cos(np.linspace(0, np.pi / 2, fall)) ** 2
     return limit(out * 10 ** (SLIDE_LEVEL / 20) / np.sqrt(np.mean(out ** 2)), 0)
@@ -422,7 +436,9 @@ def make_audio(out, archives, folder):
             made[name] = [piece for c in clips for piece in creaks(c)]
         elif name in SLIDES:
             layers = list(zip(clips, (level for _, level in SLIDES[name]["layers"])))
-            made[name] = [slide(layers, SLIDES[name], seed) for seed in range(SLIDE_VARIANTS)]
+            pieces = [p for c in clips[len(layers):] for p in creaks(c)]
+            made[name] = [slide(layers, SLIDES[name], seed, pieces[seed * 5 % len(pieces)] if pieces else None)
+                          for seed in range(SLIDE_VARIANTS)]
         elif name in LOOPS:
             made[name] = [loop(name, clips, seed) for seed in range(LOOPS[name][3])]
         else:
