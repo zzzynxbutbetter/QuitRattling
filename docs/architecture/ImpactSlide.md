@@ -1,12 +1,13 @@
-# ImpactSlide (wall bumps unreliable; stops and slides planned)
+# ImpactSlide (wall bumps mostly working; stops and slides planned)
 
-- **Wall bump (player only):** the actor has dropped under 30% of its speed (at least 60 units/s) for 0.05 s and a ray along the
-  last movement direction hits within 40 units at chest or hip height. Trunk hits wait for the same
+- **Wall bump (player only):** the actor has dropped under 30% of its speed (at least 60 units/s) for 0.05 s and a ray hits
+  within 40 units at chest or hip height, along the movement direction from before the stop or about
+  35 degrees to either side. Trunk hits wait for the same
   stop: firing on the first slowing was heard before the character had stopped. A deliberate stop right
   in front of a wall can also trigger it (**verify**).
-- **Why it misses (hypothesis):** running in at an angle slides along the wall, so the actor never
-  stops; the direction then follows the slide, pointing the ray along the wall; and one thin ray from
-  the centre passes a corner that a shoulder hits. The debug log notes stops that found no wall.
+- **Misses:** with a single ray along the latest movement, angled hits and corners were missed; the
+  kept direction and side rays target that (**verify**). The debug log notes stops with no wall, which
+  includes ordinary stops in the open.
 - **Hit sound by what was hit:** concrete, metal and wood differ. Tree trunks use the wood sounds.
   Walls go by the hit shape's collision material (`bhkUtilFunctions::GetMaterialForShape`, as
   `TES::GetMaterialType` uses it), matched by material name; soft ground and flesh are silent, unknown

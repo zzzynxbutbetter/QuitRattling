@@ -31,6 +31,7 @@ namespace Actors
 		float gearRefresh = 0.0F;
 		float metal = 0.0F;  // worn weight of metal armor
 		bool  clothUp = false;
+		bool  gearDue = false;  // the step's rattle is still to come
 		RE::BSSoundHandle clothSound, gearSound;  // the last of each, replaced by the next
 
 		// FoliageRustle: meshes currently touched, and the rustle loop.

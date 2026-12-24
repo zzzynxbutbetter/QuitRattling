@@ -39,10 +39,11 @@ namespace Actors
 			a_state.moved = moved;
 			const auto speed = moved / a_delta;
 			a_state.speed += (speed - a_state.speed) * std::min(a_delta * 12.0F, 1.0F);
-			if (speed > 40.0F) {
+			const bool stopped = speed < std::max(a_state.peakSpeed * 0.3F, 40.0F);
+			// Kept from before the stop: sliding along a wall would turn it parallel to the wall.
+			if (!stopped) {
 				a_state.direction = { dx / moved, dy / moved, 0.0F };
 			}
-			const bool stopped = speed < std::max(a_state.peakSpeed * 0.3F, 40.0F);
 			a_state.slowTime = stopped ? a_state.slowTime + a_delta : 0.0F;
 			// Held at first while stopped, or it would have faded before a hit is judged.
 			if (!stopped || a_state.slowTime > 0.3F) {

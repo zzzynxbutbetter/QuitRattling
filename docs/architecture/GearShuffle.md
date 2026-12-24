@@ -29,7 +29,8 @@ reading of it is from memory, not measured, and the numbers need tuning in game.
   Each new cloth or gear sound fades out the actor's last one, so they don't stack.
 - **Stance:** crouch and lean play `Up` on rising or leaning out, `Down` on lowering or returning.
 - **Variation:** few files, so jitter pitch and volume and never repeat the last file.
-- **Gear layer:** metal rattle on top for metal armor; other armor adds nothing. Heavier gear is louder
+- **Gear layer:** metal rattle for metal armor, half a step after the cloth while walking (together
+  they stacked); other armor adds nothing. Heavier gear is louder
   and a little lower.
 
 ## Gear candidates

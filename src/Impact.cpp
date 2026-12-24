@@ -107,6 +107,7 @@ namespace Impact
 
 		constexpr float kMinimumSpeed = 60.0F;  // going into the bump
 		constexpr float kReach = 40.0F;         // from the actor's centre
+		constexpr float kSide = 0.6F;           // radians
 	}
 
 	void Update(RE::Actor& a_actor, Actors::State& a_state)
@@ -122,18 +123,28 @@ namespace Impact
 		const auto cell = a_actor.GetParentCell();
 		const auto speed = a_state.peakSpeed;
 
-		Hit hit;
-		for (const float height : { 90.0F, 50.0F }) {
-			auto from = a_state.position;
-			from.z += height;
-			auto to = from;
-			to.x += a_state.direction.x * kReach;
-			to.y += a_state.direction.y * kReach;
-			hit = Cast(*cell, from, to);
+		// Straight ahead, then to each side for corners and angled walls. At kSide a ray stays within
+		// the actor's own width, so a wall walked alongside isn't reached.
+		Hit         hit;
+		const auto& ahead = a_state.direction;
+		for (const float angle : { 0.0F, kSide, -kSide }) {
+			const auto c = std::cos(angle), s = std::sin(angle);
+			for (const float height : { 90.0F, 50.0F }) {
+				auto from = a_state.position;
+				from.z += height;
+				auto to = from;
+				to.x += (ahead.x * c - ahead.y * s) * kReach;
+				to.y += (ahead.x * s + ahead.y * c) * kReach;
+				hit = Cast(*cell, from, to);
+				if (hit.surface != Surface::kNone) {
+					break;
+				}
+			}
 			if (hit.surface != Surface::kNone) {
 				break;
 			}
 		}
+
 		if (hit.surface == Surface::kNone) {
 			if (Settings::values.debug && !a_state.missLogged) {
 				a_state.missLogged = true;
