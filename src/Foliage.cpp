@@ -173,7 +173,7 @@ namespace Foliage
 
 		void PlayLeaves(RE::Actor& a_actor, Actors::State& a_state)
 		{
-			// When, how far up the tree, and which of the two sounds.
+			// When, how far up the tree, and which takes, so the two are never the same.
 			struct Shake
 			{
 				float time, height;

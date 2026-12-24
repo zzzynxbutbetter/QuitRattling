@@ -51,6 +51,7 @@ CLOTH_STYLE = "tail"
 CANOPY_SECONDS = 1.6
 CANOPY_PIECES = 4
 CANOPY_HIGH_PASS = 500
+CANOPY_BOOST = 9  # dB over the other one-shots, limited so that nothing clips
 CANOPY_VARIANTS = 8
 CLOTH_STYLES = {"tail": (1.0, 4), "slow": (0.6, 3)}  # playback speed, pieces at once
 
@@ -104,11 +105,8 @@ def walk_fallbacks(out, archives):
             out[name] = out[other]
     out["ClothMove"] = out["ClothUp"] + [f for f in out["ClothDown"] if f not in out["ClothUp"]]
     out["GearMove"] = out["GearMetal"]
-    # The two shakes up a tree differ: branches lower down, loose leaves (the leaf litter steps) higher.
-    leaves = out["LeavesAbove"]
-    high = [f for f in leaves if "leaves" in f.rsplit("\\", 1)[-1].lower()]
-    low = [f for f in leaves if f not in high]
-    out["LeavesAbove"], out["LeavesHigh"] = (low, high) if low and high else (leaves, leaves)
+    # The upper of a tree's two shakes: other takes made from the same clips.
+    out["LeavesHigh"] = out["LeavesAbove"]
 
 
 def decode(data):
@@ -206,6 +204,16 @@ def cloth_loop(clips, level, cutoff, seconds, seed, style):
     return finish(out, level)
 
 
+def limit(samples, boost, ceiling=10 ** (-0.5 / 20)):
+    """Louder by `boost` dB, with the gain eased down around any peak that would pass the ceiling."""
+    out = samples * 10 ** (boost / 20)
+    size = int(RATE * 0.004)
+    peaks = np.lib.stride_tricks.sliding_window_view(np.pad(np.abs(out), size), 2 * size + 1).max(axis=1)
+    gain = np.minimum(1.0, ceiling / np.maximum(peaks, 1e-9))
+    gain = np.convolve(np.pad(gain, size // 2, "edge"), np.ones(size) / size, "same")[size // 2:-(size // 2)]
+    return out * gain
+
+
 def canopy(clips, seed):
     """A light stir overhead, as from someone brushing the tree: a few short, thin pieces of the
     clips, one after another, dying away."""
@@ -223,7 +231,7 @@ def canopy(clips, seed):
         at += random.uniform(0.15, 0.3)
     fade = int(RATE * 0.5)
     out[-fade:] *= np.cos(np.linspace(0, np.pi / 2, fade)) ** 2
-    return out * (PEAK / np.abs(out).max())
+    return limit(out * (PEAK / np.abs(out).max()), CANOPY_BOOST)
 
 
 def loop(name, clips, seed, style=CLOTH_STYLE, seconds=None):
