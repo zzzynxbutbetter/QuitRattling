@@ -317,7 +317,7 @@ namespace Foliage
 			}
 			if (isNew && mesh.overhead && !mesh.trunk && a_state.speed > 60.0F && a_state.leavesCooldown <= 0.0F) {
 				a_state.leavesCooldown = 2.0F;
-				ShakeLeaves(a_actor, Crown(plant), 0.7F);
+				ShakeLeaves(a_actor, Crown(plant), 0.5F);
 			}
 		}
 		a_state.touching = std::move(touching);

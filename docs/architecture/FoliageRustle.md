@@ -23,8 +23,8 @@
 - **Slow movement:** at `SpeedMult` 55 or less (MAIM Speed's walking steps, 5 and below; 6 is 60),
   the player's rustle, stick snaps and pebbles drop to `slowVolume` standing and nothing crouched.
   Meant for later NPC detection.
-- **Leaves above** is one 3.5 s sound per shake, built offline from many of the flagged clips dying
-  away, and played in the world at the plant's crown (capped 350 units up, so distance doesn't
+- **Leaves above** is one light 1.6 s stir per shake (only the actor's brush against the tree causes
+  it, so no dense 3.5 s wash), built offline from four short high-passed pieces of the flagged clips, and played in the world at the plant's crown (capped 350 units up, so distance doesn't
   swallow it) for the player too. At most one per 2 s from walking under leaves.
 - **Pebbles:** meshes flagged `pebbles` (rocks and rubble) crunch on stepping in, like stick snaps,
   with the `pebble` sounds. Silent until both are flagged in the picker.

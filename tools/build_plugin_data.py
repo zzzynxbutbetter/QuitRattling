@@ -44,8 +44,10 @@ RUSTLE_PIECE = 0.9  # seconds
 RUSTLE_OVERLAP = 7  # pieces sounding at once
 # Cloth: "tail" or "slow", see CLOTH_STYLES. --audition writes a sample of each.
 CLOTH_STYLE = "tail"
-# The long rustle overhead.
-CANOPY_SECONDS = 3.5
+# The stir overhead: its length, how many pieces make it and the frequency below which they are cut.
+CANOPY_SECONDS = 1.6
+CANOPY_PIECES = 4
+CANOPY_HIGH_PASS = 500
 CANOPY_VARIANTS = 8
 CLOTH_STYLES = {"tail": (1.0, 4), "slow": (0.6, 3)}  # playback speed, pieces at once
 
@@ -197,22 +199,22 @@ def cloth_loop(clips, level, cutoff, seconds, seed, style):
 
 
 def canopy(clips, seed):
-    """Leaves shaking through a whole tree: many of the clips, one after another and overlapping,
-    dying away."""
+    """A light stir overhead, as from someone brushing the tree: a few short, thin pieces of the
+    clips, one after another, dying away."""
     random = np.random.default_rng(seed)
     out = np.zeros(int(RATE * CANOPY_SECONDS))
+    order = random.permutation(len(clips))
     at = 0.0
-    queue = []
-    while at < CANOPY_SECONDS - 1.0:
-        if not queue:
-            queue = list(random.permutation(len(clips)))
-        clip = clips[queue.pop()]
-        piece = soften(resample(trim_start(clip), random.uniform(0.85, 1.15)) / np.abs(clip).max())
+    for i in range(CANOPY_PIECES):
+        clip = clips[order[i % len(clips)]]
+        piece = resample(trim_start(clip), random.uniform(1.0, 1.25))[:int(RATE * 0.6)]
+        piece = soften(high_pass(piece, CANOPY_HIGH_PASS) / np.abs(clip).max())
         start = int(at * RATE)
         piece = piece[:len(out) - start]
-        out[start:start + len(piece)] += piece * np.exp(-at / 1.3) * random.uniform(0.7, 1.0)
-        at += random.uniform(0.08, 0.22)
-    out[-RATE:] *= np.cos(np.linspace(0, np.pi / 2, RATE)) ** 2
+        out[start:start + len(piece)] += piece * np.exp(-at / 0.7) * random.uniform(0.7, 1.0)
+        at += random.uniform(0.15, 0.3)
+    fade = int(RATE * 0.5)
+    out[-fade:] *= np.cos(np.linspace(0, np.pi / 2, fade)) ** 2
     return out * (PEAK / np.abs(out).max())
 
 
