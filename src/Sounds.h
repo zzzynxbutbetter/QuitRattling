@@ -25,6 +25,7 @@ namespace Sounds
 		kGearMove,   // a soft-edged rattle per step
 		kPebbles,
 		kFootSlide,
+		kLeavesHigh,  // the upper of a tree's two shakes; kLeavesAbove is the lower
 		kTotal
 	};
 

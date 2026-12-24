@@ -173,12 +173,14 @@ namespace Foliage
 
 		void PlayLeaves(RE::Actor& a_actor, Actors::State& a_state)
 		{
-			// When, how far up the tree, and a pitch apart so the two never sound doubled.
+			// When, how far up the tree, and which of the two sounds.
 			struct Shake
 			{
-				float time, height, pitch;
+				float time, height;
+				Sound sound;
 			};
-			constexpr Shake kShakes[] = { { 0.15F, 1.0F / 3.0F, 0.95F }, { 0.25F, 2.0F / 3.0F, 1.06F } };
+			constexpr Shake kShakes[] = { { 0.15F, 1.0F / 3.0F, Sound::kLeavesAbove },
+				{ 0.25F, 2.0F / 3.0F, Sound::kLeavesHigh } };
 
 			a_state.leavesAge += a_state.frameTime;
 			while (a_state.leavesPlayed < std::size(kShakes) && a_state.leavesAge >= kShakes[a_state.leavesPlayed].time) {
@@ -186,8 +188,8 @@ namespace Foliage
 				auto        position = a_state.leavesBase;
 				position.z += a_state.leavesHeight * shake.height;
 				if (Settings::values.leavesOn) {
-					Sounds::Play(Sound::kLeavesAbove, a_actor,
-						Actors::Scale(a_actor, a_state.leavesVolume * Settings::values.leaves), shake.pitch, nullptr, &position);
+					Sounds::Play(shake.sound, a_actor,
+						Actors::Scale(a_actor, a_state.leavesVolume * Settings::values.leaves), 1.0F, nullptr, &position);
 				}
 			}
 		}

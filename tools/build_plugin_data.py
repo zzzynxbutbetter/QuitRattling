@@ -31,7 +31,7 @@ FIRST_ID = 0x800
 NPC_OFFSET = 0x20  # an NPC descriptor's ID is the player's plus this
 # Output models (Fallout4.esm) for positional sounds that must carry further than the template's
 # 150 to 1500 units. SOMMono03000: full to 600, gone at 3000.
-FAR_OUTPUT = {"LeavesAbove": 0x000ABEF3}
+FAR_OUTPUT = {"LeavesAbove": 0x000ABEF3, "LeavesHigh": 0x000ABEF3}
 
 RATE = 44100
 PEAK = 10 ** (-3 / 20)  # every one-shot file is levelled to this
@@ -58,7 +58,7 @@ CLOTH_STYLES = {"tail": (1.0, 4), "slow": (0.6, 3)}  # playback speed, pieces at
 SOUNDS = ["ClothUp", "ClothDown", "GearMetal", "RustleLight", "RustleHeavy", "LeavesAbove",
           "StickSnap", "HitConcreteWalk", "HitConcreteRun", "HitConcreteSprint", "HitWoodWalk",
           "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy", "ClothMove", "GearMove",
-          "Pebbles", "FootSlide"]
+          "Pebbles", "FootSlide", "LeavesHigh"]
 
 
 def tier(name):
@@ -104,6 +104,11 @@ def walk_fallbacks(out, archives):
             out[name] = out[other]
     out["ClothMove"] = out["ClothUp"] + [f for f in out["ClothDown"] if f not in out["ClothUp"]]
     out["GearMove"] = out["GearMetal"]
+    # The two shakes up a tree differ: branches lower down, loose leaves (the leaf litter steps) higher.
+    leaves = out["LeavesAbove"]
+    high = [f for f in leaves if "leaves" in f.rsplit("\\", 1)[-1].lower()]
+    low = [f for f in leaves if f not in high]
+    out["LeavesAbove"], out["LeavesHigh"] = (low, high) if low and high else (leaves, leaves)
 
 
 def decode(data):
@@ -262,8 +267,9 @@ def make_audio(out, archives, folder):
         clips = [c for c in clips if len(c) and np.abs(c).max() > 0]
         if not clips:
             made[name] = []
-        elif name == "LeavesAbove":
-            made[name] = [canopy(clips, seed) for seed in range(CANOPY_VARIANTS)]
+        elif name in ("LeavesAbove", "LeavesHigh"):
+            first = CANOPY_VARIANTS if name == "LeavesHigh" else 0
+            made[name] = [canopy(clips, first + seed) for seed in range(CANOPY_VARIANTS)]
         elif name in LOOPS:
             made[name] = [loop(name, clips, seed) for seed in range(LOOPS[name][3])]
         else:
