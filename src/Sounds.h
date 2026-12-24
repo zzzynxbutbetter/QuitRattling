@@ -23,7 +23,6 @@ namespace Sounds
 		kHitMetalHeavy,
 		kClothMove,  // stretched, soft-edged versions for steps
 		kGearMove,
-		kRustleSneak,  // a loop
 		kTotal
 	};
 
@@ -36,7 +35,9 @@ namespace Sounds
 		RE::BSSoundHandle* a_channel = nullptr);
 
 	// A looping sound, faded in; change its volume and end it through the handle.
+	constexpr std::uint16_t kSwapFade = 200;  // one loop taking over from another
+
 	bool Start(Sound a_sound, const RE::Actor& a_actor, float a_volume, RE::BSSoundHandle& a_handle);
 	void SetVolume(RE::BSSoundHandle& a_handle, float a_volume);
-	void Stop(RE::BSSoundHandle& a_handle);
+	void Stop(RE::BSSoundHandle& a_handle, std::uint16_t a_fade = 600);  // milliseconds
 }

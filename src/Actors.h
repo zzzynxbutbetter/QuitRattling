@@ -31,16 +31,15 @@ namespace Actors
 		float gearRefresh = 0.0F;
 		float metal = 0.0F;  // worn weight of metal armor
 		bool  clothUp = false;
-		bool  gearDue = false;  // the step's rattle is still to come
 		RE::BSSoundHandle clothSound, gearSound;  // the last of each, replaced by the next
 
 		// FoliageRustle: meshes currently touched, and the rustle loop.
 		std::vector<std::uint32_t> touching;
 		RE::BSSoundHandle          loop;
-		std::uint32_t              loopSound = 0;
 		float                      loopLevel = 0.0F;
 		bool                       looping = false;
-		float                      switchTime = 0.0F;  // how long the other loop has been wanted
+		float                      loopAge = 0.0F;  // since the last swap
+		float                      loopLife = 0.0F;  // when to swap to another
 		float                      snapCooldown = 0.0F;
 		float                      hitCooldown = 0.0F;
 

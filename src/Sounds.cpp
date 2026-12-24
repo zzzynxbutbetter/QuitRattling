@@ -10,8 +10,7 @@ namespace Sounds
 		constexpr const char* kNames[] = { "ClothUp", "ClothDown", "GearMetal", "RustleLight",
 			"RustleHeavy", "LeavesAbove", "StickSnap", "HitConcreteWalk", "HitConcreteRun", "HitConcreteSprint",
 			"HitWoodWalk", "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy",
-			"ClothMove", "GearMove",
-			"RustleSneak" };
+			"ClothMove", "GearMove" };
 		static_assert(std::size(kNames) == kTotal);
 
 		std::array<RE::BGSSoundDescriptorForm*, kTotal> playerForms{};
@@ -94,7 +93,7 @@ namespace Sounds
 		if (!Make(a_sound, a_actor, a_volume, a_handle)) {
 			return false;
 		}
-		const bool played = a_handle.FadeInPlay(150);
+		const bool played = a_handle.FadeInPlay(kSwapFade);
 		if (Settings::values.debug) {
 			REX::INFO("{} {:08X} loop starts{}", kNames[std::to_underlying(a_sound)], a_actor.GetFormID(),
 				played ? "" : " (failed)");
@@ -102,9 +101,9 @@ namespace Sounds
 		return played;
 	}
 
-	void Stop(RE::BSSoundHandle& a_handle)
+	void Stop(RE::BSSoundHandle& a_handle, std::uint16_t a_fade)
 	{
-		a_handle.FadeOutAndRelease(600);
+		a_handle.FadeOutAndRelease(a_fade);
 		a_handle = {};
 	}
 }

@@ -195,27 +195,32 @@ namespace Foliage
 			a_state.hitCooldown = 0.6F;
 		}
 
-		// Eases the loop towards a_target volume, starting, switching or ending it as needed.
+		// Eases the loop towards a_target volume, starting and ending it as needed. Now and then another
+		// variant of a_sound takes over, which also covers a change from light to heavy.
 		void Rustle(RE::Actor& a_actor, Actors::State& a_state, Sound a_sound, float a_target)
 		{
-			const auto sound = std::to_underlying(a_sound);
-			// Every restart is heard as a shake, so another loop must be wanted for a while first.
-			const bool other = a_state.looping && a_target > 0.0F && a_state.loopSound != sound;
-			a_state.switchTime = other ? a_state.switchTime + a_state.frameTime : 0.0F;
-			if (a_state.switchTime > 0.6F) {
-				StopLoop(a_state);
-				a_state.switchTime = 0.0F;
-			}
-			// Slow to die away, to bridge the gaps between neighbouring plants.
-			const float rate = a_target > a_state.loopLevel ? 3.0F : 1.5F;
+			const float rate = a_target > a_state.loopLevel ? 3.0F : 1.5F;  // slow to die, to bridge gaps
 			a_state.loopLevel += (a_target - a_state.loopLevel) * std::min(a_state.frameTime * rate, 1.0F);
 			if (a_target <= 0.0F && a_state.loopLevel < 0.03F) {
 				StopLoop(a_state);
+				return;
+			}
+			a_state.loopAge += a_state.frameTime;
+			const bool swap = a_state.looping && a_target > 0.0F && a_state.loopAge >= a_state.loopLife;
+			if (swap || (!a_state.looping && a_target > 0.0F && a_state.loopLevel > 0.02F)) {
+				RE::BSSoundHandle next;
+				if (Sounds::Start(a_sound, a_actor, a_state.loopLevel, next)) {
+					if (swap) {
+						Sounds::Stop(a_state.loop, Sounds::kSwapFade);
+					}
+					a_state.loop = next;
+					a_state.looping = true;
+				}
+				static std::minstd_rand engine{ std::random_device{}() };
+				a_state.loopAge = 0.0F;
+				a_state.loopLife = std::uniform_real_distribution<float>(0.8F, 1.5F)(engine);
 			} else if (a_state.looping) {
 				Sounds::SetVolume(a_state.loop, a_state.loopLevel);
-			} else if (a_target > 0.0F && a_state.loopLevel > 0.02F) {
-				a_state.looping = Sounds::Start(a_sound, a_actor, a_state.loopLevel, a_state.loop);
-				a_state.loopSound = sound;
 			}
 		}
 	}
@@ -359,7 +364,6 @@ namespace Foliage
 			         (3.0F - 2.0F * edge) * SizeVolume(*deepest) * (a_state.sneaking ? 0.8F : 1.0F);
 			volume = Actors::Scale(a_actor, volume * Settings::values.foliage);
 		}
-		const auto light = a_state.sneaking ? Sound::kRustleSneak : Sound::kRustleLight;
-		Rustle(a_actor, a_state, deepest && deepest->mesh->heavy ? Sound::kRustleHeavy : light, volume);
+		Rustle(a_actor, a_state, deepest && deepest->mesh->heavy ? Sound::kRustleHeavy : Sound::kRustleLight, volume);
 	}
 }

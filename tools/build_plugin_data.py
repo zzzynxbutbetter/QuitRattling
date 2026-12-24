@@ -32,24 +32,25 @@ NPC_OFFSET = 0x20  # an NPC descriptor's ID is the player's plus this
 
 RATE = 44100
 PEAK = 10 ** (-3 / 20)  # every one-shot file is levelled to this
-LOOP_SECONDS = 9
-LOOP_VARIANTS = 6
+# Short and many: the plugin swaps to another one every second or so, always from its start.
+LOOP_SECONDS = 3
+LOOP_VARIANTS = 16
 # Looping roles. For each: level (dB RMS), the frequency below which it is cut, which removes the
 # footfall thud under the leaves, leaf contacts per second (not "smooth") and how many stretches
-# overlap ("smooth"). Crouched movement is slow and quiet, so its loop is filled in more.
-LOOPS = {"RustleLight": (-29, 350, 5, 3), "RustleHeavy": (-22, 180, 9, 3), "RustleSneak": (-29, 350, 5, 7)}
+# overlap ("smooth"); fewer than these was heard as sparse, single events.
+LOOPS = {"RustleLight": (-29, 350, 5, 7), "RustleHeavy": (-22, 180, 9, 7)}
 # How loops are made: "crackle", "smooth" or "sparse". --audition writes a sample of each.
 STYLE = "smooth"
 # One-shots with few files are also written played slower and faster.
 SPEEDS = {"ClothUp": (0.93, 1.0, 1.08), "ClothDown": (0.93, 1.0, 1.08), "ClothMove": (0.92, 1.0, 1.09)}
 # Roles for steps: the source role's files, stretched to this share of their tempo and faded in and
 # out, so that one step's sound runs into the next.
-STEPS = {"ClothMove": 0.6, "GearMove": 0.7}
+STEPS = {"ClothMove": 0.6, "GearMove": 1.0}  # stretched clicks sound doubled
 
 # Order fixes each record's form ID and must match the Sound enum in src/Sounds.h.
 SOUNDS = ["ClothUp", "ClothDown", "GearMetal", "RustleLight", "RustleHeavy", "LeavesAbove",
           "StickSnap", "HitConcreteWalk", "HitConcreteRun", "HitConcreteSprint", "HitWoodWalk",
-          "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy", "ClothMove", "GearMove", "RustleSneak"]
+          "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy", "ClothMove", "GearMove"]
 
 
 def tier(name):
@@ -93,7 +94,6 @@ def walk_fallbacks(out, archives):
             out[name] = out[other]
     out["ClothMove"] = out["ClothUp"] + [f for f in out["ClothDown"] if f not in out["ClothUp"]]
     out["GearMove"] = out["GearMetal"]
-    out["RustleSneak"] = out["RustleLight"]
 
 
 def decode(data, tempo=1.0):
@@ -102,7 +102,7 @@ def decode(data, tempo=1.0):
         source = Path(folder) / "in"
         source.write_bytes(data)
         raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(source), "-f", "f32le", "-ac", "1",
-                              "-af", f"atempo={tempo}", "-ar", str(RATE), "-"], check=True, capture_output=True).stdout
+                              *(["-af", f"rubberband=tempo={tempo}:transients=smooth:detector=soft"] if tempo != 1 else []), "-ar", str(RATE), "-"], check=True, capture_output=True).stdout
     return np.frombuffer(raw, np.float32).astype(np.float64)
 
 

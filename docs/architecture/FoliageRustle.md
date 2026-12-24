@@ -6,14 +6,15 @@
 - **Loop making:** done offline by `tools/build_plugin_data.py`; the plugin only plays the files and
   sets volume. The `smooth` style, chosen by ear, is long stretches of the clips overlapped, with their
   hits left in. `crackle` (a quiet bed with single contacts standing out) and `sparse` (contacts only)
-  sounded worse; `--audition` writes a sample of each. Six 9 s variants per loop.
+  sounded worse; `--audition` writes a sample of each.
   Rejected: whole clips back to back (heard as one-shots) and dense short grains with flattened hits
   and a volume swell (heard as sweeping a broom or shaking the bush), as was drifting the pitch while
   playing.
-- **Crouching:** light bushes get their own, denser loop (`RustleSneak`) and crouched movement is only
-  a little quieter: at slow, quiet playback the gaps in the standing loop read as sparse.
-- **Few restarts:** a heavy plant wins over a light one, the other loop must be wanted for 0.6 s before
-  switching, and the volume dies away slowly, which bridges gaps between neighbouring plants.
+- **Swapping:** while it lasts, another variant takes over every 0.8 to 1.5 s with a 0.2 s crossfade,
+  which also handles light to heavy. A heavy plant wins over a light one, and the volume dies away
+  slowly, which bridges gaps between neighbouring plants.
+- **Density:** both loops overlap seven stretches; three was heard as sparse, single events. Variants
+  are 3 s and there are 16 of each, since each swap starts one from its beginning.
 - **Volume:** silent at the rim of the area and full from halfway in, so entering and leaving fade.
   Smaller plants are quieter, by footprint and height times reference scale; `cattails01` and larger
   play at full volume.

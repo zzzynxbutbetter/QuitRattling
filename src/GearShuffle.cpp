@@ -153,7 +153,6 @@ namespace GearShuffle
 			const float stride = a_state.speed < 200.0F ? 80.0F : a_state.speed < 450.0F ? 135.0F : 170.0F;
 			if (!a_state.moving) {
 				a_state.stride = stride * 0.5F;
-				a_state.gearDue = false;
 			}
 			a_state.stride += a_state.moved;
 			const auto next = stride * a_state.strideScale;
@@ -164,13 +163,7 @@ namespace GearShuffle
 				const auto volume = std::clamp(a_state.speed / 500.0F, 0.2F, 0.85F) * quiet * Random(0.6F, 0.9F);
 				a_state.turnCooldown = std::max(a_state.turnCooldown, kTurnAfterStep);
 				Cloth(a_actor, a_state, Sound::kClothMove, volume, Random(0.95F, 1.05F));
-				a_state.gearDue = true;
-			}
-			// Halfway to the next step, so that cloth and gear don't sound together.
-			if (a_state.gearDue && a_state.stride >= stride * a_state.strideScale * 0.5F) {
-				a_state.gearDue = false;
-				Gear(a_actor, a_state, std::clamp(a_state.speed / 500.0F, 0.2F, 0.85F) * quiet * Random(0.6F, 0.9F),
-					Sound::kGearMove);
+				Gear(a_actor, a_state, volume, Sound::kGearMove);
 			}
 		} else if (a_state.moving) {
 			Cloth(a_actor, a_state, Sound::kClothDown, 0.45F * quiet);

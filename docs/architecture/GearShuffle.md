@@ -23,14 +23,14 @@ reading of it is from memory, not measured, and the numbers need tuning in game.
   jerky mouse frame doesn't count.
 - **Traversal:** one long, soft rustle per step (cloth, plus gear if worn), so that in continuous
   movement they overlap into one sound. They have their own files (`ClothMove`, `GearMove`): the picks
-  stretched in time without a pitch change and faded in and out. Pitch and volume are random each
+  faded in and out, the cloth also stretched in time without a pitch change (rubberband; `atempo`
+  sounded doubled, and clicks do when stretched at all). Pitch and volume are random each
   step. Steps are counted by distance, not taken from the animation, so they are not locked to the
   footfalls (**verify** that this isn't noticeable). Starting and stopping add one settle.
   Each new cloth or gear sound fades out the actor's last one, so they don't stack.
 - **Stance:** crouch and lean play `Up` on rising or leaning out, `Down` on lowering or returning.
 - **Variation:** few files, so jitter pitch and volume and never repeat the last file.
-- **Gear layer:** metal rattle for metal armor, half a step after the cloth while walking (together
-  they stacked); other armor adds nothing. Heavier gear is louder
+- **Gear layer:** metal rattle for metal armor, on top of the cloth; other armor adds nothing. Heavier gear is louder
   and a little lower.
 
 ## Gear candidates
