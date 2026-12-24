@@ -208,9 +208,9 @@ def write_wav(path, samples):
 
 def make_audio(out, archives, folder):
     """Write each role's sounds under Sound/FX/QuitRattling and return their names."""
-    if folder.exists():
-        shutil.rmtree(folder)
-    folder.mkdir(parents=True)
+    folder.mkdir(parents=True, exist_ok=True)
+    for old in folder.glob("*.wav"):  # not the folder itself, which may be open in Explorer
+        old.unlink()
     made = {}
     for name in SOUNDS:
         clips = [decode(archives.read(find_file(archives, f, "sound")), STEPS.get(name, 1.0)) for f in out[name]]
