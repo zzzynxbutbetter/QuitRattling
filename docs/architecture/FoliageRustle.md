@@ -37,7 +37,8 @@
   travels up the tree. There is one set of
   eight takes made from the `leavesAbove` clips, each its own descriptor (the engine picks among a
   descriptor's files itself), and the plugin picks two different ones. These files
-  alone are raised 9 dB and limited, to be heard from up the tree. Played in the world for the player too, with a longer falloff than other
+  are levelled to -28 dB RMS (slider 0.6 is as loud as the level the user
+  settled on by ear) and carry a baked 1.1 s reverb for a sense of space. Played in the world for the player too, with a longer falloff than other
   positional sounds (600 to 3000 units) or tall trees swallow them. At most one shake per 2 s from
   walking under leaves.
 - **Pebbles:** meshes flagged `pebbles` (rocks and rubble) crunch on stepping in, like stick snaps,

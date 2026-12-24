@@ -51,7 +51,10 @@ CLOTH_STYLE = "tail"
 CANOPY_SECONDS = 1.6
 CANOPY_PIECES = 4
 CANOPY_HIGH_PASS = 500
-CANOPY_BOOST = 9  # dB over the other one-shots, limited so that nothing clips
+CANOPY_LEVEL = -28  # dB RMS over the first second
+# Baked-in space around it: seconds to die away by 60 dB, and its level against the dry sound.
+REVERB_SECONDS = 1.1
+REVERB_MIX = -9
 CLOTH_STYLES = {"tail": (1.0, 4), "slow": (0.6, 3)}  # playback speed, pieces at once
 
 # Order fixes each record's form ID and must match the Sound enum in src/Sounds.h.
@@ -218,6 +221,24 @@ def limit(samples, boost, ceiling=10 ** (-0.5 / 20)):
     return out * gain
 
 
+def reverb(dry, random):
+    """The sound in an open wood: a short gap, then a thin, fading scatter of reflections."""
+    time = np.arange(int(RATE * REVERB_SECONDS)) / RATE
+    impulse = random.standard_normal(len(time)) * 10 ** (-3 * time / REVERB_SECONDS)
+    impulse[:int(RATE * 0.025)] = 0
+    # Foliage and air take the top off the reflections.
+    spectrum = np.fft.rfft(impulse)
+    frequency = np.fft.rfftfreq(len(impulse), 1 / RATE)
+    impulse = high_pass(np.fft.irfft(spectrum / (1 + (frequency / 5000) ** 2), len(impulse)), 500)
+    size = len(dry) + len(impulse)
+    wet = np.fft.irfft(np.fft.rfft(dry, size) * np.fft.rfft(impulse, size), size)
+    wet *= 10 ** (REVERB_MIX / 20) * np.linalg.norm(dry) / np.linalg.norm(wet)
+    wet[:len(dry)] += dry
+    fade = int(RATE * 0.4)
+    wet[-fade:] *= np.cos(np.linspace(0, np.pi / 2, fade)) ** 2
+    return wet
+
+
 def canopy(clips, seed):
     """A light stir overhead, as from someone brushing the tree: a few short, thin pieces of the
     clips, one after another, dying away."""
@@ -235,7 +256,8 @@ def canopy(clips, seed):
         at += random.uniform(0.15, 0.3)
     fade = int(RATE * 0.5)
     out[-fade:] *= np.cos(np.linspace(0, np.pi / 2, fade)) ** 2
-    return limit(out * (PEAK / np.abs(out).max()), CANOPY_BOOST)
+    out = reverb(out, random)
+    return limit(out * 10 ** (CANOPY_LEVEL / 20) / np.sqrt(np.mean(out[:RATE] ** 2)), 0)
 
 
 def loop(name, clips, seed, style=CLOTH_STYLE, seconds=None):
