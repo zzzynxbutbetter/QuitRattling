@@ -26,7 +26,7 @@ namespace Actors
 			// A new, returning or teleported actor starts over without making noise.
 			if (!a_state.valid || moved > kTeleport || a_state.seen > 0.5F) {
 				const auto sneaking = a_actor.IsSneaking();
-				Foliage::StopLoop(a_state);
+				a_state.StopLoops();
 				a_state = State{};
 				a_state.position = position;
 				a_state.heading = heading;
@@ -102,7 +102,7 @@ namespace Actors
 			state.seen += a_delta;
 			// Dead, unloaded or out of range: its loop must not carry on.
 			if (state.seen > 0.3F) {
-				Foliage::StopLoop(state);
+				state.StopLoops();
 			}
 		}
 		std::erase_if(states, [](const auto& a_entry) { return a_entry.second.seen > 10.0F; });
@@ -137,7 +137,7 @@ namespace Actors
 	void Reset()
 	{
 		for (auto& [id, state] : states) {
-			Foliage::StopLoop(state);
+			state.StopLoops();
 		}
 		states.clear();
 	}

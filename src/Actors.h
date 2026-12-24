@@ -1,5 +1,7 @@
 #pragma once
 
+#include "Sounds.h"
+
 namespace Actors
 {
 	// What one actor was doing, kept between frames.
@@ -31,15 +33,12 @@ namespace Actors
 		float gearRefresh = 0.0F;
 		float metal = 0.0F;  // worn weight of metal armor
 		bool  clothUp = false;
-		RE::BSSoundHandle clothSound, gearSound;  // the last of each, replaced by the next
+		RE::BSSoundHandle clothSound, gearSound;  // the last one-shot of each, replaced by the next
+		Sounds::Loop      clothLoop, gearLoop;    // while moving
 
 		// FoliageRustle: meshes currently touched, and the rustle loop.
 		std::vector<std::uint32_t> touching;
-		RE::BSSoundHandle          loop;
-		float                      loopLevel = 0.0F;
-		bool                       looping = false;
-		float                      loopAge = 0.0F;  // since the last swap
-		float                      loopLife = 0.0F;  // when to swap to another
+		Sounds::Loop               rustle;
 		float                      snapCooldown = 0.0F;
 		float                      hitCooldown = 0.0F;
 
@@ -50,6 +49,13 @@ namespace Actors
 		static constexpr float kStopTime = 0.05F;
 
 		float seen = 0.0F;  // time since last updated, to forget actors that left
+
+		void StopLoops()
+		{
+			rustle.Stop();
+			clothLoop.Stop();
+			gearLoop.Stop();
+		}
 	};
 
 	[[nodiscard]] inline bool IsPlayer(const RE::Actor& a_actor)

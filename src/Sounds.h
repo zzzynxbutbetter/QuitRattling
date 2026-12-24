@@ -21,7 +21,7 @@ namespace Sounds
 		kHitWoodSprint,
 		kHitMetalLight,
 		kHitMetalHeavy,
-		kClothMove,  // stretched, soft-edged versions for steps
+		kClothMove,  // loops while moving
 		kGearMove,
 		kTotal
 	};
@@ -35,9 +35,21 @@ namespace Sounds
 		RE::BSSoundHandle* a_channel = nullptr);
 
 	// A looping sound, faded in; change its volume and end it through the handle.
-	constexpr std::uint16_t kSwapFade = 200;  // one loop taking over from another
+	// A looping sound that eases towards a volume, starting and ending as needed. Now and then another
+	// variant takes over with a crossfade, so that it never sounds like one file repeating.
+	struct Loop
+	{
+		RE::BSSoundHandle handle;
+		float             level = 0.0F;
+		float             age = 0.0F;   // since the last swap
+		float             life = 0.0F;  // when to swap
+		bool              playing = false;
 
-	bool Start(Sound a_sound, const RE::Actor& a_actor, float a_volume, RE::BSSoundHandle& a_handle);
+		// a_rise and a_fall are how fast the volume follows, per second. a_shape scales it unsmoothed.
+		void Update(Sound a_sound, const RE::Actor& a_actor, float a_target, float a_delta, float a_rise,
+			float a_fall, float a_shape = 1.0F);
+		void Stop();
+	};
+
 	void SetVolume(RE::BSSoundHandle& a_handle, float a_volume);
-	void Stop(RE::BSSoundHandle& a_handle, std::uint16_t a_fade = 600);  // milliseconds
 }

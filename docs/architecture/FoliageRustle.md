@@ -4,17 +4,14 @@
   moves inside a plant, with volume eased from speed, overlap depth and sneaking, and fades out on
   stopping or leaving. Repeated one-shots sounded like separate events, not movement through leaves.
 - **Loop making:** done offline by `tools/build_plugin_data.py`; the plugin only plays the files and
-  sets volume. The `smooth` style, chosen by ear, is long stretches of the clips overlapped, with their
-  hits left in. `crackle` (a quiet bed with single contacts standing out) and `sparse` (contacts only)
-  sounded worse; `--audition` writes a sample of each.
-  Rejected: whole clips back to back (heard as one-shots) and dense short grains with flattened hits
-  and a volume swell (heard as sweeping a broom or shaking the bush), as was drifting the pitch while
-  playing.
-- **Swapping:** while it lasts, another variant takes over every 0.8 to 1.5 s with a 0.2 s crossfade,
-  which also handles light to heavy. A heavy plant wins over a light one, and the volume dies away
+  sets volume. Pieces of the clips are overlapped evenly round a circle, 12 to 22 at once, each wholly
+  inside the sounding part of its clip, no clip over itself (phasing), and loud and quiet parts partly
+  evened. Settings are `LOOPS` in the script. Sparse or uneven pieces were heard as single events, and
+  dense tiny grains with a volume swell as sweeping a broom. Sixteen 3 s variants per loop.
+- **Swapping** (`Sounds::Loop`, also used by GearShuffle): another variant takes over every 0.8 to
+  1.5 s, fading in over 0.2 s while the old one fades over 0.35 s; equal fades left audible cuts
+  (**verify** that this fixes them). A heavy plant wins over a light one, and the volume dies away
   slowly, which bridges gaps between neighbouring plants.
-- **Density:** both loops overlap seven stretches; three was heard as sparse, single events. Variants
-  are 3 s and there are 16 of each, since each swap starts one from its beginning.
 - **Volume:** silent at the rim of the area and full from halfway in, so entering and leaving fade.
   Smaller plants are quieter, by footprint and height times reference scale; `cattails01` and larger
   play at full volume.

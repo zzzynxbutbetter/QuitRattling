@@ -10,9 +10,6 @@ namespace Foliage
 
 	void Update(RE::Actor& a_actor, Actors::State& a_state);
 
-	// Fades out the actor's rustle, if any.
-	void StopLoop(Actors::State& a_state);
-
 	// Is this reference a mesh with a solid trunk? Its hit sound comes from here, not from Impact.
 	bool HasTrunk(const RE::TESObjectREFR& a_refr);
 

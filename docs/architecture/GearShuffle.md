@@ -21,13 +21,11 @@ reading of it is from memory, not measured, and the numbers need tuning in game.
   minimum gap, and not just after a step's rustle. Turning under 1 rad/s plays nothing and the volume rises
   with the square of the rate above it, so slow aiming stays nearly silent. The rate is smoothed, so a
   jerky mouse frame doesn't count.
-- **Traversal:** one long, soft rustle per step (cloth, plus gear if worn), so that in continuous
-  movement they overlap into one sound. They have their own files (`ClothMove`, `GearMove`): the picks
-  faded in and out, the cloth also stretched in time without a pitch change (rubberband; `atempo`
-  sounded doubled, and clicks do when stretched at all). Pitch and volume are random each
-  step. Steps are counted by distance, not taken from the animation, so they are not locked to the
-  footfalls (**verify** that this isn't noticeable). Starting and stopping add one settle.
-  Each new cloth or gear sound fades out the actor's last one, so they don't stack.
+- **Traversal:** a continuous loop of cloth, plus one of gear if metal is worn, its volume following
+  speed and swelling by a quarter with each step. Steps are counted by distance, not taken from the
+  animation. The loops are made like the bush rustle's (FoliageRustle). Rejected: a one-shot per step,
+  and stretching those (phasing, doubled, still sparse). Stopping adds one settle. Turn, stance and
+  jump one-shots fade out the actor's last one, so they don't stack.
 - **Stance:** crouch and lean play `Up` on rising or leaning out, `Down` on lowering or returning.
 - **Variation:** few files, so jitter pitch and volume and never repeat the last file.
 - **Gear layer:** metal rattle for metal armor, on top of the cloth; other armor adds nothing. Heavier gear is louder

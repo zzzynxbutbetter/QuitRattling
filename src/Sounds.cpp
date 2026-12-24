@@ -88,22 +88,61 @@ namespace Sounds
 		}
 	}
 
-	bool Start(Sound a_sound, const RE::Actor& a_actor, float a_volume, RE::BSSoundHandle& a_handle)
+	namespace
 	{
-		if (!Make(a_sound, a_actor, a_volume, a_handle)) {
-			return false;
+		constexpr std::uint16_t kFadeIn = 200;  // milliseconds
+		// The old variant outlasts the new one's fade, which may start late: no gap or dip between them.
+		constexpr std::uint16_t kSwapOut = 350;
+		constexpr std::uint16_t kFadeOut = 600;
+
+		bool Start(Sound a_sound, const RE::Actor& a_actor, float a_volume, RE::BSSoundHandle& a_handle)
+		{
+			if (!Make(a_sound, a_actor, a_volume, a_handle)) {
+				return false;
+			}
+			const bool played = a_handle.FadeInPlay(kFadeIn);
+			if (Settings::values.debug) {
+				REX::INFO("{} {:08X} loop starts{}", kNames[std::to_underlying(a_sound)], a_actor.GetFormID(),
+					played ? "" : " (failed)");
+			}
+			return played;
 		}
-		const bool played = a_handle.FadeInPlay(kSwapFade);
-		if (Settings::values.debug) {
-			REX::INFO("{} {:08X} loop starts{}", kNames[std::to_underlying(a_sound)], a_actor.GetFormID(),
-				played ? "" : " (failed)");
-		}
-		return played;
 	}
 
-	void Stop(RE::BSSoundHandle& a_handle, std::uint16_t a_fade)
+	void Loop::Update(Sound a_sound, const RE::Actor& a_actor, float a_target, float a_delta, float a_rise,
+		float a_fall, float a_shape)
 	{
-		a_handle.FadeOutAndRelease(a_fade);
-		a_handle = {};
+		level += (a_target - level) * std::min(a_delta * (a_target > level ? a_rise : a_fall), 1.0F);
+		if (a_target <= 0.0F && level < 0.03F) {
+			Stop();
+			return;
+		}
+		age += a_delta;
+		const bool swap = playing && a_target > 0.0F && age >= life;
+		if (swap || (!playing && a_target > 0.0F && level > 0.02F)) {
+			RE::BSSoundHandle next;
+			if (Start(a_sound, a_actor, level * a_shape, next)) {
+				if (swap) {
+					handle.FadeOutAndRelease(kSwapOut);
+				}
+				handle = next;
+				playing = true;
+			}
+			static std::minstd_rand engine{ std::random_device{}() };
+			age = 0.0F;
+			life = std::uniform_real_distribution<float>(0.8F, 1.5F)(engine);
+		} else if (playing) {
+			SetVolume(handle, level * a_shape);
+		}
+	}
+
+	void Loop::Stop()
+	{
+		if (playing) {
+			handle.FadeOutAndRelease(kFadeOut);
+			handle = {};
+			playing = false;
+		}
+		level = 0.0F;
 	}
 }
