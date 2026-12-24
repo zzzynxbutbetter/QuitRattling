@@ -63,8 +63,9 @@ SLIDE_BANDS = [0, 150, 300, 600, 1200, 2400, 4800, 9600, 22050]
 SWEEP = "npc\\human\\sweep\\npc_human_sweep_"
 ROCKFALL = "amb\\interiors\\cave\\amb_int_cave_debris_rockfall_"
 SLIDE_SECONDS = 0.6
-# Brightness: the sources stop near 12 kHz, so the top is copied up from below, then the highs raised.
-SLIDE_SHELF = 3  # dB above about 3.5 kHz
+# Tone: kept no brighter than the mod's other sounds, so the highs are turned down.
+SLIDE_SHELF = -2  # dB above about 3.5 kHz
+SLIDE_TOP = 11000  # Hz; the sources have little above this but codec noise
 SLIDES = {
     "SlideConcrete": {"grit": 2.0, "seconds": SLIDE_SECONDS, "bands": [9, 15, 18, 18, 15, 10, 11, 4],
                       "shape": [.11, .57, .61, .49, .39, .26, .21, .13, .08],
@@ -73,12 +74,12 @@ SLIDES = {
     "SlideWood": {"grit": 0.0, "seconds": SLIDE_SECONDS, "bands": [17, 26, 12, 15, 10, 10, 9, 2],
                   "shape": [.8, .62, .4, .33, .28, .22, .17, .12, .05],
                   "layers": [(SWEEP + "b_01", 1.0), (SWEEP + "b_02", 0.7)],
-                  "creak": ("trp\\floorbreak\\trp_floor_wood_creak_", 0.25)},
-    "SlideMetal": {"grit": 0.3, "seconds": SLIDE_SECONDS, "bands": [13, 21, 12, 15, 9, 11, 13, 7],
+                  "creak": ("trp\\floorbreak\\trp_floor_wood_creak_", 0.9)},
+    "SlideMetal": {"grit": 0.0, "seconds": SLIDE_SECONDS, "bands": [13, 21, 12, 15, 9, 11, 13, 7],
                    "shape": [.69, .67, .4, .27, .25, .21, .19, .12, .06],
-                   "layers": [("drs\\drs_metal_jail_slide_open_01", 1.0),
-                              ("phy\\generic\\phy_generic_metal_small_h_01", 0.15)]},
-    "SlideDirt": {"shelf": 0, "grit": 1.0, "seconds": SLIDE_SECONDS, "bands": [12, 5, 6, 17, 11, 8, 20, 22],
+                   "layers": [(SWEEP + "a_01", 1.0), ("drs\\drs_metal_jail_slide_open_01", 0.3),
+                              ("phy\\generic\\phy_generic_metal_small_h_01", 0.1)]},
+    "SlideDirt": {"shelf": -6, "grit": 1.0, "seconds": SLIDE_SECONDS, "bands": [12, 5, 6, 17, 11, 8, 20, 22],
                   "shape": [.12, .81, .76, .54, .39, .33, .24, .16, .08],
                   "layers": [("npc\\mirelurkhunter\\npc_mirelurkhunter_digin_01", 1.0),
                              ("phy\\generic\\phy_generic_dirt_medium_h_01", 0.5), (SWEEP + "a_02", 0.5)]},
@@ -88,7 +89,7 @@ SLIDES = {
                                ("npc\\deathclaw\\ambush\\npc_deathclaw_ambush_wall_slide_01", 0.3)]},
 }
 SLIDE_VARIANTS = 6
-SLIDE_LEVEL = -24  # dB RMS
+SLIDE_LEVEL = -26  # dB RMS
 CANOPY_LEVEL = -28  # dB RMS over the first second
 # Baked-in space around it: when the first and last returns come back, how many there are and their
 # level against the dry sound.
@@ -346,10 +347,9 @@ def slide(layers, recipe, seed, creak=None):
         gains.append(np.clip(np.sqrt(share / 100 / max(now, 1e-9)), 0.1, 6.0))
     out = np.fft.irfft(spectrum * np.interp(np.log2(np.maximum(frequency, 30)), centres, gains), size)
     spectrum = np.fft.rfft(high_pass(out, 60))
-    top = np.nonzero((frequency >= 11000) & (frequency < 17000))[0]
-    spectrum[top] += 0.6 * spectrum[top - np.searchsorted(frequency, 5500)]
     shelf = recipe.get("shelf", SLIDE_SHELF) / (1 + (3500 / np.maximum(frequency, 1)) ** 3)
-    out = np.fft.irfft(spectrum * 10 ** (shelf / 20), size)
+    spectrum *= 10 ** (shelf / 20) / np.sqrt(1 + (frequency / SLIDE_TOP) ** 12)
+    out = np.fft.irfft(spectrum, size)
 
     # Swell: take out most of the sources' own rise and fall, keeping their grit, and follow the shape.
     out /= np.maximum(envelope(out, 0.08), 1e-9) ** 0.7
@@ -361,8 +361,10 @@ def slide(layers, recipe, seed, creak=None):
     out *= 1 + recipe["grit"] * np.convolve(ticks, decay)[:size]
     rise, fall = int(RATE * 0.012), int(RATE * 0.08)
     if creak is not None:  # added after the shaping, which would bring it up to the slide's level
-        piece = creak[:size] * np.sqrt(np.mean(out ** 2) / np.mean(creak[:size] ** 2))
-        out[:len(piece)] += recipe["creak"][1] * piece
+        start = int(RATE * 0.1)  # after the first hit, which would hide it
+        piece = creak[:size - start] * np.sqrt(np.mean(out ** 2) / np.mean(creak[:size - start] ** 2))
+        out[start:start + len(piece)] += recipe["creak"][1] * piece
+        out[-fall:] *= np.linspace(1, 0, fall)
     out[:rise] *= np.linspace(0, 1, rise) ** 2
     out[-fall:] *= np.cos(np.linspace(0, np.pi / 2, fall)) ** 2
     return limit(out * 10 ** (SLIDE_LEVEL / 20) / np.sqrt(np.mean(out ** 2)), 0)

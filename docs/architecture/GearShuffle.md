@@ -36,10 +36,12 @@ reading of it is from memory, not measured, and the numbers need tuning in game.
   footsteps sounded like steps and alike on every surface. `build_plugin_data.py` mixes continuous
   stretches per surface (broom sweep, sliding doors, cave rockfall and debris, a deathclaw's wall
   slide), adds fine random ticks for grit on the loose surfaces, and shapes tone and swell to Bodycam's running slides on the same surface: wood and
-  metal hit and die fast, concrete and gravel hold. All last 0.6 s. Wood has a floor creak faintly
-  under it. The sources stop near 12 kHz, so the top octave is copied up from below and the highs
-  raised 3 dB (not on dirt, already bright); without that they sounded muffled. Cave ambience sources were audible as such in the
-  dirt slide. Only those numbers are used, none
+  metal hit and die fast, concrete and gravel hold. All last 0.6 s. Wood has a floor creak under its
+  tail. Tone and level are matched to the mod's other sounds, not to Bodycam: the highs are turned
+  down and cut above 11 kHz. Copying the top octave up from below, tried for clarity, rang on wood.
+  Cave ambience was audible as such in a dirt slide, and a sliding door as a rattle when it led the
+  metal one.
+  Only those numbers are used, none
   of its audio. The files are named in `SLIDES`, not flagged in the picker.
 - **Stopping and leaning:** leaning moves the actor enough to count as movement, so ending a lean
   plays the stop rustle. This is wanted.
