@@ -23,7 +23,6 @@ namespace Sounds
 		kHitMetalHeavy,
 		kClothMove,  // a loop while moving
 		kGearMove,   // a soft-edged rattle per step
-		kRustleSneak,  // a loop
 		kTotal
 	};
 

@@ -36,23 +36,20 @@ PEAK = 10 ** (-3 / 20)  # every one-shot file is levelled to this
 # thud), seconds per variant and the number of variants. The plugin swaps variants every second or so,
 # always from the start, so they are many and short.
 LOOPS = {
-    "RustleLight": (-29, 350, 3, 16),
-    "RustleHeavy": (-22, 180, 3, 16),
-    "RustleSneak": (-29, 350, 3, 16),
-    "ClothMove": (-22, 100, 3, 16),
+    "RustleLight": (-29, 350, 2, 16),
+    "RustleHeavy": (-22, 180, 2, 16),
+    "ClothMove": (-22, 100, 2, 16),
 }
 RUSTLE_PIECE = 0.9  # seconds
 RUSTLE_OVERLAP = 7  # pieces sounding at once
 # Cloth: "tail" or "slow", see CLOTH_STYLES. --audition writes a sample of each.
 CLOTH_STYLE = "tail"
 CLOTH_STYLES = {"tail": (1.0, 4), "slow": (0.6, 3)}  # playback speed, pieces at once
-# One-shots with few files are also written played slower and faster.
-SPEEDS = {"ClothUp": (0.93, 1.0, 1.08), "ClothDown": (0.93, 1.0, 1.08)}
 
 # Order fixes each record's form ID and must match the Sound enum in src/Sounds.h.
 SOUNDS = ["ClothUp", "ClothDown", "GearMetal", "RustleLight", "RustleHeavy", "LeavesAbove",
           "StickSnap", "HitConcreteWalk", "HitConcreteRun", "HitConcreteSprint", "HitWoodWalk",
-          "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy", "ClothMove", "GearMove", "RustleSneak"]
+          "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy", "ClothMove", "GearMove"]
 
 
 def tier(name):
@@ -96,7 +93,6 @@ def walk_fallbacks(out, archives):
             out[name] = out[other]
     out["ClothMove"] = out["ClothUp"] + [f for f in out["ClothDown"] if f not in out["ClothUp"]]
     out["GearMove"] = out["GearMetal"]
-    out["RustleSneak"] = out["RustleLight"]
 
 
 def decode(data):
@@ -239,8 +235,7 @@ def make_audio(out, archives, folder):
             made[name] = [loop(name, clips, seed) for seed in range(LOOPS[name][3])]
         else:
             shape = soften if name == "GearMove" else (lambda c: c)
-            made[name] = [shape(resample(trim_start(c), speed)) * (PEAK / np.abs(c).max())
-                          for c in clips for speed in SPEEDS.get(name, (1.0,))]
+            made[name] = [shape(trim_start(c)) * (PEAK / np.abs(c).max()) for c in clips]
         for i, samples in enumerate(made[name]):
             write_wav(folder / f"{name}_{i}.wav", samples)
         made[name] = [f"{name}_{i}.wav" for i in range(len(made[name]))]

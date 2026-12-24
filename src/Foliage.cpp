@@ -312,9 +312,8 @@ namespace Foliage
 			         (3.0F - 2.0F * edge) * SizeVolume(*deepest) * (a_state.sneaking ? 0.8F : 1.0F);
 			volume = Actors::Scale(a_actor, volume * Settings::values.foliage);
 		}
-		const auto light = a_state.sneaking ? Sound::kRustleSneak : Sound::kRustleLight;
 		// Quick to die away, so that leaving a plant is heard to end.
-		a_state.rustle.Update(deepest && deepest->mesh->heavy ? Sound::kRustleHeavy : light, a_actor, volume, delta, 3.0F,
+		a_state.rustle.Update(deepest && deepest->mesh->heavy ? Sound::kRustleHeavy : Sound::kRustleLight, a_actor, volume, delta, 3.0F,
 			8.0F, 1.0F, 250);
 	}
 }
