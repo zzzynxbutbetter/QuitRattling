@@ -23,6 +23,7 @@ namespace Sounds
 		kHitMetalHeavy,
 		kClothMove,  // stretched, soft-edged versions for steps
 		kGearMove,
+		kRustleSneak,  // a loop
 		kTotal
 	};
 
@@ -30,8 +31,9 @@ namespace Sounds
 	std::size_t Load();
 
 	// The player's own sounds are not positioned in the world; anyone else's follow them.
-	// a_volume is 0 to 1.
-	void Play(Sound a_sound, const RE::Actor& a_actor, float a_volume, float a_pitch = 1.0F);
+	// a_volume is 0 to 1. A sound in a_channel is faded out and replaced, so the two don't stack.
+	void Play(Sound a_sound, const RE::Actor& a_actor, float a_volume, float a_pitch = 1.0F,
+		RE::BSSoundHandle* a_channel = nullptr);
 
 	// A looping sound, faded in; change its volume and end it through the handle.
 	bool Start(Sound a_sound, const RE::Actor& a_actor, float a_volume, RE::BSSoundHandle& a_handle);

@@ -61,24 +61,24 @@ namespace GearShuffle
 			}
 		}
 
-		void Cloth(RE::Actor& a_actor, Sound a_sound, float a_volume, float a_pitch = 1.0F)
+		void Cloth(RE::Actor& a_actor, Actors::State& a_state, Sound a_sound, float a_volume, float a_pitch = 1.0F)
 		{
 			if (!Settings::values.clothOn) {
 				return;
 			}
 			Sounds::Play(a_sound, a_actor,
-				Actors::Scale(a_actor, a_volume * Settings::values.cloth * Random(0.85F, 1.0F)), a_pitch * Random(0.92F, 1.08F));
+				Actors::Scale(a_actor, a_volume * Settings::values.cloth * Random(0.85F, 1.0F)), a_pitch * Random(0.92F, 1.08F), &a_state.clothSound);
 		}
 
 		// Heavier gear is louder and a little lower.
-		void Gear(RE::Actor& a_actor, const Actors::State& a_state, float a_volume, Sound a_sound = Sound::kGearMetal)
+		void Gear(RE::Actor& a_actor, Actors::State& a_state, float a_volume, Sound a_sound = Sound::kGearMetal)
 		{
 			const auto play = [&](Sound a_sound, float a_weight) {
 				if (a_weight > 0.0F && Settings::values.gearOn) {
 					const auto heaviness = std::min(a_weight / 40.0F, 1.0F);
 					Sounds::Play(a_sound, a_actor,
 						Actors::Scale(a_actor, a_volume * Settings::values.gear * (0.6F + 0.4F * heaviness)),
-						Random(0.92F, 1.08F) - 0.06F * heaviness);
+						Random(0.92F, 1.08F) - 0.06F * heaviness, &a_state.gearSound);
 				}
 			};
 			play(a_sound, a_state.metal);
@@ -118,13 +118,13 @@ namespace GearShuffle
 			const auto effort = std::clamp((rate - kTurnSilentRate) / (kTurnFullRate - kTurnSilentRate), 0.0F, 1.0F);
 			const auto volume = effort * effort * quiet;
 			a_state.clothUp = !a_state.clothUp;
-			Cloth(a_actor, a_state.clothUp ? Sound::kClothUp : Sound::kClothDown, volume);
+			Cloth(a_actor, a_state, a_state.clothUp ? Sound::kClothUp : Sound::kClothDown, volume);
 			Gear(a_actor, a_state, volume * 0.6F);
 		}
 
 		// Stance.
 		if (a_state.sneaking != a_state.wasSneaking) {
-			Cloth(a_actor, a_state.sneaking ? Sound::kClothDown : Sound::kClothUp, 0.9F);
+			Cloth(a_actor, a_state, a_state.sneaking ? Sound::kClothDown : Sound::kClothUp, 0.9F);
 			Gear(a_actor, a_state, 0.7F);
 		}
 
@@ -132,7 +132,7 @@ namespace GearShuffle
 		if (a_state.inAir) {
 			a_state.airTime += delta;
 			if (!a_state.wasInAir) {
-				Cloth(a_actor, Sound::kClothUp, 0.8F);
+				Cloth(a_actor, a_state, Sound::kClothUp, 0.8F);
 				Gear(a_actor, a_state, 0.8F);
 			}
 			return;
@@ -140,7 +140,7 @@ namespace GearShuffle
 		if (a_state.wasInAir) {
 			// Steps off kerbs and stairs leave the ground for a few frames only.
 			if (a_state.airTime > 0.2F) {
-				Cloth(a_actor, Sound::kClothDown, 1.0F);
+				Cloth(a_actor, a_state, Sound::kClothDown, 1.0F);
 				Gear(a_actor, a_state, 1.0F);
 			}
 			a_state.airTime = 0.0F;
@@ -162,11 +162,11 @@ namespace GearShuffle
 				a_state.strideScale = Random(0.9F, 1.1F);
 				const auto volume = std::clamp(a_state.speed / 500.0F, 0.2F, 0.85F) * quiet * Random(0.6F, 0.9F);
 				a_state.turnCooldown = std::max(a_state.turnCooldown, kTurnAfterStep);
-				Cloth(a_actor, Sound::kClothMove, volume, Random(0.95F, 1.05F));
+				Cloth(a_actor, a_state, Sound::kClothMove, volume, Random(0.95F, 1.05F));
 				Gear(a_actor, a_state, volume, Sound::kGearMove);
 			}
 		} else if (a_state.moving) {
-			Cloth(a_actor, Sound::kClothDown, 0.45F * quiet);
+			Cloth(a_actor, a_state, Sound::kClothDown, 0.45F * quiet);
 			Gear(a_actor, a_state, 0.5F * quiet);
 		}
 		a_state.moving = moving;

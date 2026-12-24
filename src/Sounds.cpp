@@ -10,7 +10,8 @@ namespace Sounds
 		constexpr const char* kNames[] = { "ClothUp", "ClothDown", "GearMetal", "RustleLight",
 			"RustleHeavy", "LeavesAbove", "StickSnap", "HitConcreteWalk", "HitConcreteRun", "HitConcreteSprint",
 			"HitWoodWalk", "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy",
-			"ClothMove", "GearMove" };
+			"ClothMove", "GearMove",
+			"RustleSneak" };
 		static_assert(std::size(kNames) == kTotal);
 
 		std::array<RE::BGSSoundDescriptorForm*, kTotal> playerForms{};
@@ -66,7 +67,7 @@ namespace Sounds
 		a_handle.SetStaticAttenuation(static_cast<std::uint16_t>(-2000.0F * std::log10(volume)));
 	}
 
-	void Play(Sound a_sound, const RE::Actor& a_actor, float a_volume, float a_pitch)
+	void Play(Sound a_sound, const RE::Actor& a_actor, float a_volume, float a_pitch, RE::BSSoundHandle* a_channel)
 	{
 		RE::BSSoundHandle handle;
 		if (a_volume * Settings::values.master <= 0.003F || !Make(a_sound, a_actor, a_volume, handle)) {
@@ -74,6 +75,12 @@ namespace Sounds
 		}
 		if (a_pitch != 1.0F) {
 			handle.SetFrequency(a_pitch);
+		}
+		if (a_channel) {
+			if (a_channel->IsValid()) {
+				a_channel->FadeOutAndRelease(200);
+			}
+			*a_channel = handle;
 		}
 		const bool played = handle.Play();
 		if (Settings::values.debug) {

@@ -35,8 +35,9 @@ PEAK = 10 ** (-3 / 20)  # every one-shot file is levelled to this
 LOOP_SECONDS = 9
 LOOP_VARIANTS = 6
 # Looping roles. For each: level (dB RMS), the frequency below which it is cut, which removes the
-# footfall thud under the leaves, and leaf contacts per second.
-LOOPS = {"RustleLight": (-29, 350, 5), "RustleHeavy": (-22, 180, 9)}
+# footfall thud under the leaves, leaf contacts per second (not "smooth") and how many stretches
+# overlap ("smooth"). Crouched movement is slow and quiet, so its loop is filled in more.
+LOOPS = {"RustleLight": (-29, 350, 5, 3), "RustleHeavy": (-22, 180, 9, 3), "RustleSneak": (-29, 350, 5, 7)}
 # How loops are made: "crackle", "smooth" or "sparse". --audition writes a sample of each.
 STYLE = "smooth"
 # One-shots with few files are also written played slower and faster.
@@ -48,7 +49,7 @@ STEPS = {"ClothMove": 0.6, "GearMove": 0.7}
 # Order fixes each record's form ID and must match the Sound enum in src/Sounds.h.
 SOUNDS = ["ClothUp", "ClothDown", "GearMetal", "RustleLight", "RustleHeavy", "LeavesAbove",
           "StickSnap", "HitConcreteWalk", "HitConcreteRun", "HitConcreteSprint", "HitWoodWalk",
-          "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy", "ClothMove", "GearMove"]
+          "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy", "ClothMove", "GearMove", "RustleSneak"]
 
 
 def tier(name):
@@ -92,6 +93,7 @@ def walk_fallbacks(out, archives):
             out[name] = out[other]
     out["ClothMove"] = out["ClothUp"] + [f for f in out["ClothDown"] if f not in out["ClothUp"]]
     out["GearMove"] = out["GearMetal"]
+    out["RustleSneak"] = out["RustleLight"]
 
 
 def decode(data, tempo=1.0):
@@ -177,11 +179,11 @@ def contacts(random, sources, per_second):
 
 def loop(clips, settings, seed, style=STYLE):
     """A seamless rustle built from pieces of the clips."""
-    level, cutoff, per_second = settings
+    level, cutoff, per_second, overlap = settings
     random = np.random.default_rng(seed)
     sources = [material(clip, cutoff) for clip in clips]
     if style == "smooth":
-        out = bed(random, sources, 0.9, 3)
+        out = bed(random, sources, 0.9, overlap)
     elif style == "sparse":
         out = contacts(random, sources, per_second * 1.4)
     else:  # a quiet bed with the contacts standing out of it

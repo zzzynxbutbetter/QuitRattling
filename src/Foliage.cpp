@@ -355,10 +355,11 @@ namespace Foliage
 		if (deepest && Settings::values.foliageOn && a_state.speed > 25.0F) {
 			// Silent at the rim, full from halfway in.
 			const auto edge = std::min(depth * 2.0F, 1.0F);
-			volume = std::clamp(a_state.speed / 400.0F, 0.3F, 1.0F) * edge * edge * (3.0F - 2.0F * edge) *
-			         SizeVolume(*deepest) * (a_state.sneaking ? 0.6F : 1.0F);
+			volume = std::clamp(a_state.speed / 400.0F, a_state.sneaking ? 0.5F : 0.3F, 1.0F) * edge * edge *
+			         (3.0F - 2.0F * edge) * SizeVolume(*deepest) * (a_state.sneaking ? 0.8F : 1.0F);
 			volume = Actors::Scale(a_actor, volume * Settings::values.foliage);
 		}
-		Rustle(a_actor, a_state, deepest && deepest->mesh->heavy ? Sound::kRustleHeavy : Sound::kRustleLight, volume);
+		const auto light = a_state.sneaking ? Sound::kRustleSneak : Sound::kRustleLight;
+		Rustle(a_actor, a_state, deepest && deepest->mesh->heavy ? Sound::kRustleHeavy : light, volume);
 	}
 }

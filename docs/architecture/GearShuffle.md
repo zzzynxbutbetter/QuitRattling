@@ -26,6 +26,7 @@ reading of it is from memory, not measured, and the numbers need tuning in game.
   stretched in time without a pitch change and faded in and out. Pitch and volume are random each
   step. Steps are counted by distance, not taken from the animation, so they are not locked to the
   footfalls (**verify** that this isn't noticeable). Starting and stopping add one settle.
+  Each new cloth or gear sound fades out the actor's last one, so they don't stack.
 - **Stance:** crouch and lean play `Up` on rising or leaning out, `Down` on lowering or returning.
 - **Variation:** few files, so jitter pitch and volume and never repeat the last file.
 - **Gear layer:** metal rattle on top for metal armor; other armor adds nothing. Heavier gear is louder

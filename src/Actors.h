@@ -31,6 +31,7 @@ namespace Actors
 		float gearRefresh = 0.0F;
 		float metal = 0.0F;  // worn weight of metal armor
 		bool  clothUp = false;
+		RE::BSSoundHandle clothSound, gearSound;  // the last of each, replaced by the next
 
 		// FoliageRustle: meshes currently touched, and the rustle loop.
 		std::vector<std::uint32_t> touching;
@@ -46,7 +47,7 @@ namespace Actors
 		// physics steps can leave single frames without movement.
 		float                  slowTime = 0.0F;
 		bool                   missLogged = false;  // this stop found no wall
-		static constexpr float kStopTime = 0.15F;
+		static constexpr float kStopTime = 0.05F;
 
 		float seen = 0.0F;  // time since last updated, to forget actors that left
 	};

@@ -10,6 +10,8 @@
   Rejected: whole clips back to back (heard as one-shots) and dense short grains with flattened hits
   and a volume swell (heard as sweeping a broom or shaking the bush), as was drifting the pitch while
   playing.
+- **Crouching:** light bushes get their own, denser loop (`RustleSneak`) and crouched movement is only
+  a little quieter: at slow, quiet playback the gaps in the standing loop read as sparse.
 - **Few restarts:** a heavy plant wins over a light one, the other loop must be wanted for 0.6 s before
   switching, and the volume dies away slowly, which bridges gaps between neighbouring plants.
 - **Volume:** silent at the rim of the area and full from halfway in, so entering and leaving fade.

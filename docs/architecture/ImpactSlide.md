@@ -1,6 +1,6 @@
 # ImpactSlide (wall bumps unreliable; stops and slides planned)
 
-- **Wall bump (player only):** the actor has dropped under 30% of its speed (at least 60 units/s) for 0.15 s and a ray along the
+- **Wall bump (player only):** the actor has dropped under 30% of its speed (at least 60 units/s) for 0.05 s and a ray along the
   last movement direction hits within 40 units at chest or hip height. Trunk hits wait for the same
   stop: firing on the first slowing was heard before the character had stopped. A deliberate stop right
   in front of a wall can also trigger it (**verify**).
