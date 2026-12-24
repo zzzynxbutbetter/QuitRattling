@@ -47,6 +47,7 @@ namespace Actors
 		float                      leavesCooldown = 0.0F;
 		std::size_t                leavesPlayed = 2;  // of the shake's two sounds
 		float                      leavesAge = 0.0F;
+		std::size_t                leavesTake = 0;
 		float                      leavesVolume = 0.0F;
 		float                      leavesHeight = 0.0F;
 		RE::NiPoint3               leavesBase;

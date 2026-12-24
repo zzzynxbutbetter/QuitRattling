@@ -31,7 +31,7 @@ FIRST_ID = 0x800
 NPC_OFFSET = 0x20  # an NPC descriptor's ID is the player's plus this
 # Output models (Fallout4.esm) for positional sounds that must carry further than the template's
 # 150 to 1500 units. SOMMono03000: full to 600, gone at 3000.
-FAR_OUTPUT = {"LeavesAbove": 0x000ABEF3, "LeavesHigh": 0x000ABEF3}
+FAR_OUTPUT = 0x000ABEF3  # for LEAF_TAKES
 
 RATE = 44100
 PEAK = 10 ** (-3 / 20)  # every one-shot file is levelled to this
@@ -52,14 +52,17 @@ CANOPY_SECONDS = 1.6
 CANOPY_PIECES = 4
 CANOPY_HIGH_PASS = 500
 CANOPY_BOOST = 9  # dB over the other one-shots, limited so that nothing clips
-CANOPY_VARIANTS = 8
 CLOTH_STYLES = {"tail": (1.0, 4), "slow": (0.6, 3)}  # playback speed, pieces at once
 
 # Order fixes each record's form ID and must match the Sound enum in src/Sounds.h.
-SOUNDS = ["ClothUp", "ClothDown", "GearMetal", "RustleLight", "RustleHeavy", "LeavesAbove",
+SOUNDS = ["ClothUp", "ClothDown", "GearMetal", "RustleLight", "RustleHeavy",
           "StickSnap", "HitConcreteWalk", "HitConcreteRun", "HitConcreteSprint", "HitWoodWalk",
           "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy", "ClothMove", "GearMove",
-          "Pebbles", "FootSlide", "LeavesHigh"]
+          "Pebbles", "FootSlide"]
+# The game picks among a descriptor's files by itself, so each take of the leaves overhead has its
+# own, for the plugin to choose from.
+LEAF_TAKES = [f"LeavesAbove{i}" for i in range(1, 9)]
+SOUNDS += LEAF_TAKES
 
 
 def tier(name):
@@ -72,7 +75,7 @@ def tier(name):
 
 def collect(picks):
     """Role files for every output sound, taken from the picks."""
-    out = {name: [] for name in SOUNDS}
+    out = {name: [] for name in SOUNDS + ["LeavesAbove"]}
     for key, pick in picks["sounds"].items():
         files = pick.get("files") or [key]
         names = " ".join(files) + " " + pick.get("edid", "")
@@ -105,8 +108,9 @@ def walk_fallbacks(out, archives):
             out[name] = out[other]
     out["ClothMove"] = out["ClothUp"] + [f for f in out["ClothDown"] if f not in out["ClothUp"]]
     out["GearMove"] = out["GearMetal"]
-    # The upper of a tree's two shakes: other takes made from the same clips.
-    out["LeavesHigh"] = out["LeavesAbove"]
+    leaves = out.pop("LeavesAbove")
+    for name in LEAF_TAKES:
+        out[name] = leaves
 
 
 def decode(data):
@@ -275,9 +279,8 @@ def make_audio(out, archives, folder):
         clips = [c for c in clips if len(c) and np.abs(c).max() > 0]
         if not clips:
             made[name] = []
-        elif name in ("LeavesAbove", "LeavesHigh"):
-            first = CANOPY_VARIANTS if name == "LeavesHigh" else 0
-            made[name] = [canopy(clips, first + seed) for seed in range(CANOPY_VARIANTS)]
+        elif name in LEAF_TAKES:
+            made[name] = [canopy(clips, LEAF_TAKES.index(name))]
         elif name in LOOPS:
             made[name] = [loop(name, clips, seed) for seed in range(LOOPS[name][3])]
         else:
@@ -317,8 +320,8 @@ def plugin(made, templates):
             paths = b"".join(subrecord(b"ANAM", f"data\\Sound\\FX\\QuitRattling\\{f}".encode() + b"\0")
                              for f in made[name])
             for kind, value in template:
-                if kind == b"ONAM" and name in FAR_OUTPUT and offset == NPC_OFFSET:
-                    value = struct.pack("<I", FAR_OUTPUT[name])
+                if kind == b"ONAM" and name in LEAF_TAKES and offset == NPC_OFFSET:
+                    value = struct.pack("<I", FAR_OUTPUT)
                 body += subrecord(kind, value)
                 if kind == b"GNAM":  # vanilla order: CNAM, GNAM, then the files
                     body += paths

@@ -173,22 +173,26 @@ namespace Foliage
 
 		void PlayLeaves(RE::Actor& a_actor, Actors::State& a_state)
 		{
-			// When, how far up the tree, and which takes, so the two are never the same.
+			// When and how far up the tree.
 			struct Shake
 			{
 				float time, height;
-				Sound sound;
 			};
-			constexpr Shake kShakes[] = { { 0.15F, 1.0F / 3.0F, Sound::kLeavesAbove },
-				{ 0.25F, 2.0F / 3.0F, Sound::kLeavesHigh } };
+			constexpr Shake kShakes[] = { { 0.15F, 1.0F / 3.0F }, { 0.25F, 2.0F / 3.0F } };
 
 			a_state.leavesAge += a_state.frameTime;
 			while (a_state.leavesPlayed < std::size(kShakes) && a_state.leavesAge >= kShakes[a_state.leavesPlayed].time) {
+				// Any take for the lower one, any of the others for the upper.
+				static std::minstd_rand engine{ std::random_device{}() };
+				const auto first = a_state.leavesPlayed == 0;
+				a_state.leavesTake = first ? engine() % Sounds::kLeafTakes :
+				                             (a_state.leavesTake + 1 + engine() % (Sounds::kLeafTakes - 1)) % Sounds::kLeafTakes;
+				const auto  sound = static_cast<Sound>(std::to_underlying(Sound::kLeaves) + a_state.leavesTake);
 				const auto& shake = kShakes[a_state.leavesPlayed++];
 				auto        position = a_state.leavesBase;
 				position.z += a_state.leavesHeight * shake.height;
 				if (Settings::values.leavesOn) {
-					Sounds::Play(shake.sound, a_actor,
+					Sounds::Play(sound, a_actor,
 						Actors::Scale(a_actor, a_state.leavesVolume * Settings::values.leaves), 1.0F, nullptr, &position);
 				}
 			}

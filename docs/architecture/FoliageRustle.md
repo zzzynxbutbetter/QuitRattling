@@ -34,8 +34,9 @@
 - **Leaves above** is two light 1.6 s stirs per shake (only the actor's brush against the tree
   causes it, so no dense 3.5 s wash), built offline from four short high-passed pieces of the flagged
   clips: one 0.15 s after the contact a third of the way up, one at 0.25 s two thirds up, so the shake
-  travels up the tree. Both are made from
-  all the `leavesAbove` clips, as separate sets of takes, so the two are never the same. These files
+  travels up the tree. There is one set of
+  eight takes made from the `leavesAbove` clips, each its own descriptor (the engine picks among a
+  descriptor's files itself), and the plugin picks two different ones. These files
   alone are raised 9 dB and limited, to be heard from up the tree. Played in the world for the player too, with a longer falloff than other
   positional sounds (600 to 3000 units) or tall trees swallow them. At most one shake per 2 s from
   walking under leaves.

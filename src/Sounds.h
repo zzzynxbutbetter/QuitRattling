@@ -11,7 +11,6 @@ namespace Sounds
 		kGearMetal,
 		kRustleLight,  // the two rustles are loops
 		kRustleHeavy,
-		kLeavesAbove,
 		kStickSnap,
 		kHitConcreteWalk,
 		kHitConcreteRun,
@@ -25,9 +24,11 @@ namespace Sounds
 		kGearMove,   // a soft-edged rattle per step
 		kPebbles,
 		kFootSlide,
-		kLeavesHigh,  // the upper of a tree's two shakes; kLeavesAbove is the lower
-		kTotal
+		kLeaves,  // the first of kLeafTakes rustles from overhead
+		kTotal = kLeaves + 8
 	};
+
+	inline constexpr std::size_t kLeafTakes = std::to_underlying(Sound::kTotal) - std::to_underlying(Sound::kLeaves);
 
 	// Looks up the descriptors in QuitRattling.esl. Returns how many of the player's were found.
 	std::size_t Load();
