@@ -38,7 +38,7 @@ PEAK = 10 ** (-3 / 20)  # every one-shot file is levelled to this
 LOOPS = {
     "RustleLight": (-29, 350, 3, 16),
     "RustleHeavy": (-22, 180, 3, 16),
-    "RustleSneak": (-29, 350, 9, 6),
+    "RustleSneak": (-29, 350, 3, 16),
     "ClothMove": (-22, 100, 3, 16),
     "ClothSneak": (-22, 100, 3, 16),
 }

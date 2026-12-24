@@ -5,8 +5,8 @@
   stopping or leaving. Repeated one-shots sounded like separate events, not movement through leaves.
 - **Loop making:** done offline by `tools/build_plugin_data.py`; the plugin only plays the files and
   sets volume. Stretches of 0.9 s of the clips are overlapped round a circle, seven at once. This
-  sound is the approved one, from the crouched loop (`RustleSneak`, 9 s, played while crouched in
-  light plants); the standing loops are 3 s. Keep it unless asked. Rejected: three pieces at once
+  sound is the approved one, from the crouched loop (`RustleSneak`, played while crouched in
+  light plants); all are 3 s, as a swap never plays more than 1.5 s of one. Keep it unless asked. Rejected: three pieces at once
   (sparse), dense tiny grains with a volume swell (sweeping a broom), many more evened pieces.
 - **Swapping** (`Sounds::Loop`, also used by GearShuffle): another variant takes over every 0.8 to
   1.5 s with a 0.2 s equal-power crossfade, driven each frame through the volume of both and held back
