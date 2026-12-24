@@ -10,10 +10,16 @@ namespace Foliage
 
 	void Update(RE::Actor& a_actor, Actors::State& a_state);
 
-	// A solid tree trunk right ahead of the actor, if any: whether it has leaves above.
-	std::optional<bool> TrunkAhead(const Actors::State& a_state);
+	struct Trunk
+	{
+		bool         leaves;  // overhead
+		RE::NiPoint3 crown;   // where they are heard from
+	};
 
-	void ShakeLeaves(RE::Actor& a_actor, float a_volume);
+	// A solid tree trunk right ahead of the actor, if any.
+	std::optional<Trunk> TrunkAhead(const Actors::State& a_state);
+
+	void ShakeLeaves(RE::Actor& a_actor, const RE::NiPoint3& a_crown, float a_volume);
 
 	// Forgets the references cached around the player, after a load.
 	void Reset();

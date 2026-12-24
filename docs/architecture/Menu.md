@@ -2,9 +2,9 @@
 
 - **Optional:** one "Quit Rattling / Settings" page in F4SE Menu Framework, registered at
   `kPostPostLoad`. Without the framework the ini still works.
-- **Layout:** master volume; movement sounds (cloth, gear, and a switch per motion that triggers them);
-  world sounds; impacts; then the NPC settings. Each row has its own reset
-  button, and one more resets everything.
+- **Layout:** collapsible sections, as in GunsAreHeavy: master volume on top; cloth and metal gear,
+  each a switch and a volume per motion; world sounds; impacts and footing; other characters. Each
+  value has its own reset button, and one more resets everything.
 - **Live and saved:** values are read every frame, so changes apply at once. `QuitRattling.ini` is
   rewritten when the framework's menu closes, only if something changed.
 - **SDK header:** `extern/F4SEMenuFramework/F4SEMenuFramework.h`, copied from GunsAreHeavy. GunsAreHeavy's

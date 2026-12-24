@@ -31,6 +31,8 @@ PLUGINS = ["Fallout4", "DLCRobot", "DLCworkshop01", "DLCCoast", "DLCworkshop02",
            "DLCworkshop03", "DLCNukaWorld"]
 VEGETATION = re.compile(r"(^|\\)landscape\\(plants|trees|grass|forest|vines)\\"
                         r"|shrub|(?<!am)bush|bramble|hedgerow|sapling|cattail")
+# Loose stone underfoot.
+LOOSE = re.compile(r"(?<!paper)(?<!robot)(pebble|gravel|rubble|debris|rockpile)|(^|\\)landscape\\rocks\\")
 
 
 def game_data_dir():
@@ -96,8 +98,9 @@ def build_catalog(data_dir, archives):
                 scols[key(form_id)] = parts
             elif b"MODL" in values:
                 model = zstring(values[b"MODL"]).lower().replace("/", "\\")
-                if (kind in (b"TREE", b"FLOR") or VEGETATION.search(model)) and not model.startswith("lod\\"):
-                    meshes[key(form_id)] = {"edid": edid, "type": kind.decode(), "model": model}
+                loose = bool(LOOSE.search(model))
+                if (kind in (b"TREE", b"FLOR") or VEGETATION.search(model) or loose) and not model.startswith("lod\\"):
+                    meshes[key(form_id)] = {"edid": edid, "type": kind.decode(), "model": model, "loose": loose}
 
     # A part placed through a static collection counts once per copy per placed collection.
     in_collections = Counter()
@@ -109,7 +112,8 @@ def build_catalog(data_dir, archives):
     for form, mesh in meshes.items():
         if not find_file(archives, mesh["model"], "meshes"):
             continue
-        entry = by_model.setdefault(mesh["model"], {"model": mesh["model"], "forms": [], "placed": 0, "grouped": 0})
+        entry = by_model.setdefault(mesh["model"], {"model": mesh["model"], "loose": mesh["loose"], "forms": [],
+                                                    "placed": 0, "grouped": 0})
         entry["forms"].append({"plugin": form[0], "formID": f"{form[1]:06X}", "edid": mesh["edid"], "type": mesh["type"]})
         entry["placed"] += placements[form]
         entry["grouped"] += in_collections[form]
@@ -193,7 +197,7 @@ class Picker:
             except Exception as e:  # one unreadable mesh must not stop the picker
                 print(f"{mesh['model']}: {e!r}", file=sys.stderr, flush=True)
                 mesh.update(dimensions([]))
-        print(f"{len(self.catalog['meshes'])} plant meshes, {len(self.catalog['sounds'])} sounds", flush=True)
+        print(f"{len(self.catalog['meshes'])} meshes, {len(self.catalog['sounds'])} sounds", flush=True)
 
     def cached(self, name, suffix, make):
         CACHE.mkdir(parents=True, exist_ok=True)

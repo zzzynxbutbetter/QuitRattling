@@ -20,6 +20,14 @@
 - **Independent per-mesh flags:** solid trunk (wood hit sound within its own radius, moving towards
   it), leaves above (on a trunk hit, or on entering a mesh without a trunk), and stick snap (once per
   entry). A mesh that doesn't rustle can still have a trunk hit.
+- **Slow movement:** at `SpeedMult` 55 or less (MAIM Speed's walking steps, 5 and below; 6 is 60),
+  the player's rustle, stick snaps and pebbles drop to `slowVolume` standing and nothing crouched.
+  Meant for later NPC detection.
+- **Leaves above** is one 3.5 s sound per shake, built offline from many of the flagged clips dying
+  away, and played in the world at the plant's crown (capped 350 units up, so distance doesn't
+  swallow it) for the player too. At most one per 2 s from walking under leaves.
+- **Pebbles:** meshes flagged `pebbles` (rocks and rubble) crunch on stepping in, like stick snaps,
+  with the `pebble` sounds. Silent until both are flagged in the picker.
 - **Grass cover never rustles:** `GRAS` instances (what `tg` toggles) are not references.
 - **Mesh list:** `QuitRattling_meshes.tsv`, generated from `data/foliage_picks.json`, editable by users
   so modded flora can be added without a rebuild.

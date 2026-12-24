@@ -1,4 +1,4 @@
-# ImpactSlide (wall bumps mostly working; stops and slides planned)
+# ImpactSlide (wall bumps mostly working; foot slides in GearShuffle)
 
 - **Wall bump (player only):** the actor has dropped under 30% of its speed (at least 60 units/s) for 0.05 s and a ray hits
   within 40 units at chest or hip height, along the movement direction from before the stop or about

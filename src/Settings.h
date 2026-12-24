@@ -3,17 +3,47 @@
 // Data/F4SE/Plugins/QuitRattling.ini, also edited by the menu.
 namespace Settings
 {
+	// The motions that make cloth and gear sounds, each with its own volume.
+	enum Motion : std::size_t
+	{
+		kWalk,
+		kRun,
+		kSprint,
+		kTurn,
+		kCrouch,  // crouching and standing up
+		kJump,
+		kLand,
+		kStop,  // stopping, which leaning also sets off
+		kMotions
+	};
+
+	inline constexpr const char* kMotionKeys[kMotions] = { "Walk", "Run", "Sprint", "Turn", "Crouch", "Jump", "Land", "Stop" };
+
+	using Volumes = std::array<float, kMotions>;
+
+	constexpr Volumes All(float a_volume)
+	{
+		Volumes volumes{};
+		volumes.fill(a_volume);
+		return volumes;
+	}
+
 	struct Values
 	{
 		// Volumes, 0 to 1.
-		float master = 1.0F;
-		float cloth = 0.12F;
-		float gear = 0.25F;
-		float foliage = 0.45F;  // bush rustle
-		float snap = 0.45F;
-		float leaves = 0.45F;
-		float impact = 1.0F;  // walls and tree trunks
-		float npc = 0.8F;  // on top of the above, for everyone but the player
+		float   master = 1.0F;
+		Volumes cloth = All(0.15F);
+		Volumes gear = All(0.3F);
+		float   foliage = 0.45F;  // bush rustle
+		float   snap = 0.45F;
+		float   pebble = 0.45F;
+		float   leaves = 0.6F;
+		float   slide = 0.5F;
+		float   impact = 1.0F;  // walls and tree trunks
+		float   npc = 0.8F;     // on top of the above, for everyone but the player
+
+		// Share of the plant and pebble volume left when walking slowly, standing. Crouched is silent.
+		float slowVolume = 0.2F;
 
 		float npcDistance = 1800.0F;
 		float npcCount = 8.0F;
@@ -22,16 +52,11 @@ namespace Settings
 		bool gearOn = true;
 		bool foliageOn = true;
 		bool snapOn = true;
+		bool pebbleOn = true;
 		bool leavesOn = true;
+		bool slideOn = true;
 		bool impactOn = true;
 		bool npcOn = true;
-		// Which motions make cloth and gear sounds.
-		bool moveOn = true;
-		bool turnOn = true;
-		bool crouchOn = true;
-		bool jumpOn = true;
-		bool landOn = true;
-		bool stopOn = true;
 		bool debug = true;
 	};
 

@@ -44,12 +44,16 @@ RUSTLE_PIECE = 0.9  # seconds
 RUSTLE_OVERLAP = 7  # pieces sounding at once
 # Cloth: "tail" or "slow", see CLOTH_STYLES. --audition writes a sample of each.
 CLOTH_STYLE = "tail"
+# The long rustle overhead.
+CANOPY_SECONDS = 3.5
+CANOPY_VARIANTS = 8
 CLOTH_STYLES = {"tail": (1.0, 4), "slow": (0.6, 3)}  # playback speed, pieces at once
 
 # Order fixes each record's form ID and must match the Sound enum in src/Sounds.h.
 SOUNDS = ["ClothUp", "ClothDown", "GearMetal", "RustleLight", "RustleHeavy", "LeavesAbove",
           "StickSnap", "HitConcreteWalk", "HitConcreteRun", "HitConcreteSprint", "HitWoodWalk",
-          "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy", "ClothMove", "GearMove"]
+          "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy", "ClothMove", "GearMove",
+          "Pebbles", "FootSlide"]
 
 
 def tier(name):
@@ -69,8 +73,10 @@ def collect(picks):
         for role in pick.get("roles", []):
             if role == "clothMove":
                 out["ClothDown" if "down" in names.lower() else "ClothUp"] += files
-            elif role in ("gearMetal", "rustleLight", "rustleHeavy", "leavesAbove", "stickSnap"):
+            elif role in ("gearMetal", "rustleLight", "rustleHeavy", "leavesAbove", "stickSnap", "footSlide"):
                 out[role[0].upper() + role[1:]] += files
+            elif role == "pebble":
+                out["Pebbles"] += files
             elif role in ("hitConcrete", "hitWood"):
                 out[role[0].upper() + role[1:] + (tier(names) or "Run")] += files
             elif role == "hitMetal":
@@ -190,6 +196,26 @@ def cloth_loop(clips, level, cutoff, seconds, seed, style):
     return finish(out, level)
 
 
+def canopy(clips, seed):
+    """Leaves shaking through a whole tree: many of the clips, one after another and overlapping,
+    dying away."""
+    random = np.random.default_rng(seed)
+    out = np.zeros(int(RATE * CANOPY_SECONDS))
+    at = 0.0
+    queue = []
+    while at < CANOPY_SECONDS - 1.0:
+        if not queue:
+            queue = list(random.permutation(len(clips)))
+        clip = clips[queue.pop()]
+        piece = soften(resample(trim_start(clip), random.uniform(0.85, 1.15)) / np.abs(clip).max())
+        start = int(at * RATE)
+        piece = piece[:len(out) - start]
+        out[start:start + len(piece)] += piece * np.exp(-at / 1.3) * random.uniform(0.7, 1.0)
+        at += random.uniform(0.08, 0.22)
+    out[-RATE:] *= np.cos(np.linspace(0, np.pi / 2, RATE)) ** 2
+    return out * (PEAK / np.abs(out).max())
+
+
 def loop(name, clips, seed, style=CLOTH_STYLE, seconds=None):
     level, cutoff, length, _ = LOOPS[name]
     if name == "ClothMove":
@@ -231,6 +257,8 @@ def make_audio(out, archives, folder):
         clips = [c for c in clips if len(c) and np.abs(c).max() > 0]
         if not clips:
             made[name] = []
+        elif name == "LeavesAbove":
+            made[name] = [canopy(clips, seed) for seed in range(CANOPY_VARIANTS)]
         elif name in LOOPS:
             made[name] = [loop(name, clips, seed) for seed in range(LOOPS[name][3])]
         else:
@@ -287,14 +315,16 @@ def plugin(made, templates):
 
 
 def mesh_list(picks):
-    lines = ["# model\tdensity\ttrunk\toverhead\tsnap\tshape\tradius\ttrunkRadius\theight\tboxX\tboxY\tlength\twidth\tangle"]
+    lines = ["# model\tdensity\ttrunk\toverhead\tsnap\tshape\tradius\ttrunkRadius\theight\tboxX\tboxY\tlength\twidth\tangle\tpebbles"]
     for model, pick in sorted(picks["meshes"].items()):
         density = pick.get("density", "none")
-        if density == "none" and not (pick.get("trunk") or pick.get("overhead") or pick.get("snap")):
+        if density == "none" and not (pick.get("trunk") or pick.get("overhead") or pick.get("snap")
+                                  or pick.get("pebbles")):
             continue
         values = [model, density, *(int(bool(pick.get(k))) for k in ("trunk", "overhead", "snap")),
                   pick.get("shape", "cylinder"),
-                  *(pick.get(k, 0) for k in ("radius", "trunkRadius", "height", "boxX", "boxY", "length", "width", "angle"))]
+                  *(pick.get(k, 0) for k in ("radius", "trunkRadius", "height", "boxX", "boxY", "length", "width", "angle")),
+                  int(bool(pick.get("pebbles")))]
         lines.append("\t".join(str(v) for v in values))
     return "\n".join(lines) + "\n"
 

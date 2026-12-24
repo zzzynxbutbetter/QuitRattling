@@ -48,10 +48,33 @@ namespace Menu
 			ImGui::PopID();
 		}
 
-		void Motion(const char* a_label, bool Settings::Values::*a_on)
+		bool Header(const char* a_label)
 		{
-			changed |= ImGui::Checkbox(a_label, &(Settings::values.*a_on));
-			Reset(a_label, a_on);
+			return ImGui::CollapsingHeader(a_label, ImGui::ImGuiTreeNodeFlags_DefaultOpen);
+		}
+
+		// A switch for cloth or gear, and a volume per motion.
+		void Motions(const char* a_header, bool Settings::Values::*a_on, Settings::Volumes Settings::Values::*a_volumes)
+		{
+			static constexpr const char* kLabels[Settings::kMotions] = { "Walking", "Running", "Sprinting", "Turning",
+				"Crouching and standing up", "Jumping", "Landing", "Stopping and leaning" };
+			if (!Header(a_header)) {
+				return;
+			}
+			ImGui::PushID(a_header);
+			changed |= ImGui::Checkbox("Enabled", &(Settings::values.*a_on));
+			for (std::size_t i = 0; i < Settings::kMotions; ++i) {
+				auto& volume = (Settings::values.*a_volumes)[i];
+				changed |= ImGui::SliderFloat(kLabels[i], &volume, 0.0F, 1.0F, "%.2f");
+				ImGui::PushID(static_cast<int>(i));
+				ImGui::SameLine();
+				if (ImGui::SmallButton("Reset")) {
+					volume = (defaults.*a_volumes)[i];
+					changed = true;
+				}
+				ImGui::PopID();
+			}
+			ImGui::PopID();
 		}
 
 		void __stdcall Render()
@@ -59,29 +82,32 @@ namespace Menu
 			using V = Settings::Values;
 			Number("Master volume", &V::master);
 
-			ImGui::SeparatorText("Movement sounds");
-			Sound("Cloth", &V::clothOn, &V::cloth, "Clothing as you move.");
-			Sound("Metal gear", &V::gearOn, &V::gear, "Rattle on top of the cloth while wearing metal armor.");
-			ImGui::Text("Heard when:");
-			Motion("Walking and running", &V::moveOn);
-			Motion("Turning", &V::turnOn);
-			Motion("Crouching and standing up", &V::crouchOn);
-			Motion("Jumping", &V::jumpOn);
-			Motion("Landing", &V::landOn);
-			Motion("Coming to a stop", &V::stopOn);
+			Motions("Cloth", &V::clothOn, &V::cloth);
+			Motions("Metal gear (worn metal armor)", &V::gearOn, &V::gear);
 
-			ImGui::SeparatorText("World sounds");
-			Sound("Bush rustle", &V::foliageOn, &V::foliage, "Pushing through plants.");
-			Sound("Stick snaps", &V::snapOn, &V::snap, "Stepping into dry wood and brush.");
-			Sound("Leaves above", &V::leavesOn, &V::leaves, "Branches shaking overhead.");
+			if (Header("World sounds")) {
+				Sound("Bush rustle", &V::foliageOn, &V::foliage, "Pushing through plants.");
+				Sound("Stick snaps", &V::snapOn, &V::snap, "Stepping into dry wood and brush.");
+				Sound("Pebbles", &V::pebbleOn, &V::pebble, "Stepping onto loose rock and rubble.");
+				Sound("Leaves above", &V::leavesOn, &V::leaves, "Branches shaking overhead.");
+				Number("Slow standing volume", &V::slowVolume);
+				if (ImGui::IsItemHovered()) {
+					ImGui::SetTooltip("%s",
+						"Share of bush, stick and pebble volume left at MAIM walking speed (5 or lower). "
+						"Crouched at that speed they are silent.");
+				}
+			}
 
-			ImGui::SeparatorText("Impacts");
-			Sound("Walls and trees", &V::impactOn, &V::impact, "Running into a wall or a tree trunk.");
+			if (Header("Impacts and footing")) {
+				Sound("Walls and trees", &V::impactOn, &V::impact, "Running into a wall or a tree trunk.");
+				Sound("Foot slides", &V::slideOn, &V::slide, "Coming to a stop from a run.");
+			}
 
-			ImGui::SeparatorText("Other characters");
-			Sound("NPC volume", &V::npcOn, &V::npc, "Sounds made by NPCs, on top of the volumes above.");
-			Number("NPC distance", &V::npcDistance, 2500.0F, 500.0F, "%.0f");
-			Number("NPC count", &V::npcCount, 20.0F, 1.0F, "%.0f");
+			if (Header("Other characters")) {
+				Sound("NPC volume", &V::npcOn, &V::npc, "Sounds made by NPCs, on top of the volumes above.");
+				Number("NPC distance", &V::npcDistance, 2500.0F, 500.0F, "%.0f");
+				Number("NPC count", &V::npcCount, 20.0F, 1.0F, "%.0f");
+			}
 
 			ImGui::Separator();
 			changed |= ImGui::Checkbox("Log every sound", &Settings::values.debug);

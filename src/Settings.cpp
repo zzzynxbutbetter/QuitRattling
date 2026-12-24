@@ -16,17 +16,23 @@ namespace Settings
 			std::string_view key;
 			bool Values::*   value;
 		};
+		struct PerMotion
+		{
+			std::string_view  key;
+			Volumes Values::* value;
+		};
 
-		constexpr Number kNumbers[] = { { "master", &Values::master }, { "cloth", &Values::cloth },
-			{ "gear", &Values::gear }, { "foliage", &Values::foliage }, { "snap", &Values::snap },
-			{ "leaves", &Values::leaves }, { "impact", &Values::impact },
-			{ "npc", &Values::npc }, { "npcDistance", &Values::npcDistance }, { "npcCount", &Values::npcCount } };
+		constexpr Number kNumbers[] = { { "master", &Values::master }, { "foliage", &Values::foliage },
+			{ "snap", &Values::snap }, { "pebble", &Values::pebble }, { "leaves", &Values::leaves },
+			{ "slide", &Values::slide }, { "impact", &Values::impact }, { "npc", &Values::npc },
+			{ "slowVolume", &Values::slowVolume }, { "npcDistance", &Values::npcDistance },
+			{ "npcCount", &Values::npcCount } };
 		constexpr Switch kSwitches[] = { { "clothOn", &Values::clothOn }, { "gearOn", &Values::gearOn },
-			{ "foliageOn", &Values::foliageOn }, { "snapOn", &Values::snapOn }, { "leavesOn", &Values::leavesOn },
-			{ "impactOn", &Values::impactOn }, { "npcOn", &Values::npcOn }, { "moveOn", &Values::moveOn },
-			{ "turnOn", &Values::turnOn }, { "crouchOn", &Values::crouchOn }, { "jumpOn", &Values::jumpOn },
-			{ "landOn", &Values::landOn }, { "stopOn", &Values::stopOn },
-			{ "debug", &Values::debug } };
+			{ "foliageOn", &Values::foliageOn }, { "snapOn", &Values::snapOn }, { "pebbleOn", &Values::pebbleOn },
+			{ "leavesOn", &Values::leavesOn }, { "slideOn", &Values::slideOn }, { "impactOn", &Values::impactOn },
+			{ "npcOn", &Values::npcOn }, { "debug", &Values::debug } };
+		// Written as clothWalk, clothRun and so on.
+		constexpr PerMotion kPerMotion[] = { { "cloth", &Values::cloth }, { "gear", &Values::gear } };
 	}
 
 	void Load()
@@ -53,6 +59,17 @@ namespace Settings
 					values.*value = number > 0.0F;
 				}
 			}
+			for (const auto& [key, value] : kPerMotion) {
+				if (name == key) {  // one volume for all motions, from an older ini
+					values.*value = All(number);
+				} else if (name.starts_with(key)) {
+					for (std::size_t i = 0; i < kMotions; ++i) {
+						if (name.substr(key.size()) == kMotionKeys[i]) {
+							(values.*value)[i] = number;
+						}
+					}
+				}
+			}
 		}
 	}
 
@@ -63,6 +80,11 @@ namespace Settings
 				"# switches are 0 or 1. npc scales the volumes for everyone but the player.\n";
 		for (const auto& [key, value] : kNumbers) {
 			file << key << '=' << values.*value << '\n';
+		}
+		for (const auto& [key, value] : kPerMotion) {
+			for (std::size_t i = 0; i < kMotions; ++i) {
+				file << key << kMotionKeys[i] << '=' << (values.*value)[i] << '\n';
+			}
 		}
 		for (const auto& [key, value] : kSwitches) {
 			file << key << '=' << (values.*value ? 1 : 0) << '\n';

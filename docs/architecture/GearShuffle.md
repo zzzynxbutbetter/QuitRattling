@@ -27,6 +27,15 @@ reading of it is from memory, not measured, and the numbers need tuning in game.
   cloth looped from whole pieces, many at once (chained one-shots and running water); gear as a loop.
   The current loop uses only what follows each clip's attack, few pieces at once (**verify** by ear).
   Stopping adds one settle. Turn, stance and jump one-shots fade out the actor's last one.
+- **Volumes:** cloth and gear each have a volume per motion (walk, run, sprint, turn, crouch or stand,
+  jump, land, stop) instead of one for the feature. Turning plays while moving too; holding it back
+  there was heard as turns being silent on the move.
+- **Stopping and leaning:** leaning moves the actor enough to count as movement, so ending a lean
+  plays the stop rustle. This is wanted.
+- **Foot slide:** on stopping only after 0.4 s of movement that reached 150 units/s, with no lean in
+  the last 0.5 s (Uneducated Shooter rotates `COMInserted1st` in first person, as GunsAreHeavy reads
+  it) and no wall hit. No vanilla slide sound exists; it plays what is flagged `footSlide`
+  (**verify** the thresholds and the lean test).
 - **Crouched:** no cloth loop; a single up or down rustle per step. A loop, even a sparse one, was
   heard as too dense for slow movement.
 - **Stance:** crouch and lean play `Up` on rising or leaning out, `Down` on lowering or returning.

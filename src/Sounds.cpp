@@ -10,7 +10,8 @@ namespace Sounds
 		constexpr const char* kNames[] = { "ClothUp", "ClothDown", "GearMetal", "RustleLight",
 			"RustleHeavy", "LeavesAbove", "StickSnap", "HitConcreteWalk", "HitConcreteRun", "HitConcreteSprint",
 			"HitWoodWalk", "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy",
-			"ClothMove", "GearMove" };
+			"ClothMove", "GearMove",
+			"Pebbles", "FootSlide" };
 		static_assert(std::size(kNames) == kTotal);
 
 		std::array<RE::BGSSoundDescriptorForm*, kTotal> playerForms{};
@@ -20,17 +21,18 @@ namespace Sounds
 		constexpr std::uint32_t kFlags = 0x10;
 
 		// Sets up a handle ready to play.
-		bool Make(Sound a_sound, const RE::Actor& a_actor, float a_volume, RE::BSSoundHandle& a_handle)
+		bool Make(Sound a_sound, const RE::Actor& a_actor, float a_volume, RE::BSSoundHandle& a_handle,
+			const RE::NiPoint3* a_at = nullptr)
 		{
 			const auto index = std::to_underlying(a_sound);
 			const auto player = RE::PlayerCharacter::GetSingleton();
-			const bool own = &a_actor == static_cast<const RE::Actor*>(player);
+			const bool own = !a_at && &a_actor == static_cast<const RE::Actor*>(player);
 			const auto form = own ? playerForms[index] : npcForms[index];
 			const auto audio = RE::BSAudioManager::GetSingleton();
 			if (!form || !audio || !player) {
 				return false;
 			}
-			const auto position = a_actor.GetPosition();
+			const auto position = a_at ? *a_at : a_actor.GetPosition();
 			audio->GetSoundHandle(a_handle, form, own ? 0.0F : player->GetPosition().GetDistance(position), kFlags);
 			if (!a_handle.IsValid()) {
 				REX::WARN("No sound handle for {}", kNames[index]);
@@ -38,7 +40,7 @@ namespace Sounds
 			}
 			if (!own) {
 				a_handle.SetPosition(position);
-				if (const auto node = a_actor.Get3D()) {
+				if (const auto node = a_at ? nullptr : a_actor.Get3D()) {
 					a_handle.SetObjectToFollow(node);
 				}
 			}
@@ -66,10 +68,11 @@ namespace Sounds
 		a_handle.SetStaticAttenuation(static_cast<std::uint16_t>(-2000.0F * std::log10(volume)));
 	}
 
-	void Play(Sound a_sound, const RE::Actor& a_actor, float a_volume, float a_pitch, RE::BSSoundHandle* a_channel)
+	void Play(Sound a_sound, const RE::Actor& a_actor, float a_volume, float a_pitch, RE::BSSoundHandle* a_channel,
+		const RE::NiPoint3* a_at)
 	{
 		RE::BSSoundHandle handle;
-		if (a_volume * Settings::values.master <= 0.003F || !Make(a_sound, a_actor, a_volume, handle)) {
+		if (a_volume * Settings::values.master <= 0.003F || !Make(a_sound, a_actor, a_volume, handle, a_at)) {
 			return;
 		}
 		if (a_pitch != 1.0F) {

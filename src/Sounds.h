@@ -23,6 +23,8 @@ namespace Sounds
 		kHitMetalHeavy,
 		kClothMove,  // a loop while moving
 		kGearMove,   // a soft-edged rattle per step
+		kPebbles,
+		kFootSlide,
 		kTotal
 	};
 
@@ -31,8 +33,9 @@ namespace Sounds
 
 	// The player's own sounds are not positioned in the world; anyone else's follow them.
 	// a_volume is 0 to 1. A sound in a_channel is faded out and replaced, so the two don't stack.
+	// With a_at, it comes from that place for everyone, the player too.
 	void Play(Sound a_sound, const RE::Actor& a_actor, float a_volume, float a_pitch = 1.0F,
-		RE::BSSoundHandle* a_channel = nullptr);
+		RE::BSSoundHandle* a_channel = nullptr, const RE::NiPoint3* a_at = nullptr);
 
 	// A looping sound, faded in; change its volume and end it through the handle.
 	// A looping sound that eases towards a volume, starting and ending as needed. Now and then another

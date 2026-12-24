@@ -33,6 +33,9 @@ namespace Actors
 		float gearRefresh = 0.0F;
 		float metal = 0.0F;  // worn weight of metal armor
 		bool  clothUp = false;
+		float moveTime = 0.0F;   // since the last start
+		float topSpeed = 0.0F;   // recent, while moving
+		float sinceLean = 10.0F;
 		RE::BSSoundHandle clothSound, gearSound;  // the last one-shot of each, replaced by the next
 		Sounds::Loop      clothLoop;               // while moving
 
@@ -41,6 +44,7 @@ namespace Actors
 		Sounds::Loop               rustle;
 		float                      snapCooldown = 0.0F;
 		float                      hitCooldown = 0.0F;
+		float                      leavesCooldown = 0.0F;
 
 		// How long the actor has been all but still. Wall and trunk hits wait for kStopTime of it, as
 		// physics steps can leave single frames without movement.
@@ -69,6 +73,9 @@ namespace Actors
 	{
 		return IsPlayer(a_actor) ? a_volume : a_volume * NpcVolume();
 	}
+
+	// What is left of plant and pebble sounds: less when the player walks slowly, none if also crouched.
+	float SlowFactor(RE::Actor& a_actor, const State& a_state);
 
 	// Called once per frame from the player's update.
 	void Update(float a_delta);

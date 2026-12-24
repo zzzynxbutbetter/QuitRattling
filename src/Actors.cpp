@@ -9,6 +9,17 @@ namespace Actors
 {
 	float NpcVolume() { return Settings::values.npc; }
 
+	float SlowFactor(RE::Actor& a_actor, const State& a_state)
+	{
+		// MAIM Speed sets the player's SpeedMult: 50 at its step 5, its fastest walk; 60 is a jog.
+		constexpr float kWalk = 55.0F;
+		const auto      values = RE::ActorValue::GetSingleton();
+		if (!IsPlayer(a_actor) || !values || !values->speedMult || a_actor.GetActorValue(*values->speedMult) > kWalk) {
+			return 1.0F;
+		}
+		return a_state.sneaking ? 0.0F : Settings::values.slowVolume;
+	}
+
 	namespace
 	{
 		std::unordered_map<std::uint32_t, State> states;

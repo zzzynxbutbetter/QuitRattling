@@ -16,6 +16,7 @@ namespace Foliage
 			bool  trunk = false;
 			bool  overhead = false;
 			bool  snap = false;
+			bool  pebbles = false;
 			bool  box = false;
 			float radius = 0, trunkRadius = 0, height = 0;
 			float boxX = 0, boxY = 0, length = 0, width = 0, angle = 0;
@@ -170,6 +171,14 @@ namespace Foliage
 			return std::clamp(size, kSmallest, 1.0F);
 		}
 
+		// Up in the branches, but not so high that it fades out with distance.
+		RE::NiPoint3 Crown(const Plant& a_plant)
+		{
+			auto position = a_plant.position;
+			position.z += std::clamp(a_plant.mesh->height * a_plant.scale * 0.75F, 150.0F, 350.0F);
+			return position;
+		}
+
 		void Play(RE::Actor& a_actor, Sound a_sound, float a_volume)
 		{
 			Sounds::Play(a_sound, a_actor, Actors::Scale(a_actor, a_volume));
@@ -202,6 +211,7 @@ namespace Foliage
 			mesh.trunk = number(2) > 0;
 			mesh.overhead = number(3) > 0;
 			mesh.snap = number(4) > 0;
+			mesh.pebbles = fields.size() > 14 && number(14) > 0;
 			mesh.box = fields[5] == "box";
 			mesh.radius = number(6);
 			mesh.trunkRadius = number(7);
@@ -216,7 +226,7 @@ namespace Foliage
 		return meshes.size();
 	}
 
-	std::optional<bool> TrunkAhead(const Actors::State& a_state)
+	std::optional<Trunk> TrunkAhead(const Actors::State& a_state)
 	{
 		for (const auto& plant : plants) {
 			const auto& mesh = *plant.mesh;
@@ -233,16 +243,17 @@ namespace Foliage
 			const auto distance = std::hypot(dx, dy);
 			if (distance < mesh.trunkRadius * plant.scale + kActorRadius + 10.0F && distance > 0.0F &&
 				-(dx * a_state.direction.x + dy * a_state.direction.y) / distance > 0.4F) {
-				return mesh.overhead;
+				return Trunk{ mesh.overhead, Crown(plant) };
 			}
 		}
 		return std::nullopt;
 	}
 
-	void ShakeLeaves(RE::Actor& a_actor, float a_volume)
+	void ShakeLeaves(RE::Actor& a_actor, const RE::NiPoint3& a_crown, float a_volume)
 	{
 		if (Settings::values.leavesOn) {
-			Play(a_actor, Sound::kLeavesAbove, a_volume * Settings::values.leaves);
+			Sounds::Play(Sound::kLeavesAbove, a_actor, Actors::Scale(a_actor, a_volume * Settings::values.leaves), 1.0F,
+				nullptr, &a_crown);
 		}
 	}
 
@@ -265,6 +276,8 @@ namespace Foliage
 		}
 		a_state.snapCooldown -= delta;
 		a_state.hitCooldown -= delta;
+		a_state.leavesCooldown -= delta;
+		const auto slow = Actors::SlowFactor(a_actor, a_state);
 
 		std::vector<std::uint32_t> touching;
 		const Plant*               deepest = nullptr;
@@ -279,7 +292,7 @@ namespace Foliage
 				continue;
 			}
 
-			if (!mesh.rustles && !mesh.snap && !(mesh.overhead && !mesh.trunk)) {
+			if (!mesh.rustles && !mesh.snap && !mesh.pebbles && !(mesh.overhead && !mesh.trunk)) {
 				continue;
 			}
 			const auto inside = Depth(plant, dx, dy);
@@ -295,10 +308,16 @@ namespace Foliage
 			}
 			if (isNew && mesh.snap && Settings::values.snapOn && a_state.speed > 40.0F && a_state.snapCooldown <= 0.0F) {
 				a_state.snapCooldown = 1.0F;
-				Play(a_actor, Sound::kStickSnap, (a_state.sneaking ? 0.6F : 1.0F) * Settings::values.snap);
+				Play(a_actor, Sound::kStickSnap,
+					(a_state.sneaking ? 0.6F : 1.0F) * slow * Settings::values.snap);
 			}
-			if (isNew && mesh.overhead && !mesh.trunk && a_state.speed > 60.0F) {
-				ShakeLeaves(a_actor, 0.5F);
+			if (isNew && mesh.pebbles && Settings::values.pebbleOn && a_state.speed > 40.0F && a_state.snapCooldown <= 0.0F) {
+				a_state.snapCooldown = 0.5F;
+				Play(a_actor, Sound::kPebbles, (a_state.sneaking ? 0.6F : 1.0F) * slow * Settings::values.pebble);
+			}
+			if (isNew && mesh.overhead && !mesh.trunk && a_state.speed > 60.0F && a_state.leavesCooldown <= 0.0F) {
+				a_state.leavesCooldown = 2.0F;
+				ShakeLeaves(a_actor, Crown(plant), 0.7F);
 			}
 		}
 		a_state.touching = std::move(touching);
@@ -309,7 +328,7 @@ namespace Foliage
 			// Silent at the rim, full from halfway in.
 			const auto edge = std::min(depth * 2.0F, 1.0F);
 			volume = std::clamp(a_state.speed / 400.0F, a_state.sneaking ? 0.5F : 0.3F, 1.0F) * edge * edge *
-			         (3.0F - 2.0F * edge) * SizeVolume(*deepest) * (a_state.sneaking ? 0.8F : 1.0F);
+			         (3.0F - 2.0F * edge) * SizeVolume(*deepest) * (a_state.sneaking ? 0.8F : 1.0F) * slow;
 			volume = Actors::Scale(a_actor, volume * Settings::values.foliage);
 		}
 		// Quick to die away, so that leaving a plant is heard to end.
