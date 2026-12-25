@@ -5,8 +5,8 @@ hard to balance. The notes below on detection apply only if it is kept.
 
 Most NPC sounds are heard as vanilla NPC footsteps are, full to 150 units and silent at 1500
 (`SOMMono01500`). Bush rustle and stick snaps are meant for play (fighting, stealth, hunting), so
-theirs use `SOMMono03000`, full to 600 and silent at 3000, and one volume, `npcPlants`, in place of
-the player's `foliage` and `snap` and of `npc`. `npcDistance` (3000) limits which actors are tracked.
+theirs use the plugin's own output model, full to 300 and silent at 2000, and one volume, `npcPlants`, in place of
+the player's `foliage` and `snap` and of `npc`. `npcDistance` (2000) limits which actors are tracked.
 
 - Every sound is positional and follows its actor.
 - Sounds NPCs can act on raise `AIProcess::SetActorsDetectionEvent`, with the level scaled by

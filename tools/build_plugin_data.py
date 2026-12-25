@@ -31,7 +31,9 @@ FIRST_ID = 0x800
 NPC_OFFSET = 0x40  # an NPC descriptor's ID is the player's plus this
 # Output models (Fallout4.esm) for positional sounds that must carry further than the template's
 # 150 to 1500 units. SOMMono03000: full to 600, gone at 3000.
-FAR_OUTPUT = 0x000ABEF3  # for LEAF_TAKES, and for others' FAR_NPC sounds
+FAR_OUTPUT = 0x000ABEF3  # for LEAF_TAKES
+# Others' FAR_NPC sounds get their own output model, a copy of the footsteps' with these distances.
+NEAR_TEMPLATE, NEAR_DISTANCES, NEAR_ID = "SOMMono01500", (300, 2000), 0x880
 FAR_NPC = ("RustleLight", "RustleHeavy", "StickSnap")  # what gives an NPC or animal away
 
 RATE = 44100
@@ -480,10 +482,25 @@ def template_fields(data_dir):
         edid = zstring(dict(fields).get(b"EDID", b""))
         if edid in (PLAYER_TEMPLATE, NPC_TEMPLATE):
             found[edid] = [(k, v) for k, v in fields if k not in (b"EDID", b"ANAM", b"LNAM", b"BNAM")]
-    return found[PLAYER_TEMPLATE], found[NPC_TEMPLATE]
+    for _, _, body in records(data_dir / "Fallout4.esm", {b"SOPM"}):
+        fields = list(subrecords(body))
+        if zstring(dict(fields)[b"EDID"]) == NEAR_TEMPLATE:
+            output = [(k, v) for k, v in fields if k != b"EDID"]
+    return found[PLAYER_TEMPLATE], found[NPC_TEMPLATE], output
+
+
+def output_model(fields):
+    body = subrecord(b"EDID", b"QR_NPCPlantsOutput\0")
+    for kind, value in fields:
+        if kind == b"ATTN":  # two floats in, the full-volume and silent distances
+            value = value[:8] + struct.pack("<ff", *NEAR_DISTANCES) + value[16:]
+        body += subrecord(kind, value)
+    content = record(b"SOPM", 0x01000000 | NEAR_ID, body)
+    return b"GRUP" + struct.pack("<I4sIII", 24 + len(content), b"SOPM", 0, 0, 0) + content
 
 
 def plugin(made, templates):
+    *templates, output = templates
     sounds = []
     for offset, suffix, template in zip((0, NPC_OFFSET), ("", "_NPC"), templates):
         for index, name in enumerate(SOUNDS):
@@ -493,8 +510,10 @@ def plugin(made, templates):
             paths = b"".join(subrecord(b"ANAM", f"data\\Sound\\FX\\QuitRattling\\{f}".encode() + b"\0")
                              for f in made[name])
             for kind, value in template:
-                if kind == b"ONAM" and name in (*LEAF_TAKES, *FAR_NPC) and offset == NPC_OFFSET:
+                if kind == b"ONAM" and offset == NPC_OFFSET and name in LEAF_TAKES:
                     value = struct.pack("<I", FAR_OUTPUT)
+                elif kind == b"ONAM" and offset == NPC_OFFSET and name in FAR_NPC:
+                    value = struct.pack("<I", 0x01000000 | NEAR_ID)
                 body += subrecord(kind, value)
                 if kind == b"GNAM":  # vanilla order: CNAM, GNAM, then the files
                     body += paths
@@ -505,10 +524,10 @@ def plugin(made, templates):
             sounds.append(record(b"SNDR", 0x01000000 | (FIRST_ID + offset + index), body))
     content = b"".join(sounds)
     group = b"GRUP" + struct.pack("<I4sIII", 24 + len(content), b"SNDR", 0, 0, 0) + content
-    header = (subrecord(b"HEDR", struct.pack("<fII", 0.95, len(sounds) + 1, FIRST_ID + 2 * NPC_OFFSET))
+    header = (subrecord(b"HEDR", struct.pack("<fII", 0.95, len(sounds) + 3, FIRST_ID + 2 * NPC_OFFSET))
               + subrecord(b"CNAM", b"zzzynxbutbetter\0")
               + subrecord(b"MAST", b"Fallout4.esm\0") + subrecord(b"DATA", bytes(8)))
-    return record(b"TES4", 0, header, flags=0x200) + group  # 0x200: light plugin
+    return record(b"TES4", 0, header, flags=0x200) + output_model(output) + group  # 0x200: light plugin
 
 
 # Mesh flags for debris, in the order the plugin reads the columns.

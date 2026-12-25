@@ -61,7 +61,7 @@ namespace Foliage
 		RE::NiPoint3                          scanned;
 		float                                 scanAge = 1000.0F;
 
-		constexpr float kScanRadius = 4000.0F;  // covers the NPC distance plus the largest mesh
+		constexpr float kScanRadius = 2800.0F;  // covers the NPC distance plus the largest mesh
 		constexpr float kActorRadius = 24.0F;
 
 		// cattails01: a plant this size or larger rustles at full volume.
