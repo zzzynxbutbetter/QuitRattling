@@ -68,7 +68,7 @@ SPRINT_SLIDE_SECONDS = 0.75
 SLIDE_SHELF = -2  # dB above about 3.5 kHz
 SLIDE_TOP = 11000  # Hz; the sources have little above this but codec noise
 SLIDES = {
-    "SlideConcrete": {"grit": 2.0, "seconds": SLIDE_SECONDS, "bands": [9, 15, 18, 18, 15, 10, 11, 4],
+    "SlideConcrete": {"grit": 0.8, "seconds": SLIDE_SECONDS, "bands": [10, 18, 23, 24, 15, 6, 3, 1],
                       "shape": [.11, .57, .61, .49, .39, .26, .21, .13, .08],
                       "layers": [("npc\\deathclaw\\ambush\\npc_deathclaw_ambush_wall_slide_01", 1.0),
                                  ("drs\\drs_warehouse_slide_open_01", 0.5), (SWEEP + "a_01", 0.4)]},
@@ -85,7 +85,7 @@ SLIDES = {
                   "shape": [.12, .81, .76, .54, .39, .33, .24, .16, .08],
                   "layers": [("npc\\mirelurkhunter\\npc_mirelurkhunter_digin_01", 1.0),
                              ("phy\\generic\\phy_generic_dirt_medium_h_01", 0.5), (SWEEP + "a_02", 0.5)]},
-    "SlideGravel": {"grit": 2.5, "seconds": SLIDE_SECONDS, "bands": [30, 9, 9, 9, 12, 14, 10, 6],
+    "SlideGravel": {"grit": 4.0, "flatten": 0.4, "seconds": SLIDE_SECONDS, "bands": [7, 7, 9, 14, 22, 23, 13, 5],
                     "shape": [.14, .71, .6, .56, .58, .53, .47, .24, .08],
                     "layers": [(ROCKFALL + "01", 1.0), (ROCKFALL + "02", 0.7),
                                ("npc\\deathclaw\\ambush\\npc_deathclaw_ambush_wall_slide_01", 0.3)]},
@@ -364,7 +364,7 @@ def slide(layers, recipe, seed, creak=None):
     out = np.fft.irfft(spectrum, size)
 
     # Swell: take out most of the sources' own rise and fall, keeping their grit, and follow the shape.
-    out /= np.maximum(envelope(out, 0.08), 1e-9) ** 0.7
+    out /= np.maximum(envelope(out, 0.08), 1e-9) ** recipe.get("flatten", 0.7)
     out *= np.interp(np.linspace(0, 1, size), np.linspace(0, 1, len(recipe["shape"])), recipe["shape"])
     # Grit: many tiny random ticks, too close together to count as steps.
     ticks = np.zeros(size)
