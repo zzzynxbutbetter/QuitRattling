@@ -36,7 +36,8 @@ reading of it is from memory, not measured, and the numbers need tuning in game.
   footsteps sounded like steps and alike on every surface. `build_plugin_data.py` mixes continuous
   stretches per surface (broom sweep, sliding doors, cave rockfall and debris, a deathclaw's wall
   slide), adds fine random ticks for grit on the loose surfaces, and shapes tone and swell to Bodycam's running slides on the same surface: wood and
-  metal hit and die fast, concrete and gravel hold. A run's lasts 0.5 s and a sprint's 0.75 s (the game's sprint state, held 0.35 s):
+  metal hit and die fast, concrete and gravel hold. Dirt takes only 0.55–1.65 s of the mirelurk hunter's digging, whose start and end tick like the
+  creature's legs. A run's lasts 0.5 s and a sprint's 0.75 s (the game's sprint state, held 0.35 s):
   one length of 0.6 s was too long for a MAIM 9 run and too short for a sprint. Wood has a floor creak under its
   tail. Tone and level are matched to the mod's other sounds, not to Bodycam: the highs are turned
   down and cut above 11 kHz. Copying the top octave up from below, tried for clarity, rang on wood.

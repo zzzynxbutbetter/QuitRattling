@@ -80,7 +80,8 @@ SLIDES = {
                    "shape": [.69, .67, .4, .27, .25, .21, .19, .12, .06],
                    "layers": [(SWEEP + "a_01", 1.0), ("drs\\drs_metal_jail_slide_open_01", 0.3),
                               ("phy\\generic\\phy_generic_metal_small_h_01", 0.1)]},
-    "SlideDirt": {"shelf": -6, "grit": 1.0, "seconds": SLIDE_SECONDS, "bands": [12, 5, 6, 17, 11, 8, 20, 22],
+    "SlideDirt": {"shelf": -6, "window": (0.55, 1.65),  # seconds of the first layer to use: its ends tick and flutter
+                  "grit": 1.0, "seconds": SLIDE_SECONDS, "bands": [12, 5, 6, 17, 11, 8, 20, 22],
                   "shape": [.12, .81, .76, .54, .39, .33, .24, .16, .08],
                   "layers": [("npc\\mirelurkhunter\\npc_mirelurkhunter_digin_01", 1.0),
                              ("phy\\generic\\phy_generic_dirt_medium_h_01", 0.5), (SWEEP + "a_02", 0.5)]},
@@ -328,8 +329,11 @@ def slide(layers, recipe, seed, creak=None):
     random = np.random.default_rng(seed)
     size = int(RATE * recipe["seconds"])
     out = np.zeros(size)
-    for clip, level in layers:
-        clip = resample(trim_start(clip), random.uniform(0.8, 1.0))
+    for index, (clip, level) in enumerate(layers):
+        clip = trim_start(clip)
+        if index == 0 and "window" in recipe:
+            clip = clip[slice(*(int(RATE * at) for at in recipe["window"]))]
+        clip = resample(clip, random.uniform(0.8, 1.0))
         fade = min(RATE // 10, len(clip) // 3)
         rise = np.sin(np.linspace(0, np.pi / 2, fade))
         once = clip
