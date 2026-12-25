@@ -75,9 +75,9 @@
   into their parts.
 - **Precombines:** the mod only reads references and its plugin holds only sound descriptors, so it
   can't break precombines or previs. About 96% of listed rustling plants in `Fallout4.esm` (83,990 of
-  87,154 placements) are merged into precombined meshes. Rustle is heard in play, which suggests
-  merged plants are still among a cell's references (**verify**: match the form ID in an "Into plant"
-  debug line against the cells' `XCRI` lists).
+  87,154 placements) are merged into precombined meshes, and they are still among a cell's
+  references: five plants walked into on 1.10.163 (with PRP installed) were all in their cell's `XCRI`
+  list.
 
 ## The vanilla bush test sounds
 
