@@ -449,7 +449,7 @@ def squeak_slide(scuffs, thud, chirps, seconds, seed):
     scuff = high_pass(trim_start(scuffs[seed % len(scuffs)]), 150)[:size]
     scuff = np.pad(scuff, (0, size - len(scuff)))
     scuff = scuff / np.maximum(envelope(scuff, 0.05), 1e-9) ** 0.6
-    scuff *= np.exp(-np.arange(size) / (RATE * seconds * 0.35))
+    scuff *= np.exp(-np.arange(size) / (RATE * 0.035))  # gone quickly, or it sounds like cloth
     spectrum = np.fft.rfft(scuff)
     frequency = np.fft.rfftfreq(size, 1 / RATE)
     scuff = np.fft.irfft(spectrum / np.sqrt(1 + (frequency / 11000) ** 4), size)
