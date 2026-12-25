@@ -62,7 +62,7 @@ CREAK_PIECES = 3  # from each file, at most
 SLIDE_BANDS = [0, 150, 300, 600, 1200, 2400, 4800, 9600, 22050]
 SWEEP = "npc\\human\\sweep\\npc_human_sweep_"
 ROCKFALL = "amb\\interiors\\cave\\amb_int_cave_debris_rockfall_"
-SLIDE_SECONDS = 0.5  # running
+SLIDE_SECONDS = 0.3  # running
 SPRINT_SLIDE_SECONDS = 0.75
 # Tone: kept no brighter than the mod's other sounds, so the highs are turned down.
 SLIDE_SHELF = -2  # dB above about 3.5 kHz
@@ -373,7 +373,7 @@ def slide(layers, recipe, seed, creak=None):
     out *= 1 + recipe["grit"] * np.convolve(ticks, decay)[:size]
     rise, fall = int(RATE * 0.012), int(RATE * 0.08)
     if creak is not None:  # added after the shaping, which would bring it up to the slide's level
-        start = int(RATE * 0.1)  # after the first hit, which would hide it
+        start = int(RATE * min(0.1, 0.2 * recipe["seconds"]))  # after the first hit, which would hide it
         piece = creak[:size - start] * np.sqrt(np.mean(out ** 2) / np.mean(creak[:size - start] ** 2))
         out[start:start + len(piece)] += recipe["creak"][1] * piece
         out[-fall:] *= np.linspace(1, 0, fall)
