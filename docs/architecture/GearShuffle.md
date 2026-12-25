@@ -92,6 +92,8 @@ A false squeak is worse than a missed one, so all of these must hold:
 A ticked cell covers every qualifying surface in it. Flagging single floor pieces was set aside:
 static pieces are merged into precombines, and telling which is underfoot is unproven.
 
-The sound is a dull scuff from the sweep foley with a low thud and, over it, the chirp cut out of the
-minigun mount's squeak, modelled on Bodycam's clean-concrete slide. **Not yet judged by ear.**
-
+The sound is a scuff from the sweep foley with a low thud and, over it, a squeak from the bathroom
+mirror being wiped, pitched up to 3.3 kHz (`rubberband`, so ffmpeg needs librubberband), in a small
+hard room. It is modelled on Bodycam's clean-concrete slide, whose tone balance it roughly matches.
+The minigun mount and lock cylinder squeaks were tried and passed over. **Pitch not yet chosen by
+ear.**

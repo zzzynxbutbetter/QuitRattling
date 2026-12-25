@@ -93,10 +93,14 @@ SLIDES = {
 SLIDES.update({"Sprint" + name: {**recipe, "seconds": SPRINT_SLIDE_SECONDS} for name, recipe in list(SLIDES.items())})
 SLIDE_VARIANTS = 6
 SLIDE_LEVEL = -26  # dB RMS
-# The squeak of a sole on a clean floor: a short scuff with the chirp of the minigun's mount over it.
+# The squeak of a sole on a clean floor: a short scuff with the bathroom mirror being wiped, far higher.
 SQUEAK_SCUFFS = [SWEEP + "a_01", SWEEP + "a_02"]
 SQUEAK_THUD = "phy\\generic\\phy_generic_dirt_medium_h_01"  # only its low end: the weight behind the foot
-SQUEAK_SOURCE = "wpn\\minigun\\mount\\wpn_minigun_mount_squeak_"
+SQUEAK_SOURCE = "amb\\interiors\\chargenplayerhouse\\amb_int_chargenplayerhousebathroom_mirrorwipe_01"
+# The squeaks within it: start and length in seconds, and the pitch each has there.
+WIPE_SQUEAKS = [(0.93, 0.23, 538), (0.41, 0.17, 602), (1.47, 0.21, 344), (0.67, 0.12, 430)]
+SQUEAK_PITCH = 3300  # Hz, what they are brought to
+ROOM_MIX = -8  # dB, the room's level against the dry squeak
 CANOPY_LEVEL = -28  # dB RMS over the first second
 # Baked-in space around it: when the first and last returns come back, how many there are and their
 # level against the dry sound.
@@ -177,7 +181,7 @@ def walk_fallbacks(out, archives):
         found = sorted(n for n in archives.files if n.startswith("sound\\fx\\" + path))
         if not found:
             raise SystemExit(f"the squeak slide: nothing matches {path}")
-        squeaks += found if path == SQUEAK_SOURCE else found[:1]
+        squeaks += found[:1]
     out["SlideSmooth"] = out["SprintSlideSmooth"] = squeaks
     out["ClothMove"] = out["ClothUp"] + [f for f in out["ClothDown"] if f not in out["ClothUp"]]
     out["GearMove"] = out["GearMetal"]
@@ -395,32 +399,49 @@ def slide(layers, recipe, seed, creak=None):
     return limit(out * 10 ** (SLIDE_LEVEL / 20) / np.sqrt(np.mean(out ** 2)), 0)
 
 
-def chirp(clip):
-    """Just the tone out of a squeaking recording: the stretch where one stands out, without the
-    clank around it."""
-    size, step = 1024, 256
-    low, high = (int(hz * size / RATE) for hz in (2400, 4800))
-    frames = range(0, len(clip) - size, step)
-    spectra = [np.abs(np.fft.rfft(clip[i:i + size] * np.hanning(size))) for i in frames]
-    peaks = np.array([s[low:high].max() for s in spectra])
-    tonal = peaks > 0.25 * peaks.max()
-    first = last = int(peaks.argmax())
-    while first > 0 and tonal[first - 1]:
-        first -= 1
-    while last < len(tonal) - 1 and tonal[last + 1]:
-        last += 1
-    piece = clip[first * step:last * step + size]
-    spectrum = np.fft.rfft(piece)
-    frequency = np.fft.rfftfreq(len(piece), 1 / RATE)
-    keep = 1.0 * ((frequency > 2400) & (frequency < 4800)) + 0.5 * ((frequency > 5200) & (frequency < 8000))
-    piece = np.fft.irfft(spectrum * keep, len(piece))
-    rise, fall = min(RATE // 200, len(piece) // 4), len(piece) // 3
-    piece[:rise] *= np.linspace(0, 1, rise)
-    piece[-fall:] *= np.cos(np.linspace(0, np.pi / 2, fall)) ** 2
-    return piece / np.abs(piece).max()
+def shift(samples, ratio):
+    """Higher by `ratio` in pitch and no shorter."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-f", "f64le", "-ar", str(RATE), "-ac", "1", "-i", "-",
+                          "-af", f"rubberband=pitch={ratio}", "-f", "f64le", "-"],
+                         input=samples.tobytes(), check=True, capture_output=True).stdout
+    return np.frombuffer(raw, np.float64).copy()
 
 
-def squeak_slide(scuffs, thud, chirps, seconds, seed, pitch=1.15, tone=1.0):
+def wipe_squeaks(clip, pitch=SQUEAK_PITCH):
+    pieces = []
+    for at, seconds, was in WIPE_SQUEAKS:
+        piece = shift(clip[int(at * RATE):int((at + seconds) * RATE)], pitch / was)
+        spectrum = np.fft.rfft(piece)
+        frequency = np.fft.rfftfreq(len(piece), 1 / RATE)
+        keep = 1.0 * ((frequency > 0.75 * pitch) & (frequency < 1.4 * pitch))  # the squeak
+        keep += 0.9 * ((frequency > 1.6 * pitch) & (frequency < 3.5 * pitch))  # and its overtones
+        piece = np.fft.irfft(spectrum * keep, len(piece))
+        rise, fall = min(RATE // 100, len(piece) // 4), len(piece) // 3
+        piece[:rise] *= np.linspace(0, 1, rise)
+        piece[-fall:] *= np.cos(np.linspace(0, np.pi / 2, fall)) ** 2
+        pieces.append(piece / np.abs(piece).max())
+    return pieces
+
+
+def room(dry, random):
+    """A hard-walled room around it: dense early returns that are gone within half a second."""
+    time = np.arange(int(RATE * 0.4)) / RATE
+    impulse = random.standard_normal(len(time)) * np.exp(-time / 0.065)
+    impulse[time < 0.008] = 0
+    for at, level in ((0.011, 6.0), (0.017, 4.5), (0.029, 3.5)):
+        impulse[int(at * RATE)] += level
+    frequency = np.fft.rfftfreq(len(impulse), 1 / RATE)
+    impulse = np.fft.irfft(np.fft.rfft(impulse) / np.sqrt(1 + (frequency / 7000) ** 2), len(impulse))
+    size = len(dry) + len(impulse)
+    wet = np.fft.irfft(np.fft.rfft(dry, size) * np.fft.rfft(impulse, size), size)
+    wet *= 10 ** (ROOM_MIX / 20) * np.linalg.norm(dry) / np.linalg.norm(wet)
+    wet[:len(dry)] += dry
+    fade = int(RATE * 0.15)
+    wet[-fade:] *= np.cos(np.linspace(0, np.pi / 2, fade)) ** 2
+    return wet
+
+
+def squeak_slide(scuffs, thud, chirps, seconds, seed):
     """A sole catching on a polished floor: the scuff dies away fast, with one chirp early in it and,
     in a longer slide, more of them as it goes."""
     random = np.random.default_rng(seed)
@@ -431,7 +452,9 @@ def squeak_slide(scuffs, thud, chirps, seconds, seed, pitch=1.15, tone=1.0):
     scuff *= np.exp(-np.arange(size) / (RATE * seconds * 0.35))
     spectrum = np.fft.rfft(scuff)
     frequency = np.fft.rfftfreq(size, 1 / RATE)
-    scuff = np.fft.irfft(spectrum / np.sqrt(1 + (frequency / 3500) ** 4), size)  # dull, or it hides the chirp
+    scuff = np.fft.irfft(spectrum / np.sqrt(1 + (frequency / 11000) ** 4), size)
+    spectrum = np.fft.rfft(scuff)  # its top lifted, as the sweep has little of it
+    scuff = np.fft.irfft(spectrum * (1 + 2.0 / (1 + (5000 / np.maximum(frequency, 1)) ** 4)), size)
     out = scuff / np.sqrt(np.mean(scuff ** 2))
     low = trim_start(thud)[:size]
     low = np.pad(low, (0, size - len(low)))
@@ -440,17 +463,18 @@ def squeak_slide(scuffs, thud, chirps, seconds, seed, pitch=1.15, tone=1.0):
     out += 0.8 * low / np.sqrt(np.mean(low ** 2))
     at, level = 0.03, 1.0
     for i in range(1 + int(seconds / 0.3)):
-        piece = resample(chirps[(seed * 3 + i) % len(chirps)], pitch * random.uniform(0.95, 1.08))
+        piece = resample(chirps[(seed + i) % len(chirps)], random.uniform(0.93, 1.08))
         start = int(at * RATE)
         ring = np.exp(-np.arange(int(RATE * 0.12)) / (RATE * 0.025))
         tail = np.sin(2 * np.pi * np.argmax(np.abs(np.fft.rfft(piece))) * RATE / len(piece) * np.arange(len(ring)) / RATE)
         piece = np.concatenate((piece, 0.25 * ring * tail))[:size - start]  # the floor rings on a moment
-        out[start:start + len(piece)] += 8.0 * tone * level * piece
+        out[start:start + len(piece)] += 5.5 * level * piece
         at, level = at + random.uniform(0.14, 0.24), level * 0.6
     rise, fall = int(RATE * 0.006), int(RATE * 0.06)
     out[:rise] *= np.linspace(0, 1, rise)
     out[-fall:] *= np.cos(np.linspace(0, np.pi / 2, fall)) ** 2
-    return limit(out * 10 ** (SLIDE_LEVEL / 20) / np.sqrt(np.mean(out ** 2)), 0)
+    level = 10 ** (SLIDE_LEVEL / 20) / np.sqrt(np.mean(out ** 2))  # before the room's tail thins the average
+    return limit(room(out, random) * level, 0)
 
 
 def canopy(clips, seed):
@@ -521,7 +545,7 @@ def make_audio(out, archives, folder):
             made[name] = [piece for c in clips for piece in creaks(c)]
         elif name.endswith("SlideSmooth"):
             count = len(SQUEAK_SCUFFS) + 1  # and the thud
-            chirps = [chirp(c) for c in clips[count:]]
+            chirps = wipe_squeaks(clips[count])
             seconds = SPRINT_SLIDE_SECONDS if name.startswith("Sprint") else SLIDE_SECONDS
             made[name] = [squeak_slide(clips[:count - 1], clips[count - 1], chirps, seconds, seed) for seed in range(SLIDE_VARIANTS)]
         elif name in SLIDES:
