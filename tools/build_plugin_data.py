@@ -62,7 +62,8 @@ CREAK_PIECES = 3  # from each file, at most
 SLIDE_BANDS = [0, 150, 300, 600, 1200, 2400, 4800, 9600, 22050]
 SWEEP = "npc\\human\\sweep\\npc_human_sweep_"
 ROCKFALL = "amb\\interiors\\cave\\amb_int_cave_debris_rockfall_"
-SLIDE_SECONDS = 0.6
+SLIDE_SECONDS = 0.5  # running
+SPRINT_SLIDE_SECONDS = 0.75
 # Tone: kept no brighter than the mod's other sounds, so the highs are turned down.
 SLIDE_SHELF = -2  # dB above about 3.5 kHz
 SLIDE_TOP = 11000  # Hz; the sources have little above this but codec noise
@@ -88,6 +89,7 @@ SLIDES = {
                     "layers": [(ROCKFALL + "01", 1.0), (ROCKFALL + "02", 0.7),
                                ("npc\\deathclaw\\ambush\\npc_deathclaw_ambush_wall_slide_01", 0.3)]},
 }
+SLIDES.update({"Sprint" + name: {**recipe, "seconds": SPRINT_SLIDE_SECONDS} for name, recipe in list(SLIDES.items())})
 SLIDE_VARIANTS = 6
 SLIDE_LEVEL = -26  # dB RMS
 CANOPY_LEVEL = -28  # dB RMS over the first second
@@ -104,6 +106,7 @@ SOUNDS = ["ClothUp", "ClothDown", "GearMetal", "RustleLight", "RustleHeavy",
           "StickSnap", "HitConcreteWalk", "HitConcreteRun", "HitConcreteSprint", "HitWoodWalk",
           "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy", "ClothMove", "GearMove",
           "Pebbles", "SlideConcrete", "SlideWood", "SlideMetal", "SlideDirt", "SlideGravel",
+          "SprintSlideConcrete", "SprintSlideWood", "SprintSlideMetal", "SprintSlideDirt", "SprintSlideGravel",
           "WoodDebris", "MetalDebris", "GlassDebris", "Trash", "Meat", "WoodCreak"]
 # The game picks among a descriptor's files by itself, so each take of the leaves overhead has its
 # own, for the plugin to choose from.
@@ -327,6 +330,11 @@ def slide(layers, recipe, seed, creak=None):
     out = np.zeros(size)
     for clip, level in layers:
         clip = resample(trim_start(clip), random.uniform(0.8, 1.0))
+        fade = min(RATE // 10, len(clip) // 3)
+        rise = np.sin(np.linspace(0, np.pi / 2, fade))
+        once = clip
+        while len(clip) < size:  # a short source goes round again, crossfaded
+            clip = np.concatenate((clip[:-fade], clip[-fade:] * rise[::-1] + once[:fade] * rise, once[fade:]))
         if len(clip) > size:  # a long source: any stretch with something going on
             starts = np.arange(0, len(clip) - size, RATE // 10)
             energy = np.array([np.sum(clip[s:s + size] ** 2) for s in starts])

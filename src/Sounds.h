@@ -28,6 +28,11 @@ namespace Sounds
 		kSlideMetal,
 		kSlideDirt,
 		kSlideGravel,
+		kSprintSlideConcrete,  // longer ones, in the same order of ground
+		kSprintSlideWood,
+		kSprintSlideMetal,
+		kSprintSlideDirt,
+		kSprintSlideGravel,
 		kWoodDebris,
 		kMetalDebris,
 		kGlassDebris,

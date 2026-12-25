@@ -153,6 +153,10 @@ namespace GearShuffle
 			a_state.inputMomentum.x += (input.x - a_state.inputMomentum.x) * follow;
 			a_state.inputMomentum.y += (input.y - a_state.inputMomentum.y) * follow;
 
+			// Held a moment: letting go of the keys ends the sprint before the slide is judged.
+			const bool sprinting = static_cast<const RE::IMovementState&>(a_actor).DoGetSprinting();
+			a_state.sprintAge = sprinting ? 0.0F : a_state.sprintAge + delta;
+
 			a_state.slideCooldown -= delta;
 			if (!(stop || turn) || !Settings::values.slideOn || a_state.inAir || before < kSlideSpeed ||
 				a_state.moveTime < kSlideTime || a_state.slideCooldown > 0.0F || a_state.sinceLean < 0.5F ||
@@ -164,9 +168,12 @@ namespace GearShuffle
 				return;
 			}
 			a_state.slideCooldown = 0.8F;
-			constexpr Sound kSlides[] = { Sound::kSlideConcrete, Sound::kSlideWood, Sound::kSlideMetal, Sound::kSlideDirt,
-				Sound::kSlideGravel };
-			Sounds::Play(kSlides[std::to_underlying(*ground)], a_actor,
+			const bool sprinted = a_state.sprintAge < 0.35F;
+			const auto first = sprinted ? Sound::kSprintSlideConcrete : Sound::kSlideConcrete;
+			if (Settings::values.debug) {
+				REX::INFO("{} slide at {:.0f} units/s", sprinted ? "Sprint" : "Run", before);
+			}
+			Sounds::Play(static_cast<Sound>(std::to_underlying(first) + std::to_underlying(*ground)), a_actor,
 				Actors::Scale(a_actor, std::clamp(before / 450.0F, 0.4F, 1.0F) * Settings::values.slide),
 				Random(0.92F, 1.08F));
 		}
