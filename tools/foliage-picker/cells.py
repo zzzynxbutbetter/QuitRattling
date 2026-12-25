@@ -18,7 +18,7 @@ NOT_FLOOR = re.compile(r"rug|carpet|floorlamp|flrlamp|ceil(?!.*floor)|wall")
 GRIMY = re.compile(r"damage|rust|dirt|wet|ruin|debris|broken|gross")
 # Cells worth a look: at least this many smooth-looking floor pieces, making up at least this much.
 ENOUGH, SHARE = 6, 0.6
-WANTED = {b"CELL", b"REFR", b"STAT", b"SCOL", b"MSWP", b"MATT"}
+WANTED = {b"CELL", b"REFR", b"STAT", b"SCOL", b"MSWP", b"MATT", b"LIGH", b"LGTM"}
 DELETED, DISABLED, COMPRESSED = 0x20, 0x800, 0x40000
 
 
@@ -56,6 +56,7 @@ class Cells:
     def __init__(self, data_dir, plugins, archives):
         self.archives = archives
         self.cells, self.bases, self.swaps, materials = {}, {}, {}, set()
+        self.lights, self.templates = {}, {}  # lighting templates: their six ambient colours
         for plugin in plugins:
             path = data_dir / f"{plugin}.esm"
             if not path.exists():
@@ -80,7 +81,10 @@ class Cells:
                         continue
                     ref = (key(struct.unpack("<I", values[b"NAME"])[0]), struct.unpack("<6f", values[b"DATA"]),
                            struct.unpack("<f", values[b"XSCL"])[0] if b"XSCL" in values else 1.0,
-                           key(struct.unpack_from("<I", values[b"XMSP"])[0]) if b"XMSP" in values else "")
+                           key(struct.unpack_from("<I", values[b"XMSP"])[0]) if b"XMSP" in values else "",
+                           # A placed light's own radius, and what it adds to the light's strength.
+                           struct.unpack_from("<f", values[b"XRDS"])[0] if b"XRDS" in values else None,
+                           struct.unpack_from("<f", values[b"XLIG"], 4)[0] if b"XLIG" in values else 0.0)
                     current["refs"][key(form_id)] = ref
                     continue
                 fields = list(subrecords(body))
@@ -92,11 +96,24 @@ class Cells:
                         continue
                     current = self.cells.setdefault(key(form_id), {"edid": "", "name": "", "refs": {}})
                     current["edid"] = edid or current["edid"]
+                    if len(values.get(b"XCLL", b"")) >= 92:
+                        current["lighting"] = values[b"XCLL"]
+                    if b"LTMP" in values:
+                        current["template"] = key(struct.unpack("<I", values[b"LTMP"])[0])
                     full = values.get(b"FULL", b"")
                     if strings and len(full) == 4:
                         current["name"] = strings.get(struct.unpack("<I", full)[0], current["name"])
                     elif full:
                         current["name"] = zstring(full)
+                elif kind == b"LGTM" and b"DALC" in values:
+                    self.templates[key(form_id)] = values[b"DALC"][:24]
+                elif kind == b"LIGH" and b"DATA" in values:
+                    _time, radius, red, green, blue, _alpha, flags = struct.unpack_from("<iI4BI", values[b"DATA"])
+                    if not flags & 0x4:  # not a light that darkens
+                        self.lights[key(form_id)] = {
+                            "radius": radius, "colour": (red, green, blue),
+                            "strength": struct.unpack("<f", values[b"FNAM"])[0] if b"FNAM" in values else 1.0,
+                            "specular": "nonspec" not in edid.lower()}
                 elif kind == b"STAT" and b"MODL" in values:
                     self.bases[key(form_id)] = {
                         "model": zstring(values[b"MODL"]).lower().replace("/", "\\"),
@@ -159,6 +176,17 @@ class Cells:
             self.ground[model] = [m for m, code in self.hashes.items() if code in data]
         return self.ground[model]
 
+    def ambient(self, cell):
+        """The mean of the six directional ambient colours, from the lighting template where the
+        cell inherits it."""
+        lighting = cell.get("lighting")
+        colours = lighting[40:64] if lighting else None
+        if not lighting or struct.unpack_from("<I", lighting, 88)[0] & 1:
+            colours = self.templates.get(cell.get("template"), colours)
+        if not colours:
+            return [0.1, 0.1, 0.1]
+        return [sum(colours[side * 4 + channel] for side in range(6)) / (6 * 255) for channel in range(3)]
+
     def contents(self, cell_id):
         """Every static piece: which mesh and texture swap, and where it stands."""
         kinds, pieces, count = [], [], Counter()
@@ -175,7 +203,14 @@ class Cells:
             count[index[kind]] += 1
             pieces.append([index[kind]] + [round(v, 3) for v in matrix])
 
-        for base_key, place, scale, swap in self.cells[cell_id]["refs"].values():
+        lights = []
+        for base_key, place, scale, swap, radius, fade in self.cells[cell_id]["refs"].values():
+            light = self.lights.get(base_key)
+            if light:
+                strength = max(light["strength"] + fade, 0.0) / 255
+                lights.append([round(v, 1) for v in place[:3]] + [round(radius or light["radius"], 1)]
+                              + [round(c * strength, 3) for c in light["colour"]] + [int(light["specular"])])
+                continue
             matrix = transform(place[:3], place[3:], scale)
             base = self.bases.get(base_key)
             if base and "parts" in base:
@@ -188,7 +223,8 @@ class Cells:
             materials = self.materials_of(model)
             out.append({"model": model, "swap": swap, "count": count[i], "materials": materials,
                         "smooth": bool(SMOOTH.intersection(materials))})
-        return {"kinds": out, "pieces": pieces}
+        ambient = self.ambient(self.cells[cell_id])
+        return {"kinds": out, "pieces": pieces, "lights": lights, "ambient": ambient}
 
 
 def material_name(path):

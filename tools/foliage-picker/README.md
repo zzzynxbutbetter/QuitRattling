@@ -11,8 +11,11 @@ Needs Python 3 with Pillow, and `ffmpeg` on PATH. It opens `http://localhost:877
 
 - **Cells** (`/cells`): each interior cell in 3D with its textures. Mark it `S` smooth floors or `N`
   not; `T` tints what would squeak, the slider cuts off ceilings, and a click on a piece in the list
-  finds it. `L` lights the cell with each material's normal and specular maps under imagined ceiling
-  lamps; `G` shows smoothness alone, dull red for matte to white for a mirror. Saved to
+  finds it. `L` lights the cell with the lights placed in it (place, colour, radius, strength) and its
+  ambient colour, on each material's normal and specular maps. Dark cells are brightened as the game's
+  eye adaptation would (the `Light` slider on top). No shadows, bounced light or
+  reflections, and spot lights shine all round.
+  `G` shows smoothness alone, dull red for matte to white for a mirror. Saved to
   `data/smooth_cells.json`. Cells marked **potential** are a guess from the floor
   pieces' materials; they squeak only once you mark them.
 - **Grid:** pick a brush (number keys), click tiles; Shift+click paints a range; right-click opens 3D.
