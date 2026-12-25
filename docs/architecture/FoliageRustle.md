@@ -29,7 +29,7 @@
 - **Speeds come from the load order** (`Player_Default_MT`, `NPC_Sneaking`), because movement mods
   replace them: MAIM Speed makes them 130/300 standing and 90/165 crouched, against vanilla's 93/373.
   So a Caps Lock walk (130) really is close to a MAIM 5 run (150). The player's crouched type is
-  assumed to be `NPC_Sneaking` (**verify** with the "Into a plant" debug log line).
+  assumed to be `NPC_Sneaking` (**verify** with the "Into plant" debug log line).
 - **Leaves above** is two light 1.6 s stirs per shake (only the actor's brush against the tree
   causes it, so no dense 3.5 s wash), built offline from four short high-passed pieces of the flagged
   clips: one 0.15 s after the contact a third of the way up, one at 0.25 s two thirds up, so the shake
@@ -73,9 +73,11 @@
 - **Overlap test:** actor against that area on references scanned around the player once a second.
   Most bushes have no collision, so Havok contacts can't be relied on. Static collections are expanded
   into their parts.
-- **Verify first:** whether precombined vegetation still appears among a cell's references. The debug
-  log prints how many listed plants each scan found. If it finds none where plants stand, the overlap
-  design has to change.
+- **Precombines:** the mod only reads references and its plugin holds only sound descriptors, so it
+  can't break precombines or previs. About 96% of listed rustling plants in `Fallout4.esm` (83,990 of
+  87,154 placements) are merged into precombined meshes. Rustle is heard in play, which suggests
+  merged plants are still among a cell's references (**verify**: match the form ID in an "Into plant"
+  debug line against the cells' `XCRI` lists).
 
 ## The vanilla bush test sounds
 

@@ -441,7 +441,7 @@ namespace Foliage
 			underfoot |= mesh.under;
 			const bool isNew = !std::ranges::contains(a_state.touching, plant.id);
 			if (isNew && Settings::values.debug && Actors::IsPlayer(a_actor)) {
-				REX::INFO("Into a plant at {:.0f} units/s{}: pace volume {:.2f}", a_state.speed,
+				REX::INFO("Into plant {:08X} at {:.0f} units/s{}: pace volume {:.2f}", plant.id, a_state.speed,
 					a_state.sneaking ? ", crouched" : "", pace);
 			}
 			// A heavy plant wins over a light one; otherwise the deepest.

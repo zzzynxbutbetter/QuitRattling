@@ -1,4 +1,10 @@
-# NPCNoise (planned)
+# NPCNoise (sounds built; hearing undecided)
+
+NPCs make the sounds, and that works in play. Letting NPCs *hear* them may be dropped, as it would be
+hard to balance. The notes below on detection apply only if it is kept.
+
+NPC sounds are audible to the descriptor's output model, 150 (full) to 1500 units (silent), as
+vanilla NPC footsteps are (`SOMMono01500`). `npcDistance` (1800) only limits which actors are tracked.
 
 - Every sound is positional and follows its actor.
 - Sounds NPCs can act on raise `AIProcess::SetActorsDetectionEvent`, with the level scaled by
