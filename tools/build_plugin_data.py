@@ -454,8 +454,11 @@ def squeak_slide(scuffs, thud, chirps, seconds, seed):
     frequency = np.fft.rfftfreq(size, 1 / RATE)
     scuff = np.fft.irfft(spectrum / np.sqrt(1 + (frequency / 11000) ** 4), size)
     spectrum = np.fft.rfft(scuff)  # its top lifted, as the sweep has little of it
-    scuff = np.fft.irfft(spectrum * (1 + 2.0 / (1 + (5000 / np.maximum(frequency, 1)) ** 4)), size)
-    out = scuff / np.sqrt(np.mean(scuff ** 2))
+    scuff = np.fft.irfft(spectrum * (1 + 0.6 / (1 + (5000 / np.maximum(frequency, 1)) ** 4)), size)
+    # Eased in and kept under the squeak, or the start is heard as a burst of hiss.
+    ease = int(RATE * 0.05)
+    scuff[:ease] *= np.linspace(0.15, 1, ease) ** 2
+    out = 0.55 * scuff / np.sqrt(np.mean(scuff ** 2))
     low = trim_start(thud)[:size]
     low = np.pad(low, (0, size - len(low)))
     low = np.fft.irfft(np.fft.rfft(low) / np.sqrt(1 + (frequency / 300) ** 6), size)
