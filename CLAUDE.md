@@ -45,9 +45,10 @@ src/
   Menu            — F4SE Menu Framework page
   Sounds          — the descriptors in QuitRattling.esl and playback
   Actors          — per-actor movement state; player and nearby NPCs each frame
-  GearShuffle     — cloth movement and worn-gear rattle
+  GearShuffle     — cloth movement, worn-gear rattle and foot slides
   Foliage         — mesh list, nearby plant scan, rustle and trunk hits
   Impact          — wall bumps: ray, collision material
+  SmoothFloors    — cells ticked for squeaking slides
 tools/
   foliage-picker/       — web page to flag meshes and sounds into data/foliage_picks.json
   build_plugin_data.py  — picks to levelled audio, QuitRattling.esl, mesh list and ini in the MO2 mod folder

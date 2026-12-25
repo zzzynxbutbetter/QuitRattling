@@ -36,6 +36,7 @@ namespace Actors
 		RE::NiPoint2 inputMomentum;
 		float        releaseTime = 1.0F;  // since the movement keys were held
 		float        slideCooldown = 0.0F;
+		bool         clutter = false;  // on debris, sticks or a corpse
 		float        sprintAge = 10.0F;  // since the actor was last sprinting
 
 		// GearShuffle.

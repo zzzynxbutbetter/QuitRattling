@@ -3,6 +3,7 @@
 #include "Footsteps.h"
 #include "Menu.h"
 #include "Settings.h"
+#include "SmoothFloors.h"
 #include "Sounds.h"
 
 namespace
@@ -25,6 +26,7 @@ namespace
 		// Every plugin has loaded by now, the menu framework among them.
 		case F4SE::MessagingInterface::kPostPostLoad:
 			Settings::Load();
+			SmoothFloors::Load();
 			Menu::Install();
 			break;
 		case F4SE::MessagingInterface::kGameDataReady:

@@ -93,6 +93,10 @@ SLIDES = {
 SLIDES.update({"Sprint" + name: {**recipe, "seconds": SPRINT_SLIDE_SECONDS} for name, recipe in list(SLIDES.items())})
 SLIDE_VARIANTS = 6
 SLIDE_LEVEL = -26  # dB RMS
+# The squeak of a sole on a clean floor: a short scuff with the chirp of the minigun's mount over it.
+SQUEAK_SCUFFS = [SWEEP + "a_01", SWEEP + "a_02"]
+SQUEAK_THUD = "phy\\generic\\phy_generic_dirt_medium_h_01"  # only its low end: the weight behind the foot
+SQUEAK_SOURCE = "wpn\\minigun\\mount\\wpn_minigun_mount_squeak_"
 CANOPY_LEVEL = -28  # dB RMS over the first second
 # Baked-in space around it: when the first and last returns come back, how many there are and their
 # level against the dry sound.
@@ -107,7 +111,9 @@ SOUNDS = ["ClothUp", "ClothDown", "GearMetal", "RustleLight", "RustleHeavy",
           "StickSnap", "HitConcreteWalk", "HitConcreteRun", "HitConcreteSprint", "HitWoodWalk",
           "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy", "ClothMove", "GearMove",
           "Pebbles", "SlideConcrete", "SlideWood", "SlideMetal", "SlideDirt", "SlideGravel",
+          "SlideSmooth",
           "SprintSlideConcrete", "SprintSlideWood", "SprintSlideMetal", "SprintSlideDirt", "SprintSlideGravel",
+          "SprintSlideSmooth",
           "WoodDebris", "MetalDebris", "GlassDebris", "Trash", "Meat", "WoodCreak"]
 # The game picks among a descriptor's files by itself, so each take of the leaves overhead has its
 # own, for the plugin to choose from.
@@ -166,6 +172,13 @@ def walk_fallbacks(out, archives):
             out[name].append(found[0])
         if "creak" in recipe:
             out[name] += sorted(n for n in archives.files if n.startswith("sound\\fx\\" + recipe["creak"][0]))
+    squeaks = []
+    for path in SQUEAK_SCUFFS + [SQUEAK_THUD, SQUEAK_SOURCE]:
+        found = sorted(n for n in archives.files if n.startswith("sound\\fx\\" + path))
+        if not found:
+            raise SystemExit(f"the squeak slide: nothing matches {path}")
+        squeaks += found if path == SQUEAK_SOURCE else found[:1]
+    out["SlideSmooth"] = out["SprintSlideSmooth"] = squeaks
     out["ClothMove"] = out["ClothUp"] + [f for f in out["ClothDown"] if f not in out["ClothUp"]]
     out["GearMove"] = out["GearMetal"]
     # Of the glass component sounds only 06 to 14 suit; the picker can't flag part of a sound.
@@ -382,6 +395,64 @@ def slide(layers, recipe, seed, creak=None):
     return limit(out * 10 ** (SLIDE_LEVEL / 20) / np.sqrt(np.mean(out ** 2)), 0)
 
 
+def chirp(clip):
+    """Just the tone out of a squeaking recording: the stretch where one stands out, without the
+    clank around it."""
+    size, step = 1024, 256
+    low, high = (int(hz * size / RATE) for hz in (2400, 4800))
+    frames = range(0, len(clip) - size, step)
+    spectra = [np.abs(np.fft.rfft(clip[i:i + size] * np.hanning(size))) for i in frames]
+    peaks = np.array([s[low:high].max() for s in spectra])
+    tonal = peaks > 0.25 * peaks.max()
+    first = last = int(peaks.argmax())
+    while first > 0 and tonal[first - 1]:
+        first -= 1
+    while last < len(tonal) - 1 and tonal[last + 1]:
+        last += 1
+    piece = clip[first * step:last * step + size]
+    spectrum = np.fft.rfft(piece)
+    frequency = np.fft.rfftfreq(len(piece), 1 / RATE)
+    keep = 1.0 * ((frequency > 2400) & (frequency < 4800)) + 0.5 * ((frequency > 5200) & (frequency < 8000))
+    piece = np.fft.irfft(spectrum * keep, len(piece))
+    rise, fall = min(RATE // 200, len(piece) // 4), len(piece) // 3
+    piece[:rise] *= np.linspace(0, 1, rise)
+    piece[-fall:] *= np.cos(np.linspace(0, np.pi / 2, fall)) ** 2
+    return piece / np.abs(piece).max()
+
+
+def squeak_slide(scuffs, thud, chirps, seconds, seed, pitch=1.15, tone=1.0):
+    """A sole catching on a polished floor: the scuff dies away fast, with one chirp early in it and,
+    in a longer slide, more of them as it goes."""
+    random = np.random.default_rng(seed)
+    size = int(RATE * seconds)
+    scuff = high_pass(trim_start(scuffs[seed % len(scuffs)]), 150)[:size]
+    scuff = np.pad(scuff, (0, size - len(scuff)))
+    scuff = scuff / np.maximum(envelope(scuff, 0.05), 1e-9) ** 0.6
+    scuff *= np.exp(-np.arange(size) / (RATE * seconds * 0.35))
+    spectrum = np.fft.rfft(scuff)
+    frequency = np.fft.rfftfreq(size, 1 / RATE)
+    scuff = np.fft.irfft(spectrum / np.sqrt(1 + (frequency / 3500) ** 4), size)  # dull, or it hides the chirp
+    out = scuff / np.sqrt(np.mean(scuff ** 2))
+    low = trim_start(thud)[:size]
+    low = np.pad(low, (0, size - len(low)))
+    low = np.fft.irfft(np.fft.rfft(low) / np.sqrt(1 + (frequency / 300) ** 6), size)
+    low = high_pass(low, 80) * np.exp(-np.arange(size) / (RATE * 0.05))
+    out += 0.8 * low / np.sqrt(np.mean(low ** 2))
+    at, level = 0.03, 1.0
+    for i in range(1 + int(seconds / 0.3)):
+        piece = resample(chirps[(seed * 3 + i) % len(chirps)], pitch * random.uniform(0.95, 1.08))
+        start = int(at * RATE)
+        ring = np.exp(-np.arange(int(RATE * 0.12)) / (RATE * 0.025))
+        tail = np.sin(2 * np.pi * np.argmax(np.abs(np.fft.rfft(piece))) * RATE / len(piece) * np.arange(len(ring)) / RATE)
+        piece = np.concatenate((piece, 0.25 * ring * tail))[:size - start]  # the floor rings on a moment
+        out[start:start + len(piece)] += 8.0 * tone * level * piece
+        at, level = at + random.uniform(0.14, 0.24), level * 0.6
+    rise, fall = int(RATE * 0.006), int(RATE * 0.06)
+    out[:rise] *= np.linspace(0, 1, rise)
+    out[-fall:] *= np.cos(np.linspace(0, np.pi / 2, fall)) ** 2
+    return limit(out * 10 ** (SLIDE_LEVEL / 20) / np.sqrt(np.mean(out ** 2)), 0)
+
+
 def canopy(clips, seed):
     """A light stir overhead, as from someone brushing the tree: a few short, thin pieces of the
     clips, one after another, dying away."""
@@ -448,6 +519,11 @@ def make_audio(out, archives, folder):
             made[name] = [canopy(clips, LEAF_TAKES.index(name))]
         elif name == "WoodCreak":
             made[name] = [piece for c in clips for piece in creaks(c)]
+        elif name.endswith("SlideSmooth"):
+            count = len(SQUEAK_SCUFFS) + 1  # and the thud
+            chirps = [chirp(c) for c in clips[count:]]
+            seconds = SPRINT_SLIDE_SECONDS if name.startswith("Sprint") else SLIDE_SECONDS
+            made[name] = [squeak_slide(clips[:count - 1], clips[count - 1], chirps, seconds, seed) for seed in range(SLIDE_VARIANTS)]
         elif name in SLIDES:
             layers = list(zip(clips, (level for _, level in SLIDES[name]["layers"])))
             pieces = [p for c in clips[len(layers):] for p in creaks(c)]

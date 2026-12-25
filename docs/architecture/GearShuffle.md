@@ -56,7 +56,7 @@ reading of it is from memory, not measured, and the numbers need tuning in game.
 - **Foot slide:** on stopping only after 0.4 s of movement that reached 150 units/s, with no lean in
   the last 0.5 s (Uneducated Shooter rotates `COMInserted1st` in first person, as GunsAreHeavy reads
   it) and no wall hit. The sound is picked for
-  the ground under the actor: concrete, wood, metal, dirt or gravel, from a ray downward
+  the ground under the actor: concrete, wood, metal, dirt, gravel or smooth (below), from a ray downward
   (`Impact::GroundBelow`, 1.10.163 only; unnamed terrain counts as dirt)
   (**verify** the thresholds and the lean test).
 - **Crouched:** no cloth loop; a single up or down rustle per step. A loop, even a sparse one, was
@@ -77,3 +77,21 @@ There is no leather layer: none of the vanilla candidates sounded like leather.
 Speed and turn rate come from position and heading deltas, which work for any actor; airborne from the
 character controller's state; crouch from `Actor::IsSneaking`. Airborne under 0.2 s is ignored (kerbs
 and stairs).
+
+## Squeaking slides
+
+A false squeak is worse than a missed one, so all of these must hold:
+
+- The interior cell is ticked in the menu ("Smooth floors in this cell"), kept in
+  `QuitRattling_smooth.txt` by plugin and local form ID. Nothing is ticked by default. The material
+  tag alone can't do it: Institute floors are tagged plain `Metal`, as rusty sheet is.
+- The ground's material is, by whole name, Metal, MetalSolid, Glass, Plastic, CeramicMedium or vinyl
+  tile: no stairs, hollow grating, stone or soil.
+- No debris, sticks or corpse under the actor, and no power armor.
+
+A ticked cell covers every qualifying surface in it. Flagging single floor pieces was set aside:
+static pieces are merged into precombines, and telling which is underfoot is unproven.
+
+The sound is a dull scuff from the sweep foley with a low thud and, over it, the chirp cut out of the
+minigun mount's squeak, modelled on Bodycam's clean-concrete slide. **Not yet judged by ear.**
+

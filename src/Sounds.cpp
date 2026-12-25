@@ -12,8 +12,8 @@ namespace Sounds
 			"HitWoodWalk", "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy",
 			"ClothMove", "GearMove",
 			"Pebbles", "SlideConcrete", "SlideWood", "SlideMetal", "SlideDirt",
-			"SlideGravel", "SprintSlideConcrete", "SprintSlideWood", "SprintSlideMetal", "SprintSlideDirt",
-			"SprintSlideGravel", "WoodDebris", "MetalDebris", "GlassDebris", "Trash", "Meat", "WoodCreak",
+			"SlideGravel", "SlideSmooth", "SprintSlideConcrete", "SprintSlideWood", "SprintSlideMetal", "SprintSlideDirt",
+			"SprintSlideGravel", "SprintSlideSmooth", "WoodDebris", "MetalDebris", "GlassDebris", "Trash", "Meat", "WoodCreak",
 			"Leaves1", "Leaves2", "Leaves3", "Leaves4", "Leaves5", "Leaves6",
 			"Leaves7", "Leaves8" };
 		static_assert(std::size(kNames) == kTotal);

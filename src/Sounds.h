@@ -28,11 +28,13 @@ namespace Sounds
 		kSlideMetal,
 		kSlideDirt,
 		kSlideGravel,
+		kSlideSmooth,  // a squeak, in approved cells
 		kSprintSlideConcrete,  // longer ones, in the same order of ground
 		kSprintSlideWood,
 		kSprintSlideMetal,
 		kSprintSlideDirt,
 		kSprintSlideGravel,
+		kSprintSlideSmooth,
 		kWoodDebris,
 		kMetalDebris,
 		kGlassDebris,

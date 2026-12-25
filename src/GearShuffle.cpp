@@ -163,7 +163,9 @@ namespace GearShuffle
 				a_state.hitCooldown > 0.0F) {
 				return;
 			}
-			const auto ground = Impact::GroundBelow(a_actor, a_state.position);
+			// No squeak over clutter, nor from power armor's metal soles.
+			const bool squeak = !a_state.clutter && !RE::PowerArmor::ActorInPowerArmor(a_actor);
+			const auto ground = Impact::GroundBelow(a_actor, a_state.position, squeak);
 			if (!ground) {
 				return;
 			}
