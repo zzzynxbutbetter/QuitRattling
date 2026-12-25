@@ -70,6 +70,23 @@ def find_file(archives, path, folder):
     return None
 
 
+def surface(data):
+    """A BGSM's normal and smooth-specular maps, specular strength and smoothness. None for another
+    kind of material."""
+    first = re.search(rb"[ -~]+\.dds\0", data, re.IGNORECASE)
+    if data[:4] != b"BGSM" or struct.unpack_from("<I", data, 4)[0] != 2 or not first:
+        return None
+    at, textures = first.start() - 4, []
+    for _ in range(9):
+        length = struct.unpack_from("<I", data, at)[0]
+        textures.append(data[at + 4:at + 4 + length].split(b"\0")[0].decode("cp1252"))
+        at += 4 + length
+    at += 15  # alpha, rim, back light and subsurface settings
+    enabled, _red, _green, _blue, strength, smoothness = struct.unpack_from("<?5f", data, at)
+    return {"normal": textures[1], "spec": textures[2], "specular": strength if enabled else 0.0,
+            "smoothness": smoothness}
+
+
 def build_catalog(data_dir, archives):
     meshes, sounds, scols = {}, {}, {}
     placements = Counter()
@@ -234,18 +251,29 @@ class Picker:
         for shape in parse_nif(self.archives.read(name)):
             material = swaps.get(material_name(shape["material"]), shape["material"])
             texture = self.material_texture(material) or find_file(self.archives, shape["texture"] or "-", "textures")
-            shapes.append({"positions": [round(c, 2) for p in shape["positions"] for c in p],
+            shapes.append({**self.surface_of(material),
+                           "positions": [round(c, 2) for p in shape["positions"] for c in p],
                            "uvs": [round(c, 4) for p in shape["uvs"] for c in p],
                            "indices": shape["indices"], "texture": texture})
         # Effect-shader overlays have no diffuse map and would preview as solid grey cards.
         return [s for s in shapes if s["texture"]] or shapes
 
-    def material_texture(self, material):
-        if not material:
-            return None
+    def material_file(self, material):
         name = material.lower().replace("/", "\\")
         at = name.find("materials\\")
-        name = find_file(self.archives, name[at:] if at >= 0 else name, "materials")
+        return find_file(self.archives, name[at:] if at >= 0 else name, "materials") if name else None
+
+    def surface_of(self, material):
+        name = self.material_file(material or "")
+        found = surface(self.archives.read(name)) if name else None
+        if not found:
+            return {}
+        for map_name in ("normal", "spec"):
+            found[map_name] = find_file(self.archives, found[map_name] or "-", "textures")
+        return found
+
+    def material_texture(self, material):
+        name = self.material_file(material or "")
         if not name:
             return None
         # The diffuse map is the first texture path in a BGSM or BGEM.

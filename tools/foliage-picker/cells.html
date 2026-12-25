@@ -54,6 +54,9 @@
       <button id="no" class="no">N  Not smooth</button>
       <label>Cut above <input id="cut" type="range" style="width:200px"></label>
       <button id="tint">T  Show squeak surfaces</button>
+      <button id="lit">L  Lit</button>
+      <button id="gloss">G  Smoothness</button>
+      <label>Light <input id="exposure" type="range" min="0.3" max="2.5" step="0.05" value="1" style="width:100px"></label>
       <button id="top">Top view</button>
       <span id="coc" class="dim"></span>
     </div>
@@ -77,27 +80,58 @@ gl.attachShader(program, shader(gl.VERTEX_SHADER, `#version 300 es
 in vec3 position; in vec2 uv; uniform mat4 matrix, model; out vec2 v_uv; out vec3 v_pos;
 void main() { v_uv = uv; v_pos = (model * vec4(position, 1)).xyz; gl_Position = matrix * vec4(v_pos, 1); }`));
 gl.attachShader(program, shader(gl.FRAGMENT_SHADER, `#version 300 es
-precision highp float; in vec2 v_uv; in vec3 v_pos; uniform sampler2D map; uniform float cut; uniform vec4 tint; out vec4 color;
+precision highp float; in vec2 v_uv; in vec3 v_pos; uniform sampler2D map, normalMap, specMap; uniform float cut, specular, smoothness, exposure; uniform int mode;
+uniform vec3 toEye; uniform vec4 tint; out vec4 color;
+const float SPACING = 384.0, HEIGHT = 200.0;  // of the imagined ceiling lamps
 void main() {
   if (v_pos.z > cut) discard;
   vec4 t = texture(map, v_uv);
   if (t.a < 0.35) discard;
   vec3 n = normalize(cross(dFdx(v_pos), dFdy(v_pos)));
-  vec3 lit = t.rgb * (0.75 + 0.6 * abs(dot(n, normalize(vec3(0.3, -0.4, 0.86)))));
-  color = vec4(mix(lit, tint.rgb, tint.a), 1);
+  if (dot(n, toEye) < 0.0) n = -n;
+  vec3 gloss = texture(specMap, v_uv).rgb;  // red: how strong, green: how smooth
+  float shine = gloss.r * specular, smooth_ = clamp(gloss.g * smoothness, 0.0, 1.0);
+  vec3 lit;
+  if (mode == 2) {
+    // Dull red for matte through to white for a mirror, whatever the colour of the surface.
+    lit = mix(vec3(0.16, 0.05, 0.05), vec3(0.85, 0.95, 1.0), smooth_) * (0.6 + 0.4 * abs(n.z));
+  } else if (mode == 1) {
+    // Tilt the surface by its normal map, building the frame from how position and UV change.
+    vec3 dp1 = dFdx(v_pos), dp2 = dFdy(v_pos);
+    vec2 du1 = dFdx(v_uv), du2 = dFdy(v_uv);
+    vec3 across = cross(dp2, n), along = cross(n, dp1);
+    vec3 tangent = across * du1.x + along * du2.x, bitangent = across * du1.y + along * du2.y;
+    float scale = inversesqrt(max(max(dot(tangent, tangent), dot(bitangent, bitangent)), 1e-20));
+    vec2 bump = texture(normalMap, v_uv).rg * 2.0 - 1.0;
+    vec3 tilted = normalize(mat3(tangent * scale, bitangent * scale, n) * vec3(bump, sqrt(max(1.0 - dot(bump, bump), 0.0))));
+    float diffuse = 0.0, shimmer = 0.0, power = exp2(2.0 + 9.0 * smooth_);
+    vec2 cell = floor(v_pos.xy / SPACING);
+    for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) {
+      vec3 lamp = vec3((cell + vec2(i, j) + 0.5) * SPACING, v_pos.z + HEIGHT) - v_pos;
+      float reach = 1.0 / (1.0 + dot(lamp, lamp) / (HEIGHT * HEIGHT * 2.0));
+      vec3 l = normalize(lamp);
+      diffuse += max(dot(tilted, l), 0.0) * reach;
+      shimmer += pow(max(dot(tilted, normalize(l + toEye)), 0.0), power) * reach * (power + 8.0) / 40.0;
+    }
+    lit = t.rgb * (0.25 + 0.7 * diffuse) + vec3(shimmer * shine * 0.5);
+  } else {
+    lit = t.rgb * (0.75 + 0.6 * abs(dot(n, normalize(vec3(0.3, -0.4, 0.86)))));
+  }
+  color = vec4(mix(lit * exposure, tint.rgb, tint.a), 1);
 }`));
 gl.linkProgram(program); gl.useProgram(program);
-const loc = Object.fromEntries(["matrix", "model", "cut", "tint"].map(n => [n, gl.getUniformLocation(program, n)]));
+const loc = Object.fromEntries(["matrix", "model", "cut", "tint", "map", "normalMap", "specMap", "specular", "smoothness", "exposure", "mode", "toEye"].map(n => [n, gl.getUniformLocation(program, n)]));
 const at = { position: gl.getAttribLocation(program, "position"), uv: gl.getAttribLocation(program, "uv") };
 
 const textures = new Map();
-function texture(path) {
+function texture(path, blank = [120, 120, 120, 255]) {
+  if (!path) path = "blank " + blank;
   if (!textures.has(path)) {
     const tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([120, 120, 120, 255]));
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(blank));
     textures.set(path, tex);
-    if (path) {
+    if (!path.startsWith("blank ")) {
       const image = new Image();
       image.onload = () => {
         gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -116,14 +150,15 @@ const meshes = new Map();  // by model and swap, kept between cells
 function mesh(kind) {
   const id = kind.model + "|" + kind.swap;
   if (!meshes.has(id)) meshes.set(id, get(`/api/mesh?p=${encodeURIComponent(kind.model)}&swap=${encodeURIComponent(kind.swap)}`)
-    .then(shapes => shapes.map(s => ({ count: s.indices.length, texture: s.texture,
+    .then(shapes => shapes.map(s => ({ count: s.indices.length, texture: s.texture, normal: s.normal, spec: s.spec,
+      specular: s.specular || 0, smoothness: s.smoothness || 0,
       positions: buffer(new Float32Array(s.positions)), uvs: buffer(new Float32Array(s.uvs)),
       indices: buffer(new Uint16Array(s.indices), gl.ELEMENT_ARRAY_BUFFER) })))
     .catch(() => []));
   return meshes.get(id);
 }
 
-let cells = [], picks = {}, shown = [], current = null, scene = null, picked = -1, tint = false, frame = 0;
+let cells = [], picks = {}, shown = [], current = null, scene = null, picked = -1, tint = false, mode = 1, frame = 0;
 let view = { yaw: 0, pitch: Math.PI / 2, zoom: 1, x: 0, y: 0, z: 0, size: 1000 };
 
 const draw = () => { if (!frame) frame = requestAnimationFrame(render); };
@@ -143,6 +178,10 @@ function render() {
   matrix.push(-dot(right, centre) / halfWidth, -dot(up, centre) / halfHeight, -dot(forward, centre) / depth, 1);
   gl.uniformMatrix4fv(loc.matrix, false, matrix);
   gl.uniform1f(loc.cut, +$("cut").value);
+  gl.uniform1i(loc.mode, mode);
+  gl.uniform1f(loc.exposure, mode === 1 ? +$("exposure").value : 1);
+  gl.uniform3f(loc.toEye, -forward[0], -forward[1], -forward[2]);
+  gl.uniform1i(loc.map, 0); gl.uniform1i(loc.normalMap, 1); gl.uniform1i(loc.specMap, 2);
   for (const piece of scene.pieces) {
     const [k, a, b, c, x, d, e, f, y, g, h, i, z] = piece;
     const shapes = scene.shapes[k];
@@ -154,7 +193,12 @@ function render() {
     for (const s of shapes) {
       gl.bindBuffer(gl.ARRAY_BUFFER, s.positions); gl.enableVertexAttribArray(at.position); gl.vertexAttribPointer(at.position, 3, gl.FLOAT, false, 0, 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, s.uvs); gl.enableVertexAttribArray(at.uv); gl.vertexAttribPointer(at.uv, 2, gl.FLOAT, false, 0, 0);
-      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, s.indices); gl.bindTexture(gl.TEXTURE_2D, texture(s.texture));
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, s.indices);
+      // Loading a texture binds it to the active unit, so fetch all three before binding any.
+      gl.activeTexture(gl.TEXTURE0);
+      const maps = [texture(s.texture), texture(s.normal, [128, 128, 255, 255]), texture(s.spec, [0, 0, 0, 255])];
+      maps.forEach((map, unit) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, map); });
+      gl.uniform1f(loc.specular, s.specular); gl.uniform1f(loc.smoothness, s.smoothness);
       gl.drawElements(gl.TRIANGLES, s.count, gl.UNSIGNED_SHORT, 0);
     }
   }
@@ -185,6 +229,8 @@ function renderButtons() {
   $("yes").classList.toggle("on", !!current && state(current) === "yes");
   $("no").classList.toggle("on", !!current && state(current) === "no");
   $("tint").classList.toggle("on", tint);
+  $("lit").classList.toggle("on", mode === 1);
+  $("gloss").classList.toggle("on", mode === 2);
 }
 function renderPieces() {
   const order = scene.kinds.map((k, i) => i).sort((a, b) => isFloor(scene.kinds[b]) - isFloor(scene.kinds[a]) || scene.kinds[b].count - scene.kinds[a].count);
@@ -250,6 +296,10 @@ $("no").onclick = () => judge(false);
 $("tint").onclick = () => { tint = !tint; renderButtons(); draw(); };
 $("top").onclick = () => scene && topView();
 $("cut").oninput = draw;
+$("exposure").oninput = draw;
+// Neither on is the flat view: the textures alone.
+$("lit").onclick = () => { mode = mode === 1 ? 0 : 1; renderButtons(); draw(); };
+$("gloss").onclick = () => { mode = mode === 2 ? 0 : 2; renderButtons(); draw(); };
 $("search").oninput = renderList;
 $("show").onchange = renderList;
 addEventListener("resize", draw);
@@ -259,6 +309,8 @@ addEventListener("keydown", e => {
   if (key === "s") judge(true);
   else if (key === "n") judge(false);
   else if (key === "t") $("tint").click();
+  else if (key === "l") $("lit").click();
+  else if (key === "g") $("gloss").click();
   else if (key === "arrowdown" || key === "arrowup") {
     e.preventDefault();
     const next = shown[shown.indexOf(current) + (key === "arrowdown" ? 1 : -1)];
@@ -285,6 +337,7 @@ canvas.onpointermove = e => {
 };
 canvas.onwheel = e => { e.preventDefault(); view.zoom *= Math.exp(e.deltaY * 0.0012); draw(); };
 
+renderButtons();
 get("/api/cells").then(data => {
   picks = data.picks;
   cells = data.cells.sort((a, b) => !a.potential - !b.potential || !a.name - !b.name || label(a).localeCompare(label(b)));
