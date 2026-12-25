@@ -125,7 +125,8 @@ namespace Menu
 
 			if (Header("Other characters")) {
 				Sound("NPC volume", &V::npcOn, &V::npc, "Sounds made by NPCs, on top of the volumes above.");
-				Number("NPC distance", &V::npcDistance, 2500.0F, 500.0F, "%.0f");
+				Number("NPC bushes and sticks", &V::npcPlants, 1.0F, 0.0F, "%.2f");
+				Number("NPC distance", &V::npcDistance, 3500.0F, 500.0F, "%.0f");
 				Number("NPC count", &V::npcCount, 20.0F, 1.0F, "%.0f");
 			}
 

@@ -3,8 +3,10 @@
 NPCs make the sounds, and that works in play. Letting NPCs *hear* them may be dropped, as it would be
 hard to balance. The notes below on detection apply only if it is kept.
 
-NPC sounds are audible to the descriptor's output model, 150 (full) to 1500 units (silent), as
-vanilla NPC footsteps are (`SOMMono01500`). `npcDistance` (1800) only limits which actors are tracked.
+Most NPC sounds are heard as vanilla NPC footsteps are, full to 150 units and silent at 1500
+(`SOMMono01500`). Bush rustle and stick snaps are meant for play (fighting, stealth, hunting), so
+theirs use `SOMMono03000`, full to 600 and silent at 3000, and one volume, `npcPlants`, in place of
+the player's `foliage` and `snap` and of `npc`. `npcDistance` (3000) limits which actors are tracked.
 
 - Every sound is positional and follows its actor.
 - Sounds NPCs can act on raise `AIProcess::SetActorsDetectionEvent`, with the level scaled by

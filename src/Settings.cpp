@@ -28,6 +28,7 @@ namespace Settings
 			{ "trash", &Values::trash }, { "meat", &Values::meat }, { "creak", &Values::creak }, { "underChance", &Values::underChance },
 			{ "slideAngle", &Values::slideAngle }, { "leaves", &Values::leaves },
 			{ "slide", &Values::slide }, { "impact", &Values::impact }, { "npc", &Values::npc },
+			{ "npcPlants", &Values::npcPlants },
 			{ "slowVolume", &Values::slowVolume }, { "fastVolume", &Values::fastVolume }, { "npcDistance", &Values::npcDistance },
 			{ "npcCount", &Values::npcCount } };
 		constexpr Switch kSwitches[] = { { "clothOn", &Values::clothOn }, { "gearOn", &Values::gearOn },
@@ -82,7 +83,8 @@ namespace Settings
 	{
 		std::ofstream file(kPath, std::ios::trunc);
 		file << "# Quit Rattling settings, also editable in F4SE Menu Framework. Volumes are 0 to 1;\n"
-				"# switches are 0 or 1. npc scales the volumes for everyone but the player.\n";
+				"# switches are 0 or 1. npc scales the volumes for everyone but the player;\n"
+				"# npcPlants is instead the volume of their bush rustle and stick snaps.\n";
 		for (const auto& [key, value] : kNumbers) {
 			file << key << '=' << values.*value << '\n';
 		}

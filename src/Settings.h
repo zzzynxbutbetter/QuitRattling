@@ -49,13 +49,14 @@ namespace Settings
 		float   slideAngle = 110.0F;  // degrees of sudden turn that make the feet slide
 		float   impact = 1.0F;  // walls and tree trunks
 		float   npc = 0.8F;     // on top of the above, for everyone but the player
+		float   npcPlants = 1.0F;  // their bush rustle and stick snaps, in place of foliage, snap and npc
 
 		// Share of the plant and pebble volume left when walking slowly, standing. Crouched is silent.
 		float slowVolume = 0.2F;
 		// Their volume when sprinting or at MAIM speed 11, against 1 at speed 9.
 		float fastVolume = 1.4F;
 
-		float npcDistance = 1800.0F;
+		float npcDistance = 3000.0F;
 		float npcCount = 8.0F;
 
 		bool clothOn = true;

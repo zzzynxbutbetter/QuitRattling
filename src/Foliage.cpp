@@ -61,7 +61,7 @@ namespace Foliage
 		RE::NiPoint3                          scanned;
 		float                                 scanAge = 1000.0F;
 
-		constexpr float kScanRadius = 2800.0F;  // covers the NPC distance plus the largest mesh
+		constexpr float kScanRadius = 4000.0F;  // covers the NPC distance plus the largest mesh
 		constexpr float kActorRadius = 24.0F;
 
 		// cattails01: a plant this size or larger rustles at full volume.
@@ -310,8 +310,14 @@ namespace Foliage
 			if (std::uniform_real_distribution<float>(0.0F, 1.0F)(engine) >= Settings::values.underChance) {
 				return;
 			}
-			const auto&             under = *on[engine() % count];
-			Play(a_actor, under.sound, (a_state.sneaking ? 0.6F : 1.0F) * a_pace * Settings::values.*under.volume);
+			const auto& under = *on[engine() % count];
+			const auto  volume = (a_state.sneaking ? 0.6F : 1.0F) * a_pace;
+			// Another's stick snap has its own volume, as it is what gives them away.
+			if (!Actors::IsPlayer(a_actor) && under.sound == Sound::kStickSnap) {
+				Sounds::Play(under.sound, a_actor, volume * Settings::values.npcPlants);
+			} else {
+				Play(a_actor, under.sound, volume * Settings::values.*under.volume);
+			}
 		}
 
 
@@ -476,7 +482,7 @@ namespace Foliage
 			                       pace :
 			                       std::clamp(a_state.speed / 400.0F, a_state.sneaking ? 0.5F : 0.3F, 1.0F);
 			volume = speed * edge * edge * (3.0F - 2.0F * edge) * SizeVolume(*deepest) * crouch;
-			volume = Actors::Scale(a_actor, volume * Settings::values.foliage);
+			volume *= Actors::IsPlayer(a_actor) ? Settings::values.foliage : Settings::values.npcPlants;
 		}
 		// Quick to die away, so that leaving a plant is heard to end.
 		a_state.rustle.Update(deepest && deepest->mesh->heavy ? Sound::kRustleHeavy : Sound::kRustleLight, a_actor, volume, delta, 3.0F,

@@ -31,7 +31,8 @@ FIRST_ID = 0x800
 NPC_OFFSET = 0x40  # an NPC descriptor's ID is the player's plus this
 # Output models (Fallout4.esm) for positional sounds that must carry further than the template's
 # 150 to 1500 units. SOMMono03000: full to 600, gone at 3000.
-FAR_OUTPUT = 0x000ABEF3  # for LEAF_TAKES
+FAR_OUTPUT = 0x000ABEF3  # for LEAF_TAKES, and for others' FAR_NPC sounds
+FAR_NPC = ("RustleLight", "RustleHeavy", "StickSnap")  # what gives an NPC or animal away
 
 RATE = 44100
 PEAK = 10 ** (-3 / 20)  # every one-shot file is levelled to this
@@ -492,7 +493,7 @@ def plugin(made, templates):
             paths = b"".join(subrecord(b"ANAM", f"data\\Sound\\FX\\QuitRattling\\{f}".encode() + b"\0")
                              for f in made[name])
             for kind, value in template:
-                if kind == b"ONAM" and name in LEAF_TAKES and offset == NPC_OFFSET:
+                if kind == b"ONAM" and name in (*LEAF_TAKES, *FAR_NPC) and offset == NPC_OFFSET:
                     value = struct.pack("<I", FAR_OUTPUT)
                 body += subrecord(kind, value)
                 if kind == b"GNAM":  # vanilla order: CNAM, GNAM, then the files
