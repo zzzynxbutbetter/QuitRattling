@@ -21,14 +21,12 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from cells import Cells, material_name
 from gamedata import Archives, masters, parse_nif, records, subrecords, zstring
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 CACHE = REPO / "build" / "foliage-picker"
 PICKS = REPO / "data" / "foliage_picks.json"
-CELLS = REPO / "data" / "smooth_cells.json"
 PLUGINS = ["Fallout4", "DLCRobot", "DLCworkshop01", "DLCCoast", "DLCworkshop02",
            "DLCworkshop03", "DLCNukaWorld"]
 VEGETATION = re.compile(r"(^|\\)landscape\\(plants|trees|grass|forest|vines)\\"
@@ -68,23 +66,6 @@ def find_file(archives, path, folder):
             if stem + ext in archives:
                 return stem + ext
     return None
-
-
-def surface(data):
-    """A BGSM's normal and smooth-specular maps, specular strength and smoothness. None for another
-    kind of material."""
-    first = re.search(rb"[ -~]+\.dds\0", data, re.IGNORECASE)
-    if data[:4] != b"BGSM" or struct.unpack_from("<I", data, 4)[0] != 2 or not first:
-        return None
-    at, textures = first.start() - 4, []
-    for _ in range(9):
-        length = struct.unpack_from("<I", data, at)[0]
-        textures.append(data[at + 4:at + 4 + length].split(b"\0")[0].decode("cp1252"))
-        at += 4 + length
-    at += 15  # alpha, rim, back light and subsurface settings
-    enabled, _red, _green, _blue, strength, smoothness = struct.unpack_from("<?5f", data, at)
-    return {"normal": textures[1], "spec": textures[2], "specular": strength if enabled else 0.0,
-            "smoothness": smoothness}
 
 
 def build_catalog(data_dir, archives):
@@ -210,14 +191,13 @@ def dimensions(shapes):
 class Picker:
     def __init__(self):
         data_dir = game_data_dir()
-        stems = PLUGINS + [f"{p} - {s}" for p in PLUGINS for s in ("Main", "Meshes", "MeshesExtra", "Sounds", "Materials", "Interface")]
+        stems = PLUGINS + [f"{p} - {s}" for p in PLUGINS for s in ("Main", "Meshes", "MeshesExtra", "Sounds", "Materials")]
         paths = [data_dir / f"{s}.ba2" for s in stems]
         paths += [p for plugin in PLUGINS for p in sorted(data_dir.glob(f"{plugin} - Textures*.ba2"))]
         print("indexing archives ...", flush=True)
         self.archives = Archives(paths)
         self.catalog = build_catalog(data_dir, self.archives)
         self.lock = threading.Lock()
-        self.data_dir, self.cells, self.cell_lock = data_dir, None, threading.Lock()
         print("measuring meshes ...", flush=True)
         for mesh in self.catalog["meshes"]:
             try:
@@ -236,44 +216,25 @@ class Picker:
                 target.write_bytes(make())
         return target.read_bytes()
 
-    def cell_data(self):
-        with self.cell_lock:  # read on first use: the meshes page doesn't need it
-            if not self.cells:
-                self.cells = Cells(self.data_dir, PLUGINS, self.archives)
-        return self.cells
-
-    def mesh(self, model, swap=""):
+    def mesh(self, model):
         name = find_file(self.archives, model, "meshes")
         if not name:
             raise KeyError(model)
-        swaps = self.cell_data().swaps.get(swap, {}) if swap else {}
         shapes = []
         for shape in parse_nif(self.archives.read(name)):
-            material = swaps.get(material_name(shape["material"]), shape["material"])
-            texture = self.material_texture(material) or find_file(self.archives, shape["texture"] or "-", "textures")
-            shapes.append({**self.surface_of(material),
-                           "positions": [round(c, 2) for p in shape["positions"] for c in p],
+            texture = self.material_texture(shape["material"]) or find_file(self.archives, shape["texture"] or "-", "textures")
+            shapes.append({"positions": [round(c, 2) for p in shape["positions"] for c in p],
                            "uvs": [round(c, 4) for p in shape["uvs"] for c in p],
                            "indices": shape["indices"], "texture": texture})
         # Effect-shader overlays have no diffuse map and would preview as solid grey cards.
         return [s for s in shapes if s["texture"]] or shapes
 
-    def material_file(self, material):
+    def material_texture(self, material):
+        if not material:
+            return None
         name = material.lower().replace("/", "\\")
         at = name.find("materials\\")
-        return find_file(self.archives, name[at:] if at >= 0 else name, "materials") if name else None
-
-    def surface_of(self, material):
-        name = self.material_file(material or "")
-        found = surface(self.archives.read(name)) if name else None
-        if not found:
-            return {}
-        for map_name in ("normal", "spec"):
-            found[map_name] = find_file(self.archives, found[map_name] or "-", "textures")
-        return found
-
-    def material_texture(self, material):
-        name = self.material_file(material or "")
+        name = find_file(self.archives, name[at:] if at >= 0 else name, "materials")
         if not name:
             return None
         # The diffuse map is the first texture path in a BGSM or BGEM.
@@ -333,14 +294,7 @@ def handler_for(picker, port):
                 elif url.path == "/api/picks":
                     self.json(json.loads(PICKS.read_text("utf-8")) if PICKS.exists() else {})
                 elif url.path == "/api/mesh":
-                    self.json(picker.mesh(name, parse_qs(url.query).get("swap", [""])[0]))
-                elif url.path == "/cells":
-                    self.reply((HERE / "cells.html").read_bytes(), "text/html; charset=utf-8")
-                elif url.path == "/api/cells":
-                    self.json({"cells": picker.cell_data().list(),
-                               "picks": json.loads(CELLS.read_text("utf-8")) if CELLS.exists() else {}})
-                elif url.path == "/api/cell":
-                    self.json(picker.cell_data().contents(name))
+                    self.json(picker.mesh(name))
                 elif url.path == "/texture":
                     self.reply(picker.texture(name), "image/png")
                 elif url.path == "/sound":
@@ -353,15 +307,14 @@ def handler_for(picker, port):
 
         def do_POST(self):
             # JSON-only and same-host, so another web page can't write the picks file.
-            target = {"/api/picks": PICKS, "/api/cells": CELLS}.get(self.path)
-            if (self.headers.get("Host") not in hosts or not target
+            if (self.headers.get("Host") not in hosts or self.path != "/api/picks"
                     or self.headers.get("Content-Type") != "application/json"):
                 return self.json({"error": "forbidden"}, 403)
             picks = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-            target.parent.mkdir(exist_ok=True)
-            temp = target.with_suffix(".tmp")
+            PICKS.parent.mkdir(exist_ok=True)
+            temp = PICKS.with_suffix(".tmp")
             temp.write_text(json.dumps(picks, indent=2, sort_keys=True) + "\n", "utf-8")
-            temp.replace(target)
+            temp.replace(PICKS)
             self.json({"ok": True})
 
     return Handler

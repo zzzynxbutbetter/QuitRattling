@@ -7,10 +7,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
-#include <format>
 #include <fstream>
-#include <mutex>
-#include <set>
 #include <numbers>
 #include <optional>
 #include <random>

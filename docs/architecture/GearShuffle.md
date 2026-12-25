@@ -56,7 +56,7 @@ reading of it is from memory, not measured, and the numbers need tuning in game.
 - **Foot slide:** on stopping only after 0.4 s of movement that reached 150 units/s, with no lean in
   the last 0.5 s (Uneducated Shooter rotates `COMInserted1st` in first person, as GunsAreHeavy reads
   it) and no wall hit. The sound is picked for
-  the ground under the actor: concrete, wood, metal, dirt, gravel or smooth (below), from a ray downward
+  the ground under the actor: concrete, wood, metal, dirt or gravel, from a ray downward
   (`Impact::GroundBelow`, 1.10.163 only; unnamed terrain counts as dirt)
   (**verify** the thresholds and the lean test).
 - **Crouched:** no cloth loop; a single up or down rustle per step. A loop, even a sparse one, was
@@ -77,31 +77,3 @@ There is no leather layer: none of the vanilla candidates sounded like leather.
 Speed and turn rate come from position and heading deltas, which work for any actor; airborne from the
 character controller's state; crouch from `Actor::IsSneaking`. Airborne under 0.2 s is ignored (kerbs
 and stairs).
-
-## Squeaking slides
-
-A false squeak is worse than a missed one, so all of these must hold:
-
-- The interior cell is marked smooth on the picker's Cells page (`data/smooth_cells.json`; the build
-  script writes `QuitRattling_smooth.txt`, by plugin and local form ID). The material
-  tag alone can't do it: Institute floors are tagged plain `Metal`, as rusty sheet is.
-- The ground's material is, by whole name, Metal, MetalSolid, Glass, Plastic, CeramicMedium or vinyl
-  tile: no stairs, hollow grating, stone or soil.
-- No debris, sticks or corpse under the actor, and no power armor.
-
-The Cells page draws a cell from its static references, with each texture swap, under a cut height
-that hides ceilings, and tints the meshes that hold a squeaking material anywhere (walls too, so the
-tint is a guide). Judging in the menu was dropped: standing in one spot doesn't show a whole cell.
-
-**Potential** cells are a guess to speed up judging, never a mark: at least 6 floor pieces, and 60%
-of them, carry a squeaking material without grimy textures. Plain `Metal` counts only for the
-Institute, hightech-floor and vault kits. Ruins that reuse those kits still show up.
-
-A marked cell covers every qualifying surface in it. Flagging single floor pieces was set aside:
-static pieces are merged into precombines, and telling which is underfoot is unproven.
-
-The sound is a scuff from the sweep foley with a low thud and, over it, a squeak from the bathroom
-mirror being wiped, pitched up to 3.3 kHz (`rubberband`, so ffmpeg needs librubberband), in a small
-hard room. It is modelled on Bodycam's clean-concrete slide, whose tone balance it roughly matches.
-The minigun mount and lock cylinder squeaks were tried and passed over. **Pitch not yet chosen by
-ear.**

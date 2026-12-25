@@ -455,7 +455,6 @@ namespace Foliage
 			}
 		}
 		a_state.touching = std::move(touching);
-		a_state.clutter = underfoot || CorpsesAt(a_state.position);
 
 		// Underfoot sounds belong to the footfall.
 		if (a_state.stepped && !a_state.inAir) {

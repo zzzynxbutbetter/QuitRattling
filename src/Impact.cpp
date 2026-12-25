@@ -2,7 +2,6 @@
 
 #include "Foliage.h"
 #include "Settings.h"
-#include "SmoothFloors.h"
 #include "Sounds.h"
 
 namespace Impact
@@ -172,7 +171,7 @@ namespace Impact
 		}
 	}
 
-	std::optional<Ground> GroundBelow(RE::Actor& a_actor, const RE::NiPoint3& a_position, bool a_squeak)
+	std::optional<Ground> GroundBelow(RE::Actor& a_actor, const RE::NiPoint3& a_position)
 	{
 		if (!REX::FModule::IsRuntimeOG()) {
 			return std::nullopt;
@@ -197,9 +196,6 @@ namespace Impact
 		// Terrain without a material name is soil.
 		if (!*hit.material || Contains(hit.material, { "dirt", "grass", "mud", "sand", "snow", "soil" })) {
 			return Ground::kDirt;
-		}
-		if (a_squeak && SmoothFloors::Material(hit.material) && SmoothFloors::Has(*a_actor.GetParentCell())) {
-			return Ground::kSmooth;
 		}
 		if (hit.surface == Surface::kWood) {
 			return Ground::kWood;

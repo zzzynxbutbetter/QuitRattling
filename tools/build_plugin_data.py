@@ -93,14 +93,6 @@ SLIDES = {
 SLIDES.update({"Sprint" + name: {**recipe, "seconds": SPRINT_SLIDE_SECONDS} for name, recipe in list(SLIDES.items())})
 SLIDE_VARIANTS = 6
 SLIDE_LEVEL = -26  # dB RMS
-# The squeak of a sole on a clean floor: a short scuff with the bathroom mirror being wiped, far higher.
-SQUEAK_SCUFFS = [SWEEP + "a_01", SWEEP + "a_02"]
-SQUEAK_THUD = "phy\\generic\\phy_generic_dirt_medium_h_01"  # only its low end: the weight behind the foot
-SQUEAK_SOURCE = "amb\\interiors\\chargenplayerhouse\\amb_int_chargenplayerhousebathroom_mirrorwipe_01"
-# The squeaks within it: start and length in seconds, and the pitch each has there.
-WIPE_SQUEAKS = [(0.93, 0.23, 538), (0.41, 0.17, 602), (1.47, 0.21, 344), (0.67, 0.12, 430)]
-SQUEAK_PITCH = 3300  # Hz, what they are brought to
-ROOM_MIX = -8  # dB, the room's level against the dry squeak
 CANOPY_LEVEL = -28  # dB RMS over the first second
 # Baked-in space around it: when the first and last returns come back, how many there are and their
 # level against the dry sound.
@@ -115,9 +107,7 @@ SOUNDS = ["ClothUp", "ClothDown", "GearMetal", "RustleLight", "RustleHeavy",
           "StickSnap", "HitConcreteWalk", "HitConcreteRun", "HitConcreteSprint", "HitWoodWalk",
           "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy", "ClothMove", "GearMove",
           "Pebbles", "SlideConcrete", "SlideWood", "SlideMetal", "SlideDirt", "SlideGravel",
-          "SlideSmooth",
           "SprintSlideConcrete", "SprintSlideWood", "SprintSlideMetal", "SprintSlideDirt", "SprintSlideGravel",
-          "SprintSlideSmooth",
           "WoodDebris", "MetalDebris", "GlassDebris", "Trash", "Meat", "WoodCreak"]
 # The game picks among a descriptor's files by itself, so each take of the leaves overhead has its
 # own, for the plugin to choose from.
@@ -176,13 +166,6 @@ def walk_fallbacks(out, archives):
             out[name].append(found[0])
         if "creak" in recipe:
             out[name] += sorted(n for n in archives.files if n.startswith("sound\\fx\\" + recipe["creak"][0]))
-    squeaks = []
-    for path in SQUEAK_SCUFFS + [SQUEAK_THUD, SQUEAK_SOURCE]:
-        found = sorted(n for n in archives.files if n.startswith("sound\\fx\\" + path))
-        if not found:
-            raise SystemExit(f"the squeak slide: nothing matches {path}")
-        squeaks += found[:1]
-    out["SlideSmooth"] = out["SprintSlideSmooth"] = squeaks
     out["ClothMove"] = out["ClothUp"] + [f for f in out["ClothDown"] if f not in out["ClothUp"]]
     out["GearMove"] = out["GearMetal"]
     # Of the glass component sounds only 06 to 14 suit; the picker can't flag part of a sound.
@@ -399,87 +382,6 @@ def slide(layers, recipe, seed, creak=None):
     return limit(out * 10 ** (SLIDE_LEVEL / 20) / np.sqrt(np.mean(out ** 2)), 0)
 
 
-def shift(samples, ratio):
-    """Higher by `ratio` in pitch and no shorter."""
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-f", "f64le", "-ar", str(RATE), "-ac", "1", "-i", "-",
-                          "-af", f"rubberband=pitch={ratio}", "-f", "f64le", "-"],
-                         input=samples.tobytes(), check=True, capture_output=True).stdout
-    return np.frombuffer(raw, np.float64).copy()
-
-
-def wipe_squeaks(clip, pitch=SQUEAK_PITCH):
-    pieces = []
-    for at, seconds, was in WIPE_SQUEAKS:
-        piece = shift(clip[int(at * RATE):int((at + seconds) * RATE)], pitch / was)
-        spectrum = np.fft.rfft(piece)
-        frequency = np.fft.rfftfreq(len(piece), 1 / RATE)
-        keep = 1.0 * ((frequency > 0.75 * pitch) & (frequency < 1.4 * pitch))  # the squeak
-        keep += 0.9 * ((frequency > 1.6 * pitch) & (frequency < 3.5 * pitch))  # and its overtones
-        piece = np.fft.irfft(spectrum * keep, len(piece))
-        rise, fall = min(RATE // 100, len(piece) // 4), len(piece) // 3
-        piece[:rise] *= np.linspace(0, 1, rise)
-        piece[-fall:] *= np.cos(np.linspace(0, np.pi / 2, fall)) ** 2
-        pieces.append(piece / np.abs(piece).max())
-    return pieces
-
-
-def room(dry, random):
-    """A hard-walled room around it: dense early returns that are gone within half a second."""
-    time = np.arange(int(RATE * 0.4)) / RATE
-    impulse = random.standard_normal(len(time)) * np.exp(-time / 0.065)
-    impulse[time < 0.008] = 0
-    for at, level in ((0.011, 6.0), (0.017, 4.5), (0.029, 3.5)):
-        impulse[int(at * RATE)] += level
-    frequency = np.fft.rfftfreq(len(impulse), 1 / RATE)
-    impulse = np.fft.irfft(np.fft.rfft(impulse) / np.sqrt(1 + (frequency / 7000) ** 2), len(impulse))
-    size = len(dry) + len(impulse)
-    wet = np.fft.irfft(np.fft.rfft(dry, size) * np.fft.rfft(impulse, size), size)
-    wet *= 10 ** (ROOM_MIX / 20) * np.linalg.norm(dry) / np.linalg.norm(wet)
-    wet[:len(dry)] += dry
-    fade = int(RATE * 0.15)
-    wet[-fade:] *= np.cos(np.linspace(0, np.pi / 2, fade)) ** 2
-    return wet
-
-
-def squeak_slide(scuffs, thud, chirps, seconds, seed):
-    """A sole catching on a polished floor: the scuff dies away fast, with one chirp early in it and,
-    in a longer slide, more of them as it goes."""
-    random = np.random.default_rng(seed)
-    size = int(RATE * seconds)
-    scuff = high_pass(trim_start(scuffs[seed % len(scuffs)]), 150)[:size]
-    scuff = np.pad(scuff, (0, size - len(scuff)))
-    scuff = scuff / np.maximum(envelope(scuff, 0.05), 1e-9) ** 0.6
-    scuff *= np.exp(-np.arange(size) / (RATE * 0.035))  # gone quickly, or it sounds like cloth
-    spectrum = np.fft.rfft(scuff)
-    frequency = np.fft.rfftfreq(size, 1 / RATE)
-    scuff = np.fft.irfft(spectrum / np.sqrt(1 + (frequency / 11000) ** 4), size)
-    spectrum = np.fft.rfft(scuff)  # its top lifted, as the sweep has little of it
-    scuff = np.fft.irfft(spectrum * (1 + 0.6 / (1 + (5000 / np.maximum(frequency, 1)) ** 4)), size)
-    # Eased in and kept under the squeak, or the start is heard as a burst of hiss.
-    ease = int(RATE * 0.05)
-    scuff[:ease] *= np.linspace(0.15, 1, ease) ** 2
-    out = 0.55 * scuff / np.sqrt(np.mean(scuff ** 2))
-    low = trim_start(thud)[:size]
-    low = np.pad(low, (0, size - len(low)))
-    low = np.fft.irfft(np.fft.rfft(low) / np.sqrt(1 + (frequency / 300) ** 6), size)
-    low = high_pass(low, 80) * np.exp(-np.arange(size) / (RATE * 0.05))
-    out += 0.8 * low / np.sqrt(np.mean(low ** 2))
-    at, level = 0.03, 1.0
-    for i in range(1 + int(seconds / 0.3)):
-        piece = resample(chirps[(seed + i) % len(chirps)], random.uniform(0.93, 1.08))
-        start = int(at * RATE)
-        ring = np.exp(-np.arange(int(RATE * 0.12)) / (RATE * 0.025))
-        tail = np.sin(2 * np.pi * np.argmax(np.abs(np.fft.rfft(piece))) * RATE / len(piece) * np.arange(len(ring)) / RATE)
-        piece = np.concatenate((piece, 0.25 * ring * tail))[:size - start]  # the floor rings on a moment
-        out[start:start + len(piece)] += 5.5 * level * piece
-        at, level = at + random.uniform(0.14, 0.24), level * 0.6
-    rise, fall = int(RATE * 0.006), int(RATE * 0.06)
-    out[:rise] *= np.linspace(0, 1, rise)
-    out[-fall:] *= np.cos(np.linspace(0, np.pi / 2, fall)) ** 2
-    level = 10 ** (SLIDE_LEVEL / 20) / np.sqrt(np.mean(out ** 2))  # before the room's tail thins the average
-    return limit(room(out, random) * level, 0)
-
-
 def canopy(clips, seed):
     """A light stir overhead, as from someone brushing the tree: a few short, thin pieces of the
     clips, one after another, dying away."""
@@ -546,11 +448,6 @@ def make_audio(out, archives, folder):
             made[name] = [canopy(clips, LEAF_TAKES.index(name))]
         elif name == "WoodCreak":
             made[name] = [piece for c in clips for piece in creaks(c)]
-        elif name.endswith("SlideSmooth"):
-            count = len(SQUEAK_SCUFFS) + 1  # and the thud
-            chirps = wipe_squeaks(clips[count])
-            seconds = SPRINT_SLIDE_SECONDS if name.startswith("Sprint") else SLIDE_SECONDS
-            made[name] = [squeak_slide(clips[:count - 1], clips[count - 1], chirps, seconds, seed) for seed in range(SLIDE_VARIANTS)]
         elif name in SLIDES:
             layers = list(zip(clips, (level for _, level in SLIDES[name]["layers"])))
             pieces = [p for c in clips[len(layers):] for p in creaks(c)]
@@ -632,18 +529,6 @@ def mesh_list(picks):
     return "\n".join(lines) + "\n"
 
 
-def smooth_cells():
-    """The cells judged smooth on the picker's Cells page, as the plugin reads them."""
-    path = REPO / "data" / "smooth_cells.json"
-    cells = json.loads(path.read_text("utf-8")) if path.exists() else {}
-    lines = ["# Cells whose floors squeak; chosen on the picker's Cells page."]
-    for key, cell in sorted(cells.items()):
-        if cell["smooth"]:
-            plugin_name, form = key.split("|")
-            lines.append(f"{plugin_name}\t{form}\t{cell['name'] or cell['edid']}")
-    return "\n".join(lines) + "\n"
-
-
 def main():
     picks = json.loads(PICKS.read_text("utf-8"))
     data_dir = game_data_dir()
@@ -665,7 +550,6 @@ def main():
     made = make_audio(out, archives, target / "Sound" / "FX" / "QuitRattling")
     (target / "QuitRattling.esl").write_bytes(plugin(made, template_fields(data_dir)))
     (plugins / "QuitRattling_meshes.tsv").write_text(mesh_list(picks), "utf-8", newline="\n")
-    (plugins / "QuitRattling_smooth.txt").write_text(smooth_cells(), "utf-8", newline="\n")
     if not (plugins / "QuitRattling.ini").exists():  # keep the user's edits
         shutil.copy(REPO / "data" / "QuitRattling.ini", plugins / "QuitRattling.ini")
     print(f"wrote {target}")
