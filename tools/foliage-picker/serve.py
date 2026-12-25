@@ -21,12 +21,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
+from cells import Cells, material_name
 from gamedata import Archives, masters, parse_nif, records, subrecords, zstring
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 CACHE = REPO / "build" / "foliage-picker"
 PICKS = REPO / "data" / "foliage_picks.json"
+CELLS = REPO / "data" / "smooth_cells.json"
 PLUGINS = ["Fallout4", "DLCRobot", "DLCworkshop01", "DLCCoast", "DLCworkshop02",
            "DLCworkshop03", "DLCNukaWorld"]
 VEGETATION = re.compile(r"(^|\\)landscape\\(plants|trees|grass|forest|vines)\\"
@@ -191,13 +193,14 @@ def dimensions(shapes):
 class Picker:
     def __init__(self):
         data_dir = game_data_dir()
-        stems = PLUGINS + [f"{p} - {s}" for p in PLUGINS for s in ("Main", "Meshes", "MeshesExtra", "Sounds", "Materials")]
+        stems = PLUGINS + [f"{p} - {s}" for p in PLUGINS for s in ("Main", "Meshes", "MeshesExtra", "Sounds", "Materials", "Interface")]
         paths = [data_dir / f"{s}.ba2" for s in stems]
         paths += [p for plugin in PLUGINS for p in sorted(data_dir.glob(f"{plugin} - Textures*.ba2"))]
         print("indexing archives ...", flush=True)
         self.archives = Archives(paths)
         self.catalog = build_catalog(data_dir, self.archives)
         self.lock = threading.Lock()
+        self.data_dir, self.cells, self.cell_lock = data_dir, None, threading.Lock()
         print("measuring meshes ...", flush=True)
         for mesh in self.catalog["meshes"]:
             try:
@@ -216,13 +219,21 @@ class Picker:
                 target.write_bytes(make())
         return target.read_bytes()
 
-    def mesh(self, model):
+    def cell_data(self):
+        with self.cell_lock:  # read on first use: the meshes page doesn't need it
+            if not self.cells:
+                self.cells = Cells(self.data_dir, PLUGINS, self.archives)
+        return self.cells
+
+    def mesh(self, model, swap=""):
         name = find_file(self.archives, model, "meshes")
         if not name:
             raise KeyError(model)
+        swaps = self.cell_data().swaps.get(swap, {}) if swap else {}
         shapes = []
         for shape in parse_nif(self.archives.read(name)):
-            texture = self.material_texture(shape["material"]) or find_file(self.archives, shape["texture"] or "-", "textures")
+            material = swaps.get(material_name(shape["material"]), shape["material"])
+            texture = self.material_texture(material) or find_file(self.archives, shape["texture"] or "-", "textures")
             shapes.append({"positions": [round(c, 2) for p in shape["positions"] for c in p],
                            "uvs": [round(c, 4) for p in shape["uvs"] for c in p],
                            "indices": shape["indices"], "texture": texture})
@@ -294,7 +305,14 @@ def handler_for(picker, port):
                 elif url.path == "/api/picks":
                     self.json(json.loads(PICKS.read_text("utf-8")) if PICKS.exists() else {})
                 elif url.path == "/api/mesh":
-                    self.json(picker.mesh(name))
+                    self.json(picker.mesh(name, parse_qs(url.query).get("swap", [""])[0]))
+                elif url.path == "/cells":
+                    self.reply((HERE / "cells.html").read_bytes(), "text/html; charset=utf-8")
+                elif url.path == "/api/cells":
+                    self.json({"cells": picker.cell_data().list(),
+                               "picks": json.loads(CELLS.read_text("utf-8")) if CELLS.exists() else {}})
+                elif url.path == "/api/cell":
+                    self.json(picker.cell_data().contents(name))
                 elif url.path == "/texture":
                     self.reply(picker.texture(name), "image/png")
                 elif url.path == "/sound":
@@ -307,14 +325,15 @@ def handler_for(picker, port):
 
         def do_POST(self):
             # JSON-only and same-host, so another web page can't write the picks file.
-            if (self.headers.get("Host") not in hosts or self.path != "/api/picks"
+            target = {"/api/picks": PICKS, "/api/cells": CELLS}.get(self.path)
+            if (self.headers.get("Host") not in hosts or not target
                     or self.headers.get("Content-Type") != "application/json"):
                 return self.json({"error": "forbidden"}, 403)
             picks = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-            PICKS.parent.mkdir(exist_ok=True)
-            temp = PICKS.with_suffix(".tmp")
+            target.parent.mkdir(exist_ok=True)
+            temp = target.with_suffix(".tmp")
             temp.write_text(json.dumps(picks, indent=2, sort_keys=True) + "\n", "utf-8")
-            temp.replace(PICKS)
+            temp.replace(target)
             self.json({"ok": True})
 
     return Handler

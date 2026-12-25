@@ -82,14 +82,22 @@ and stairs).
 
 A false squeak is worse than a missed one, so all of these must hold:
 
-- The interior cell is ticked in the menu ("Smooth floors in this cell"), kept in
-  `QuitRattling_smooth.txt` by plugin and local form ID. Nothing is ticked by default. The material
+- The interior cell is marked smooth on the picker's Cells page (`data/smooth_cells.json`; the build
+  script writes `QuitRattling_smooth.txt`, by plugin and local form ID). The material
   tag alone can't do it: Institute floors are tagged plain `Metal`, as rusty sheet is.
 - The ground's material is, by whole name, Metal, MetalSolid, Glass, Plastic, CeramicMedium or vinyl
   tile: no stairs, hollow grating, stone or soil.
 - No debris, sticks or corpse under the actor, and no power armor.
 
-A ticked cell covers every qualifying surface in it. Flagging single floor pieces was set aside:
+The Cells page draws a cell from its static references, with each texture swap, under a cut height
+that hides ceilings, and tints the meshes that hold a squeaking material anywhere (walls too, so the
+tint is a guide). Judging in the menu was dropped: standing in one spot doesn't show a whole cell.
+
+**Potential** cells are a guess to speed up judging, never a mark: at least 6 floor pieces, and 60%
+of them, carry a squeaking material without grimy textures. Plain `Metal` counts only for the
+Institute, hightech-floor and vault kits. Ruins that reuse those kits still show up.
+
+A marked cell covers every qualifying surface in it. Flagging single floor pieces was set aside:
 static pieces are merged into precombines, and telling which is underfoot is unproven.
 
 The sound is a scuff from the sweep foley with a low thud and, over it, a squeak from the bathroom

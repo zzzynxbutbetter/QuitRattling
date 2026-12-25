@@ -48,9 +48,10 @@ src/
   GearShuffle     — cloth movement, worn-gear rattle and foot slides
   Foliage         — mesh list, nearby plant scan, rustle and trunk hits
   Impact          — wall bumps: ray, collision material
-  SmoothFloors    — cells ticked for squeaking slides
+  SmoothFloors    — cells approved for squeaking slides
 tools/
-  foliage-picker/       — web page to flag meshes and sounds into data/foliage_picks.json
+  foliage-picker/       — web pages to flag meshes and sounds into data/foliage_picks.json, and
+                          smooth-floor cells (/cells) into data/smooth_cells.json
   build_plugin_data.py  — picks to levelled audio, QuitRattling.esl, mesh list and ini in the MO2 mod folder
 ```
 

@@ -632,6 +632,18 @@ def mesh_list(picks):
     return "\n".join(lines) + "\n"
 
 
+def smooth_cells():
+    """The cells judged smooth on the picker's Cells page, as the plugin reads them."""
+    path = REPO / "data" / "smooth_cells.json"
+    cells = json.loads(path.read_text("utf-8")) if path.exists() else {}
+    lines = ["# Cells whose floors squeak; chosen on the picker's Cells page."]
+    for key, cell in sorted(cells.items()):
+        if cell["smooth"]:
+            plugin_name, form = key.split("|")
+            lines.append(f"{plugin_name}\t{form}\t{cell['name'] or cell['edid']}")
+    return "\n".join(lines) + "\n"
+
+
 def main():
     picks = json.loads(PICKS.read_text("utf-8"))
     data_dir = game_data_dir()
@@ -653,6 +665,7 @@ def main():
     made = make_audio(out, archives, target / "Sound" / "FX" / "QuitRattling")
     (target / "QuitRattling.esl").write_bytes(plugin(made, template_fields(data_dir)))
     (plugins / "QuitRattling_meshes.tsv").write_text(mesh_list(picks), "utf-8", newline="\n")
+    (plugins / "QuitRattling_smooth.txt").write_text(smooth_cells(), "utf-8", newline="\n")
     if not (plugins / "QuitRattling.ini").exists():  # keep the user's edits
         shutil.copy(REPO / "data" / "QuitRattling.ini", plugins / "QuitRattling.ini")
     print(f"wrote {target}")

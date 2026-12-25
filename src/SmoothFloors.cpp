@@ -8,8 +8,7 @@ namespace SmoothFloors
 
 		// Each line is a plugin, a form ID local to it and the cell's name, split by tabs. The first two
 		// hold in any load order.
-		std::map<std::string, std::string> cells;
-		std::mutex                         lock;  // the menu renders on another thread
+		std::set<std::string> cells;
 
 		std::string Key(const RE::TESObjectCELL& a_cell)
 		{
@@ -21,7 +20,6 @@ namespace SmoothFloors
 
 	void Load()
 	{
-		const std::scoped_lock guard{ lock };
 		cells.clear();
 		std::ifstream file(kPath);
 		for (std::string line; std::getline(file, line);) {
@@ -30,7 +28,7 @@ namespace SmoothFloors
 				continue;
 			}
 			const auto second = line.find('\t', first + 1);
-			cells[line.substr(0, second)] = second == std::string::npos ? "" : line.substr(second + 1);
+			cells.insert(line.substr(0, second));
 		}
 		REX::INFO("{} cells with smooth floors", cells.size());
 	}
@@ -40,31 +38,7 @@ namespace SmoothFloors
 		if (!a_cell.IsInterior()) {
 			return false;
 		}
-		const auto             key = Key(a_cell);
-		const std::scoped_lock guard{ lock };
-		return cells.contains(key);
-	}
-
-	void Set(const RE::TESObjectCELL& a_cell, bool a_smooth)
-	{
-		const auto key = Key(a_cell);
-		if (key.empty() || !a_cell.IsInterior()) {
-			return;
-		}
-		const std::scoped_lock guard{ lock };
-		if (a_smooth) {
-			cells[key] = RE::TESFullName::GetFullName(a_cell);
-		} else {
-			cells.erase(key);
-		}
-		std::ofstream file(kPath, std::ios::trunc);
-		file << "# Quit Rattling: cells whose floors squeak. Ticked in the menu.\n";
-		for (const auto& [cell, name] : cells) {
-			file << cell << '\t' << name << '\n';
-		}
-		if (!file) {
-			REX::WARN("Couldn't save QuitRattling_smooth.txt");
-		}
+		return cells.contains(Key(a_cell));
 	}
 
 	bool Material(std::string_view a_name)

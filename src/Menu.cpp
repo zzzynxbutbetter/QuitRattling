@@ -1,7 +1,6 @@
 #include "Menu.h"
 
 #include "Settings.h"
-#include "SmoothFloors.h"
 
 #include "F4SEMenuFramework.h"
 
@@ -78,26 +77,6 @@ namespace Menu
 			ImGui::PopID();
 		}
 
-		// Approves the cell the player is in for squeaking slides.
-		void SmoothCell()
-		{
-			const auto player = RE::PlayerCharacter::GetSingleton();
-			const auto cell = player ? player->GetParentCell() : nullptr;
-			if (!cell || !cell->IsInterior()) {
-				ImGui::TextDisabled("Smooth floors can only be ticked indoors.");
-				return;
-			}
-			bool smooth = SmoothFloors::Has(*cell);
-			if (ImGui::Checkbox("Smooth floors in this cell", &smooth)) {
-				SmoothFloors::Set(*cell, smooth);
-			}
-			if (ImGui::IsItemHovered()) {
-				ImGui::SetTooltip("%s",
-					"Foot slides squeak on hard, smooth floors here. Only tick places that are clean throughout. "
-					"Saved at once, and not touched by Reset everything.");
-			}
-		}
-
 		void __stdcall Render()
 		{
 			using V = Settings::Values;
@@ -142,7 +121,6 @@ namespace Menu
 				Sound("Walls and trees", &V::impactOn, &V::impact, "Running into a wall or a tree trunk.");
 				Sound("Foot slides", &V::slideOn, &V::slide, "Stopping from a run, or turning sharply.");
 				Number("Turn angle for a slide", &V::slideAngle, 180.0F, 60.0F, "%.0f");
-				SmoothCell();
 			}
 
 			if (Header("Other characters")) {
