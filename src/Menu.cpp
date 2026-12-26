@@ -48,20 +48,12 @@ namespace Menu
 			ImGui::PopID();
 		}
 
-		bool Header(const char* a_label)
-		{
-			return ImGui::CollapsingHeader(a_label, ImGui::ImGuiTreeNodeFlags_DefaultOpen);
-		}
-
 		// A switch for cloth or gear, and a volume per motion.
-		void Motions(const char* a_header, bool Settings::Values::*a_on, Settings::Volumes Settings::Values::*a_volumes)
+		void Motions(const char* a_id, bool Settings::Values::*a_on, Settings::Volumes Settings::Values::*a_volumes)
 		{
 			static constexpr const char* kLabels[Settings::kMotions] = { "Walking", "Running", "Sprinting", "Turning",
 				"Crouching and standing up", "Jumping", "Landing", "Stopping and leaning" };
-			if (!Header(a_header)) {
-				return;
-			}
-			ImGui::PushID(a_header);
+			ImGui::PushID(a_id);
 			changed |= ImGui::Checkbox("Enabled", &(Settings::values.*a_on));
 			for (std::size_t i = 0; i < Settings::kMotions; ++i) {
 				auto& volume = (Settings::values.*a_volumes)[i];
@@ -77,63 +69,11 @@ namespace Menu
 			ImGui::PopID();
 		}
 
-		void __stdcall Render()
+		using V = Settings::Values;
+
+		void __stdcall General()
 		{
-			using V = Settings::Values;
 			Number("Master volume", &V::master);
-
-			Motions("Cloth", &V::clothOn, &V::cloth);
-			Motions("Metal gear (worn metal armor)", &V::gearOn, &V::gear);
-
-			if (Header("World sounds")) {
-				Sound("Bush rustle", &V::foliageOn, &V::foliage, "Pushing through plants.");
-				Sound("Leaves above", &V::leavesOn, &V::leaves, "Branches shaking overhead.");
-				Number("Fast movement volume", &V::fastVolume, 2.0F, 1.0F);
-				if (ImGui::IsItemHovered()) {
-					ImGui::SetTooltip("%s",
-						"How much louder bush, stick and pebble sounds get when sprinting or at MAIM speed 11. 1 is no boost. "
-						"Volume never goes past full, so a slider near 1 leaves little room.");
-				}
-				Number("Walking volume", &V::slowVolume);
-				if (ImGui::IsItemHovered()) {
-					ImGui::SetTooltip("%s",
-						"Share of bush, stick and pebble volume left when walking (Caps Lock, or MAIM speed 5). It fades "
-						"to nothing below that and rises to the sliders above at speed 9. Crouched walking is silent.");
-				}
-			}
-
-			if (Header("Underfoot")) {
-				Number("Chance per footstep", &V::underChance);
-				if (ImGui::IsItemHovered()) {
-					ImGui::SetTooltip("%s", "How often a footstep on sticks or debris makes a sound. Wood creaks are rare by design.");
-				}
-				Sound("Stick snaps", &V::snapOn, &V::snap, "Stepping on dry wood and brush.");
-				Sound("Pebbles", &V::pebbleOn, &V::pebble, "Stepping onto loose rock and rubble.");
-				Sound("Wood debris", &V::woodDebrisOn, &V::woodDebris, "Stepping onto planks and broken wood.");
-				Sound("Metal debris", &V::metalDebrisOn, &V::metalDebris, "Stepping onto scrap metal.");
-				Sound("Glass", &V::glassOn, &V::glass, "Stepping onto broken glass.");
-				Sound("Trash", &V::trashOn, &V::trash, "Stepping onto litter.");
-				Sound("Corpses", &V::meatOn, &V::meat, "Stepping on dead animals and ghouls. Dead robots and synths use Metal debris.");
-				Sound("Wood creaks", &V::creakOn, &V::creak, "Now and then, walking on a wooden floor.");
-			}
-
-			if (Header("Impacts and footing")) {
-				Sound("Walls and trees", &V::impactOn, &V::impact, "Running into a wall or a tree trunk.");
-				Sound("Foot slides", &V::slideOn, &V::slide, "Stopping from a run, or turning sharply.");
-				Number("Turn angle for a slide", &V::slideAngle, 180.0F, 60.0F, "%.0f");
-			}
-
-			if (Header("Wet gear")) {
-				Sound("Dripping", &V::dripOn, &V::drip, "Water running off after wading or swimming, for up to 20 seconds.");
-				Sound("Wet footsteps", &V::squelchOn, &V::squelch, "A squelch on each step, fading as the clothes dry.");
-			}
-
-			if (Header("Other characters")) {
-				Sound("NPC volume", &V::npcOn, &V::npc, "Sounds made by NPCs, on top of the volumes above.");
-				Number("NPC bushes and sticks", &V::npcPlants, 1.0F, 0.0F, "%.2f");
-				Number("NPC distance", &V::npcDistance, 3500.0F, 500.0F, "%.0f");
-				Number("NPC count", &V::npcCount, 20.0F, 1.0F, "%.0f");
-			}
 
 			ImGui::Separator();
 			changed |= ImGui::Checkbox("Log every sound", &Settings::values.debug);
@@ -142,6 +82,65 @@ namespace Menu
 				Settings::values = defaults;
 				changed = true;
 			}
+		}
+
+		void __stdcall Cloth() { Motions("Cloth", &V::clothOn, &V::cloth); }
+
+		void __stdcall MetalGear() { Motions("Gear", &V::gearOn, &V::gear); }
+
+		void __stdcall World()
+		{
+			Sound("Bush rustle", &V::foliageOn, &V::foliage, "Pushing through plants.");
+			Sound("Leaves above", &V::leavesOn, &V::leaves, "Branches shaking overhead.");
+			Number("Fast movement volume", &V::fastVolume, 2.0F, 1.0F);
+			if (ImGui::IsItemHovered()) {
+				ImGui::SetTooltip("%s",
+					"How much louder bush, stick and pebble sounds get when sprinting or at MAIM speed 11. 1 is no boost. "
+					"Volume never goes past full, so a slider near 1 leaves little room.");
+			}
+			Number("Walking volume", &V::slowVolume);
+			if (ImGui::IsItemHovered()) {
+				ImGui::SetTooltip("%s",
+					"Share of bush, stick and pebble volume left when walking (Caps Lock, or MAIM speed 5). It fades "
+					"to nothing below that and rises to the sliders above at speed 9. Crouched walking is silent.");
+			}
+		}
+
+		void __stdcall Underfoot()
+		{
+			Number("Chance per footstep", &V::underChance);
+			if (ImGui::IsItemHovered()) {
+				ImGui::SetTooltip("%s", "How often a footstep on sticks or debris makes a sound. Wood creaks are rare by design.");
+			}
+			Sound("Stick snaps", &V::snapOn, &V::snap, "Stepping on dry wood and brush.");
+			Sound("Pebbles", &V::pebbleOn, &V::pebble, "Stepping onto loose rock and rubble.");
+			Sound("Wood debris", &V::woodDebrisOn, &V::woodDebris, "Stepping onto planks and broken wood.");
+			Sound("Metal debris", &V::metalDebrisOn, &V::metalDebris, "Stepping onto scrap metal.");
+			Sound("Glass", &V::glassOn, &V::glass, "Stepping onto broken glass.");
+			Sound("Trash", &V::trashOn, &V::trash, "Stepping onto litter.");
+			Sound("Corpses", &V::meatOn, &V::meat, "Stepping on dead animals and ghouls. Dead robots and synths use Metal debris.");
+			Sound("Wood creaks", &V::creakOn, &V::creak, "Now and then, walking on a wooden floor.");
+		}
+
+		void __stdcall Impacts()
+		{
+			Sound("Walls and trees", &V::impactOn, &V::impact, "Running into a wall or a tree trunk.");
+			Sound("Foot slides", &V::slideOn, &V::slide, "Stopping from a run, or turning sharply.");
+			Number("Turn angle for a slide", &V::slideAngle, 180.0F, 60.0F, "%.0f");
+		}
+
+		void __stdcall WetGear()
+		{
+			Sound("Dripping", &V::dripOn, &V::drip, "Water running off after wading or swimming, for up to 20 seconds.");
+			Sound("Wet footsteps", &V::squelchOn, &V::squelch, "A squelch on each step, fading as the clothes dry.");
+		}
+
+		void __stdcall Others()
+		{
+			Sound("NPC volume", &V::npcOn, &V::npc, "Sounds made by NPCs, on top of the volumes above.");
+			Number("NPC bushes and sticks", &V::npcPlants, 1.0F, 0.0F, "%.2f");
+			Number("NPC distance", &V::npcDistance, 3500.0F, 500.0F, "%.0f");
+			Number("NPC count", &V::npcCount, 20.0F, 1.0F, "%.0f");
 		}
 
 		void __stdcall OnMenuEvent(F4SEMenuFramework::Events::Type a_type)
@@ -160,7 +159,14 @@ namespace Menu
 			return;
 		}
 		F4SEMenuFramework::SetSection("Quit Rattling");
-		F4SEMenuFramework::AddSectionItem("Settings", Render);
+		F4SEMenuFramework::AddSectionItem("General", General);
+		F4SEMenuFramework::AddSectionItem("Cloth", Cloth);
+		F4SEMenuFramework::AddSectionItem("Metal gear", MetalGear);
+		F4SEMenuFramework::AddSectionItem("World sounds", World);
+		F4SEMenuFramework::AddSectionItem("Underfoot", Underfoot);
+		F4SEMenuFramework::AddSectionItem("Impacts and footing", Impacts);
+		F4SEMenuFramework::AddSectionItem("Wet gear", WetGear);
+		F4SEMenuFramework::AddSectionItem("Other characters", Others);
 		F4SEMenuFramework::Events::Register(OnMenuEvent);
 		REX::INFO("Menu registered");
 	}
