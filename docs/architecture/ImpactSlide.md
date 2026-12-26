@@ -28,6 +28,7 @@ The ray setup is GunsAreHeavy's `RaycastUtils`, and works on every runtime (NG/A
 - **Material:** `GetMaterialForShape` is Address Library 1349330 on 1.10.163 and 2278083 on NG/AE. The
   NG/AE number comes from the AE 1.11.191 symbol list in `BethesdaGhidraScripts/extras`, and is in
   all four NG and AE databases.
-- **Collision mask:** 1.10.163 reads the engine's table (ID 0x729f7). No NG/AE ID for it is known, so
-  there it is built from the `COLL` records. The two agree on 1.10.163
-  (`01D06BCAFD537EBF`, printed by the log on the first cast).
+- **Collision mask:** built from the `COLL` records on every runtime, so no address or raw offset is
+  needed and 1.10.163 playtesting covers the NG/AE path. On 1.10.163 it matched the engine's own table
+  (`01D06BCAFD537EBF`). A plugin that changes that table while the game runs would be missed. The log
+  prints the mask on the first cast.

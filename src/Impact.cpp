@@ -74,47 +74,30 @@ namespace Impact
 
 		// The layers a character controller collides with, from the collision layer records, which
 		// every runtime reads the same way. A pair listed by either layer collides.
-		std::uint64_t MaskFromRecords()
-		{
-			std::uint64_t mask = 0;
-			for (const auto layer : RE::TESDataHandler::GetSingleton()->GetFormArray<RE::BGSCollisionLayer>()) {
-				if (!layer || layer->collisionIdx >= 64) {
-					continue;
-				}
-				for (const auto other : layer->collidesWith) {
-					if (!other || other->collisionIdx >= 64) {
-						continue;
-					}
-					if (layer->collisionIdx == kCharController) {
-						mask |= 1ULL << other->collisionIdx;
-					}
-					if (other->collisionIdx == kCharController) {
-						mask |= 1ULL << layer->collisionIdx;
-					}
-				}
-			}
-			return mask;
-		}
-
-		// The engine's own table on 1.10.163, the one runtime where its address is known.
 		std::uint64_t CharacterMask()
 		{
-			static const auto records = MaskFromRecords();
-			if (!REX::FModule::IsRuntimeOG()) {
-				return records;
-			}
-			static const auto filterRoot = REL::Relocation<std::uintptr_t*>{ REL::ID(0x729f7) };
-			const auto        base = *filterRoot;
-			if (!base) {
-				return 0;
-			}
-			const auto engine = *reinterpret_cast<const std::uint64_t*>(base + 0x1A0 + kCharController * 8);
-			static bool compared = false;
-			if (!compared) {
-				compared = true;
-				REX::INFO("Character collision mask: engine {:016X}, records {:016X}", engine, records);
-			}
-			return engine;
+			static const auto mask = [] {
+				std::uint64_t found = 0;
+				for (const auto layer : RE::TESDataHandler::GetSingleton()->GetFormArray<RE::BGSCollisionLayer>()) {
+					if (!layer || layer->collisionIdx >= 64) {
+						continue;
+					}
+					for (const auto other : layer->collidesWith) {
+						if (!other || other->collisionIdx >= 64) {
+							continue;
+						}
+						if (layer->collisionIdx == kCharController) {
+							found |= 1ULL << other->collisionIdx;
+						}
+						if (other->collisionIdx == kCharController) {
+							found |= 1ULL << layer->collisionIdx;
+						}
+					}
+				}
+				REX::INFO("Character collision mask: {:016X}", found);
+				return found;
+			}();
+			return mask;
 		}
 
 		// Casts from a_from to a_to against what a character controller collides with.
