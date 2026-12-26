@@ -4,6 +4,24 @@ Only the 1.10.163 executable is available, both in Ghidra and for playtesting. *
 be verified on this machine**, so support for them rests on address mapping and on outside testers.
 Treat it as best-effort and say so in release notes.
 
+## Where it stands
+
+Every feature runs on NG and AE; none has been run there. Checked offline against the 1.10.980,
+1.10.984, 1.11.191 and 1.11.221 Address Library databases:
+
+| What | State |
+|---|---|
+| Function and global IDs in the library classes the plugin uses (341) | All resolve, apart from four it never calls |
+| Vtable IDs for `Actor` and `PlayerCharacter` | Resolve; table spacing matches 1.10.163 |
+| `GetMaterialForShape` | 2278083, from the AE symbol list |
+| Collision mask | Built from records, no address needed |
+| F4SE version data | Declares Address Library and NG and AE layouts, so their F4SE should load it |
+| Vtable slots: `Actor::Update` 0xCF, animation event sink 1 | **Unverified**; the library assumes them unchanged |
+| Struct offsets: `bhkPickData` 0x0C and 0xA8, and the library's layouts | **Unverified** |
+
+An ID that doesn't resolve stops the game with an error from the library, so a wrong one shows at
+once.
+
 ## How to get NG/AE addresses, in order of preference
 
 1. **Library functions** that already carry `REL::VariantID{ og, ng }` in

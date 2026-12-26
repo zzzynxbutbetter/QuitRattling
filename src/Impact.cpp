@@ -34,7 +34,7 @@ namespace Impact
 				return 0;
 			}
 			using func_t = std::uint32_t (*)(const RE::hknpShape*, std::uint32_t);
-			static REL::Relocation<func_t> func{ REL::ID(1349330) };  // 1.10.163 only
+			static REL::Relocation<func_t> func{ REL::VariantID{ 1349330, 2278083 } };  // NG/AE untested
 			const auto shapeKey = *reinterpret_cast<const std::uint32_t*>(reinterpret_cast<const std::byte*>(&a_pick) + 0xA8);
 			return func(body->m_shape, shapeKey);
 		}
@@ -70,17 +70,62 @@ namespace Impact
 			return {};
 		}
 
+		constexpr std::uint32_t kCharController = 30;
+
+		// The layers a character controller collides with, from the collision layer records, which
+		// every runtime reads the same way. A pair listed by either layer collides.
+		std::uint64_t MaskFromRecords()
+		{
+			std::uint64_t mask = 0;
+			for (const auto layer : RE::TESDataHandler::GetSingleton()->GetFormArray<RE::BGSCollisionLayer>()) {
+				if (!layer || layer->collisionIdx >= 64) {
+					continue;
+				}
+				for (const auto other : layer->collidesWith) {
+					if (!other || other->collisionIdx >= 64) {
+						continue;
+					}
+					if (layer->collisionIdx == kCharController) {
+						mask |= 1ULL << other->collisionIdx;
+					}
+					if (other->collisionIdx == kCharController) {
+						mask |= 1ULL << layer->collisionIdx;
+					}
+				}
+			}
+			return mask;
+		}
+
+		// The engine's own table on 1.10.163, the one runtime where its address is known.
+		std::uint64_t CharacterMask()
+		{
+			static const auto records = MaskFromRecords();
+			if (!REX::FModule::IsRuntimeOG()) {
+				return records;
+			}
+			static const auto filterRoot = REL::Relocation<std::uintptr_t*>{ REL::ID(0x729f7) };
+			const auto        base = *filterRoot;
+			if (!base) {
+				return 0;
+			}
+			const auto engine = *reinterpret_cast<const std::uint64_t*>(base + 0x1A0 + kCharController * 8);
+			static bool compared = false;
+			if (!compared) {
+				compared = true;
+				REX::INFO("Character collision mask: engine {:016X}, records {:016X}", engine, records);
+			}
+			return engine;
+		}
+
 		// Casts from a_from to a_to against what a character controller collides with.
 		Hit Cast(RE::TESObjectCELL& a_cell, const RE::NiPoint3& a_from, const RE::NiPoint3& a_to)
 		{
 			// One pick object, reset per cast, as in GunsAreHeavy's RaycastUtils.
 			static RE::bhkPickData pick;
-			static const auto      filterRoot = REL::Relocation<std::uintptr_t*>{ REL::ID(0x729f7) };  // 1.10.163 only
-			const auto             base = *filterRoot;
-			if (!base) {
+			const auto             mask = CharacterMask();
+			if (!mask) {
 				return {};
 			}
-			constexpr std::uint32_t kCharController = 30;
 			// Layers that must not count as walls, by bit; see GunsAreHeavy's RaycastUtils.
 			constexpr std::uint64_t kIgnored = (1ULL << 3) | (1ULL << 7) | (1ULL << 12) | (1ULL << 16) | (1ULL << 22) |
 			                                   (1ULL << 24) | (1ULL << 26) | (1ULL << 28) | (1ULL << 30) | (1ULL << 33) |
@@ -89,7 +134,7 @@ namespace Impact
 			pick.Reset();
 			pick.SetStartEnd(a_from, a_to);
 			*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::byte*>(&pick) + 0x0C) = kCharController << 16;
-			pick.customCollideLayers = *reinterpret_cast<const std::uint64_t*>(base + 0x1A0 + kCharController * 8) & ~kIgnored;
+			pick.customCollideLayers = mask & ~kIgnored;
 			static_cast<void>(a_cell.Pick(pick));  // the hit object isn't needed
 			if (!pick.HasHit() || pick.GetHitFraction() >= 1.0F) {
 				return {};
@@ -129,7 +174,7 @@ namespace Impact
 		{
 			const auto& settings = Settings::values;
 			a_state.creakCooldown -= a_state.frameTime;
-			if (!a_state.stepped || a_state.inAir || a_state.speed < 15.0F || !REX::FModule::IsRuntimeOG()) {
+			if (!a_state.stepped || a_state.inAir || a_state.speed < 15.0F) {
 				return;
 			}
 			static std::minstd_rand engine{ std::random_device{}() };
@@ -172,9 +217,6 @@ namespace Impact
 
 	std::optional<Ground> GroundBelow(RE::Actor& a_actor, const RE::NiPoint3& a_position)
 	{
-		if (!REX::FModule::IsRuntimeOG()) {
-			return std::nullopt;
-		}
 		auto from = a_position;
 		from.z += 50.0F;
 		auto to = a_position;
@@ -221,7 +263,7 @@ namespace Impact
 		Hit        hit;
 		if (trunk) {
 			hit = { Surface::kWood, "tree trunk", 0.0F };
-		} else if (Actors::IsPlayer(a_actor) && REX::FModule::IsRuntimeOG()) {
+		} else if (Actors::IsPlayer(a_actor)) {
 			hit = WallAhead(*a_actor.GetParentCell(), a_state);
 		} else {
 			return;

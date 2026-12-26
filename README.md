@@ -4,8 +4,8 @@ Gear, foliage, footing and impact sounds for Fallout 4, mostly made from the gam
 clothes and armour rustle, bushes and debris sound underfoot, walls and trees can be run into, and
 NPCs and animals give themselves away the same way.
 
-Targets **Fallout 4 1.10.163 (pre-NG)**. It is built to load on NG and AE, but has never run on
-either; see [NG and AE](#ng-and-ae).
+Targets **Fallout 4 1.10.163 (pre-NG)**. Every feature is enabled on NG and AE, but has never run
+there; see [NG and AE](#ng-and-ae).
 
 **Beta.**
 
@@ -19,12 +19,11 @@ follow). This repository is for modders and contributors; tagged builds are also
 
 | | 1.10.163 | NG / AE |
 |---|---|---|
-| Cloth and gear, plants, debris, glass, tree trunks, wet gear, menu | Playtested | Untested |
-| Wall hits, foot slides, wood creaks, metal croaks | Playtested | Switched off: they use 1.10.163-only functions |
+| Every feature | Playtested | Enabled, never run |
 
-The untested parts rest on two vtable slots checked only against 1.10.163 (the player's update and
-actors' animation events), so a wrong one would most likely crash on load into a save. Reports are
-welcome: attach `Documents\My Games\Fallout4\F4SE\QuitRattling.log`. See
+The addresses it uses resolve in the NG and AE Address Library databases. Two vtable slots and a few
+struct offsets have only been checked on 1.10.163, so a crash on loading a save or on bumping into a
+wall is possible. Reports are welcome: attach `Documents\My Games\Fallout4\F4SE\QuitRattling.log`. See
 [docs/architecture/MultiRuntime.md](docs/architecture/MultiRuntime.md).
 
 ## Prerequisites
