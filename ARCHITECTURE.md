@@ -19,6 +19,7 @@ short comments describing *what*/*how*; the *why* lives in **one small file per 
 | File | Covers |
 |---|---|
 | [SoundPlayback](docs/architecture/SoundPlayback.md) | Playing a descriptor on any actor; vanilla sound sources; variety |
+| [Performance](docs/architecture/Performance.md) | What the mod costs per frame |
 | [MultiRuntime](docs/architecture/MultiRuntime.md) | NG/AE address mapping without those executables |
 | [KnownGaps](docs/architecture/KnownGaps.md) | Phases, risks and open questions |
 

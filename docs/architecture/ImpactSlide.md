@@ -29,5 +29,5 @@ The ray setup is GunsAreHeavy's `RaycastUtils`, and works on every runtime (NG/A
   NG/AE number comes from the AE 1.11.191 symbol list in `BethesdaGhidraScripts/extras`, and is in
   all four NG and AE databases.
 - **Collision mask:** 1.10.163 reads the engine's table (ID 0x729f7). No NG/AE ID for it is known, so
-  there it is built from the `COLL` records. The 1.10.163 log prints both on the first cast, to show
-  whether they agree.
+  there it is built from the `COLL` records. The two agree on 1.10.163
+  (`01D06BCAFD537EBF`, printed by the log on the first cast).
