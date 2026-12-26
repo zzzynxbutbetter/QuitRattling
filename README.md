@@ -1,9 +1,9 @@
 # Quit Rattling
 
-Gear, foliage and impact sounds for Fallout 4: your gear rustles, bushes give you away, and walls and
-sudden stops can be heard. NPCs make the same noises.
+Gear, foliage and impact sounds for Fallout 4: your gear rustles, bushes and sticks sound underfoot,
+and walls and sudden stops can be heard. NPCs make the same noises.
 
-**Early development: the plugin does nothing audible yet.** See [ARCHITECTURE.md](ARCHITECTURE.md).
+**In development and being playtested.** See [ARCHITECTURE.md](ARCHITECTURE.md).
 
 Targets **Fallout 4 1.10.163**. NG and AE are intended where possible, but are untested.
 

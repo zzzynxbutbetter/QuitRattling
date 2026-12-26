@@ -30,5 +30,5 @@ short comments describing *what*/*how*; the *why* lives in **one small file per 
 | [FoliageRustle](docs/architecture/FoliageRustle.md) | Bush and tree overlap rustle |
 | [WetGear](docs/architecture/WetGear.md) | Dripping and squelching after water |
 | [Menu](docs/architecture/Menu.md) | F4SE Menu Framework settings page |
-| [NPCNoise](docs/architecture/NPCNoise.md) | NPC sounds, detection events, PANPC compatibility |
+| [NPCSounds](docs/architecture/NPCSounds.md) | Sounds made by NPCs and how far they carry |
 | [ImpactSlide](docs/architecture/ImpactSlide.md) | Wall bumps, abrupt stops, foot scuffs and slides |

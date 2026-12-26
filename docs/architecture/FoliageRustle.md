@@ -24,8 +24,7 @@
   Speed 9 (`SpeedMult` 100); faster is louder, up to 1.4x (but never past full volume). A walk (Caps
   Lock) counts the same as running at MAIM 5 and gets `slowVolume`; below that it fades to nothing at
   MAIM 1. `SpeedMult` alone missed Caps Lock, so gait is read from speed divided by `SpeedMult`.
-  Crouched, anything at or below the walk point is silent. NPCs are not paced. Meant for later NPC
-  detection.
+  Crouched, anything at or below the walk point is silent. NPCs are not paced.
 - **Speeds come from the load order** (`Player_Default_MT`, `NPC_Sneaking`), because movement mods
   replace them: MAIM Speed makes them 130/300 standing and 90/165 crouched, against vanilla's 93/373.
   So a Caps Lock walk (130) really is close to a MAIM 5 run (150). The player's crouched type is

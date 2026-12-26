@@ -5,7 +5,7 @@
 ## What This Mod Does
 
 Adds gear, foliage and impact sounds to Fallout 4, mostly from vanilla audio, for the player and
-NPCs. NPCs can hear them, and PANPC compatibility is paramount.
+NPCs.
 
 ---
 

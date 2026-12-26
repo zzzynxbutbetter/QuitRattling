@@ -8,7 +8,7 @@ Sound playback, cloth and gear, wall bumps and foliage are built and being playt
 2. GearShuffle (built; lean missing).
 3. ImpactSlide (wall bumps built; stops and slides missing).
 4. FoliageRustle (built).
-5. **NPCNoise:** NPCs already make the sounds. Detection events may be dropped (undecided).
+5. **NPCSounds** (built).
 6. **Outside testing** on NG/AE.
 
 ## Not yet built
@@ -18,8 +18,6 @@ A debug overlay, to be ported from GunsAreHeavy.
 ## Ideas to explore
 
 - **Wet from rain:** the WetGear effect after standing out in rain, not only after water.
-- **Brushing (dropped):** a scrape along walls and doorways. It would be easily mistaken for the
-  cloth ruffle, muddying the mix.
 
 ## Risks
 
