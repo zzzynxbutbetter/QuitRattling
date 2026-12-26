@@ -124,31 +124,37 @@ namespace Impact
 			return {};
 		}
 
-		// Now and then a wooden floor gives underfoot.
+		// Now and then a wooden or metal floor gives underfoot.
 		void Creak(RE::Actor& a_actor, Actors::State& a_state)
 		{
+			const auto& settings = Settings::values;
 			a_state.creakCooldown -= a_state.frameTime;
-			if (!Settings::values.creakOn || a_state.inAir || a_state.speed < 15.0F || !REX::FModule::IsRuntimeOG()) {
-				return;
-			}
-			if (!a_state.stepped || a_state.creakCooldown > 0.0F) {
+			a_state.popCooldown -= a_state.frameTime;
+			if (!a_state.stepped || a_state.inAir || a_state.speed < 15.0F || !REX::FModule::IsRuntimeOG()) {
 				return;
 			}
 			static std::minstd_rand engine{ std::random_device{}() };
-			if (std::uniform_real_distribution<float>(0.0F, 1.0F)(engine) >= Settings::values.creakChance) {
+			const auto roll = [](float a_chance) {
+				return std::uniform_real_distribution<float>(0.0F, 1.0F)(engine) < a_chance;
+			};
+			const bool wood = settings.creakOn && a_state.creakCooldown <= 0.0F && roll(settings.creakChance);
+			const bool metal = settings.popOn && a_state.popCooldown <= 0.0F && roll(settings.popChance);
+			if (!wood && !metal) {
 				return;
 			}
 			auto from = a_state.position;
 			from.z += 50.0F;
 			auto to = a_state.position;
 			to.z -= 40.0F;
-			if (Cast(*a_actor.GetParentCell(), from, to).surface != Surface::kWood) {
+			const auto surface = Cast(*a_actor.GetParentCell(), from, to).surface;
+			const bool creak = wood && surface == Surface::kWood;
+			if (!creak && !(metal && surface == Surface::kMetal)) {
 				return;
 			}
-			a_state.creakCooldown = Settings::values.creakGap;
+			(creak ? a_state.creakCooldown : a_state.popCooldown) = creak ? settings.creakGap : settings.popGap;
 			// Another's has the volume of their stick snaps, as it gives them away too.
-			const auto volume = Actors::IsPlayer(a_actor) ? Settings::values.creak : Settings::values.npcPlants;
-			Sounds::Play(Sound::kWoodCreak, a_actor,
+			const auto volume = !Actors::IsPlayer(a_actor) ? settings.npcPlants : creak ? settings.creak : settings.pop;
+			Sounds::Play(creak ? Sound::kWoodCreak : Sound::kMetalPop, a_actor,
 				(a_state.sneaking ? 0.6F : 1.0F) * Actors::PaceFactor(a_actor, a_state) * volume);
 		}
 

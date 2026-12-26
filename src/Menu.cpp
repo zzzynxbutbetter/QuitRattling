@@ -124,6 +124,12 @@ namespace Menu
 					"Chance of a creak on each step on wood.");
 			}
 			Number("Seconds between creaks", &V::creakGap, 10.0F, 0.0F, "%.1f");
+			Sound("Metal pops", &V::popOn, &V::pop, "Now and then, walking on a metal floor.");
+			Number("Metal pop frequency", &V::popChance);
+			if (ImGui::IsItemHovered()) {
+				ImGui::SetTooltip("%s", "Chance of a pop on each step on metal.");
+			}
+			Number("Seconds between pops", &V::popGap, 10.0F, 0.0F, "%.1f");
 		}
 
 		void __stdcall Impacts()
@@ -142,7 +148,7 @@ namespace Menu
 		void __stdcall Others()
 		{
 			Sound("NPC volume", &V::npcOn, &V::npc, "Sounds made by NPCs, on top of the volumes above.");
-			Number("NPC bushes, sticks and creaks", &V::npcPlants, 1.0F, 0.0F, "%.2f");
+			Number("NPC bushes, sticks, creaks and pops", &V::npcPlants, 1.0F, 0.0F, "%.2f");
 			Number("NPC distance", &V::npcDistance, 3500.0F, 500.0F, "%.0f");
 			Number("NPC count", &V::npcCount, 20.0F, 1.0F, "%.0f");
 		}

@@ -34,7 +34,7 @@ NPC_OFFSET = 0x40  # an NPC descriptor's ID is the player's plus this
 FAR_OUTPUT = 0x000ABEF3  # for LEAF_TAKES
 # Others' FAR_NPC sounds get their own output model, a copy of the footsteps' with these distances.
 NEAR_TEMPLATE, NEAR_DISTANCES, NEAR_ID = "SOMMono01500", (300, 2000), 0x880
-FAR_NPC = ("RustleLight", "RustleHeavy", "StickSnap", "WoodCreak")  # what gives an NPC or animal away
+FAR_NPC = ("RustleLight", "RustleHeavy", "StickSnap", "WoodCreak", "MetalPop")  # what gives an NPC or animal away
 
 RATE = 44100
 PEAK = 10 ** (-3 / 20)  # every one-shot file is levelled to this
@@ -97,6 +97,20 @@ SLIDES.update({"Sprint" + name: {**recipe, "seconds": SPRINT_SLIDE_SECONDS} for 
 SLIDE_VARIANTS = 6
 SLIDE_LEVEL = -26  # dB RMS
 CANOPY_LEVEL = -28  # dB RMS over the first second
+# Metal floor pops, each chosen by ear from a longer recording: (files starting with, which of them,
+# playback speed, how the moment is found, seconds or how many stronger moments to pass over).
+_AMB = "amb\\exteriors\\"
+_WRECK = _AMB + "shipmetal\\amb_ext_shipwreck_spot_creak"
+_SHIP = _AMB + "shipmetal\\amb_ext_ship_metal_creak"
+_INDUSTRIAL = "amb\\interiors\\industrialsaugus\\amb_int_industrial_saugus_region_creak"
+_PRYDWEN = _AMB + "prydwen\\amb_ext_prydwen_creaking_3d"
+METAL_POPS = [
+    (_WRECK, 0, 1.0, "sudden", 0.45), (_SHIP, 0, 1.2, "sudden", 0.45), (_INDUSTRIAL, 2, 1.2, "sudden", 0.45),
+    (_PRYDWEN, 1, 1.3, "sudden", 0.45), ("phy\\metalbarreltrashcan\\phy_metal_barreltrashcan", 5, 0.9, "attack", 0.35),
+    (_WRECK, 1, 1.0, "nth", 0), (_WRECK, 2, 1.0, "nth", 0), (_WRECK, 3, 1.0, "nth", 0),
+    (_SHIP, 1, 1.2, "nth", 0), (_SHIP, 2, 1.2, "nth", 0), (_INDUSTRIAL, 0, 1.2, "nth", 0),
+    (_INDUSTRIAL, 5, 1.2, "nth", 0), (_PRYDWEN, 3, 1.3, "nth", 0), (_PRYDWEN, 6, 1.3, "nth", 0),
+]
 # Wet gear. The drip is one baked sound: single drops, from a pour thinning to the last few.
 DRIP_SOURCES = ["amb\\water\\interior\\drip\\amb_water_drip_a", "amb\\water\\interior\\drip\\amb_int_spot_water_drip_ground_a_0"]
 POUR_SOURCE = "amb\\waterfall\\amb_waterfallsplatter_small"
@@ -120,7 +134,7 @@ SOUNDS = ["ClothUp", "ClothDown", "GearMetal", "RustleLight", "RustleHeavy",
           "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy", "ClothMove", "GearMove",
           "Pebbles", "SlideConcrete", "SlideWood", "SlideMetal", "SlideDirt", "SlideGravel",
           "SprintSlideConcrete", "SprintSlideWood", "SprintSlideMetal", "SprintSlideDirt", "SprintSlideGravel",
-          "WoodDebris", "MetalDebris", "GlassDebris", "Trash", "Meat", "WoodCreak",
+          "WoodDebris", "MetalDebris", "GlassDebris", "Trash", "Meat", "WoodCreak", "MetalPop",
           "Drip", "DripWaist", "DripShallow", "Squelch"]
 # The game picks among a descriptor's files by itself, so each take of the leaves overhead has its
 # own, for the plugin to choose from.
@@ -185,6 +199,7 @@ def walk_fallbacks(out, archives):
     for name in DRIP_STARTS:
         out[name] = [f for prefix in DRIP_SOURCES + [POUR_SOURCE] for f in under(prefix)]
     out["Squelch"] = under(SQUELCH_SOURCE)
+    out["MetalPop"] = [under(prefix)[index] for prefix, index, *_ in METAL_POPS]
     # Of the glass component sounds only 06 to 14 suit; the picker can't flag part of a sound.
     out["GlassDebris"] = [f for f in out["GlassDebris"] if "components_glass_" not in f] + GLASS
     leaves = out.pop("LeavesAbove")
@@ -507,6 +522,43 @@ def squelch(clip):
     return unit(out) * 0.3 * WET_HEADROOM
 
 
+def cut_hit(x, seconds, at=None):
+    """A short knock from `at`, or from the first strong moment, dying away."""
+    if at is None:
+        step = RATE // 200
+        e = np.array([np.abs(x[i:i + step]).max() for i in range(0, len(x) - step, step)])
+        at = int(np.argmax(e > 0.5 * e.max())) * step
+    out = band(x[max(at - RATE // 200, 0):at + int(seconds * RATE)], 60, 16000)
+    rise, fall = RATE // 500, len(out) * 2 // 3
+    out[:rise] *= np.linspace(0, 1, rise)
+    out[-fall:] *= np.cos(np.linspace(0, np.pi / 2, fall)) ** 2
+    return unit(out)
+
+
+def metal_pop(clip, speed, how, argument):
+    step = RATE // 100
+    pitched = resample(clip, speed) if speed != 1 else clip
+    if how == "attack":
+        out = cut_hit(pitched, argument)
+    else:
+        # "sudden" finds the moment before the change of speed, as it was chosen that way.
+        x = clip if how == "sudden" else pitched
+        e = np.array([np.sqrt(np.mean(x[i:i + step] ** 2)) for i in range(0, len(x) - step, step)])
+        base = np.array([np.median(e[max(i - 30, 0):i + 1]) for i in range(len(e))])
+        score = e / (base + 0.02 * e.max())
+        if how == "sudden":
+            found = int(np.argmax(score[:max(len(e) - int(argument * 100), 1)]))
+            out = cut_hit(pitched, argument, at=found * step)
+        else:
+            score = (score * (e > 0.12 * e.max()))[:max(len(e) - 45, 1)]
+            for _ in range(argument + 1):
+                found = int(np.argmax(score))
+                score[max(found - 60, 0):found + 60] = 0
+            out = cut_hit(pitched, 0.45, at=found * step)
+    # Level by the start of the knock, without letting a sharp one pass the others' peak.
+    return out * min(0.5, 0.09 / np.sqrt(np.mean(out[:RATE // 8] ** 2))) * (PEAK / 0.5)
+
+
 def trim_start(clip):
     """Drop the silence before a sound, so it lands on the movement that triggers it."""
     first = np.nonzero(np.abs(clip) > 0.05 * np.abs(clip).max())[0][0]
@@ -539,6 +591,8 @@ def make_audio(out, archives, folder):
             if DRIP_STARTS[name]:
                 piece[:RATE // 20] *= np.linspace(0, 1, RATE // 20)
             made[name] = [piece]
+        elif name == "MetalPop":
+            made[name] = [metal_pop(c, *recipe[2:]) for c, recipe in zip(clips, METAL_POPS)]
         elif name == "Squelch":
             made[name] = [squelch(c) for c in clips]
         elif name in LEAF_TAKES:

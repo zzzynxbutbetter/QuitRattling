@@ -39,6 +39,7 @@ namespace Sounds
 		kTrash,
 		kMeat,  // corpses
 		kWoodCreak,
+		kMetalPop,  // metal floors
 		kDrip,  // water running off, by how deep it was; see Wet.cpp
 		kDripWaist,
 		kDripShallow,

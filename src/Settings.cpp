@@ -28,6 +28,7 @@ namespace Settings
 			{ "trash", &Values::trash }, { "meat", &Values::meat }, { "creak", &Values::creak }, { "underChance", &Values::underChance },
 			{ "creakChance", &Values::creakChance },
 			{ "creakGap", &Values::creakGap },
+			{ "pop", &Values::pop }, { "popChance", &Values::popChance }, { "popGap", &Values::popGap },
 			{ "slideAngle", &Values::slideAngle }, { "leaves", &Values::leaves },
 			{ "drip", &Values::drip }, { "squelch", &Values::squelch },
 			{ "slide", &Values::slide }, { "impact", &Values::impact }, { "npc", &Values::npc },
@@ -37,7 +38,7 @@ namespace Settings
 		constexpr Switch kSwitches[] = { { "clothOn", &Values::clothOn }, { "gearOn", &Values::gearOn },
 			{ "foliageOn", &Values::foliageOn }, { "snapOn", &Values::snapOn }, { "pebbleOn", &Values::pebbleOn },
 			{ "woodDebrisOn", &Values::woodDebrisOn }, { "metalDebrisOn", &Values::metalDebrisOn },
-			{ "glassOn", &Values::glassOn }, { "trashOn", &Values::trashOn }, { "meatOn", &Values::meatOn }, { "creakOn", &Values::creakOn },
+			{ "glassOn", &Values::glassOn }, { "trashOn", &Values::trashOn }, { "meatOn", &Values::meatOn }, { "creakOn", &Values::creakOn }, { "popOn", &Values::popOn },
 			{ "dripOn", &Values::dripOn }, { "squelchOn", &Values::squelchOn },
 			{ "leavesOn", &Values::leavesOn }, { "slideOn", &Values::slideOn }, { "impactOn", &Values::impactOn },
 			{ "npcOn", &Values::npcOn }, { "debug", &Values::debug } };
@@ -88,7 +89,7 @@ namespace Settings
 		std::ofstream file(kPath, std::ios::trunc);
 		file << "# Quit Rattling settings, also editable in F4SE Menu Framework. Volumes are 0 to 1;\n"
 				"# switches are 0 or 1. npc scales the volumes for everyone but the player;\n"
-				"# npcPlants is instead the volume of their bush rustle, stick snaps and wood creaks.\n";
+				"# npcPlants is instead the volume of their bush rustle, stick snaps, creaks and pops.\n";
 		for (const auto& [key, value] : kNumbers) {
 			file << key << '=' << values.*value << '\n';
 		}

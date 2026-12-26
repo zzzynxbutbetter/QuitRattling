@@ -55,6 +55,10 @@
   they lie low (bottom under 40 units, top under 100): hung and crucified displays stay silent.
 - **Commonwealth glass:** only the DLC debris meshes lie on floors. The base game's `BldGlassChunk`
   pieces are upright shards for window frames, and no debris mesh of its uses a glass material.
+- **Metal pops** work as wood creaks do, on metal floors, with their own `pop`, `popChance` (0.15) and
+  `popGap` (2 s). The 14 sounds are moments cut from ship, industrial and Prydwen creaks and a trash
+  can knock, chosen by ear (`METAL_POPS` in `build_plugin_data.py`). A concrete crack was auditioned
+  and dropped.
 - **Wood creaks** follow the floor, not meshes: each footstep has a `creakChance` (0.15)
   chance, and then casts a ray downward and creaks if the material is wood.
   After one, that actor's next waits `creakGap` (2 s).
