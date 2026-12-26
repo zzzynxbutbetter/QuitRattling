@@ -307,12 +307,10 @@ namespace Foliage
 				return;
 			}
 			static std::minstd_rand engine{ std::random_device{}() };
-			const auto& under = *on[engine() % count];
-			// Sticks have their own chance, as they give one away.
-			const auto chance = under.sound == Sound::kStickSnap ? Settings::values.snapChance : Settings::values.underChance;
-			if (std::uniform_real_distribution<float>(0.0F, 1.0F)(engine) >= chance) {
+			if (std::uniform_real_distribution<float>(0.0F, 1.0F)(engine) >= Settings::values.underChance) {
 				return;
 			}
+			const auto& under = *on[engine() % count];
 			const auto  volume = (a_state.sneaking ? 0.6F : 1.0F) * a_pace;
 			// Another's stick snap has its own volume, as it is what gives them away.
 			if (!Actors::IsPlayer(a_actor) && under.sound == Sound::kStickSnap) {

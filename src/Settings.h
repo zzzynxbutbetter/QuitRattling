@@ -36,7 +36,6 @@ namespace Settings
 		Volumes gear = { 0.2F, 0.25F, 0.5F, 0.2F, 0.3F, 0.6F, 0.75F, 0.25F };
 		float   foliage = 0.4F;  // bush rustle
 		float   snap = 0.4F;          // stick snaps, wood creaks and metal croaks
-		float   snapChance = 0.9F;    // of a snap on each step on sticks
 		float   pebble = 0.3F;
 		float   woodDebris = 0.2F;
 		float   metalDebris = 0.25F;
@@ -45,7 +44,7 @@ namespace Settings
 		float   meat = 0.4F;  // corpses
 		float   creakChance = 0.1F;   // of a creak or croak on each step on wood or metal
 		float   creakGap = 2.0F;      // seconds, at least, between one actor's creaks and croaks
-		float   underChance = 0.9F;  // of an underfoot sound on a footstep over debris or sticks
+		float   underChance = 0.9F;  // of an underfoot sound on a footstep over debris or sticks, snaps included
 		float   drip = 0.7F;     // water running off after wading
 		float   squelch = 0.7F;  // wet footsteps, fading as they dry
 		float   leaves = 0.3F;

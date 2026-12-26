@@ -117,7 +117,7 @@ namespace Menu
 		{
 			Number("Chance per footstep", &V::underChance);
 			if (ImGui::IsItemHovered()) {
-				ImGui::SetTooltip("%s", "How often a footstep on debris makes a sound.");
+				ImGui::SetTooltip("%s", "How often a footstep on sticks or debris makes a sound.");
 			}
 			Sound("Pebbles", &V::pebbleOn, &V::pebble, "Stepping onto loose rock and rubble.");
 			Sound("Wood debris", &V::woodDebrisOn, &V::woodDebris, "Stepping onto planks and broken wood.");
@@ -134,11 +134,7 @@ namespace Menu
 			if (ImGui::IsItemHovered()) {
 				ImGui::SetTooltip("%s", "Your stick snaps, wood creaks and metal croaks. NPCs' are on Other characters.");
 			}
-			Switch("Stick snaps", &V::snapOn, "Stepping on dry wood and brush.");
-			Number("Stick snap chance", &V::snapChance);
-			if (ImGui::IsItemHovered()) {
-				ImGui::SetTooltip("%s", "Chance of a snap on each step on sticks.");
-			}
+			Switch("Stick snaps", &V::snapOn, "Stepping on dry wood and brush, at the Underfoot chance per footstep.");
 			Switch("Wood creaks", &V::creakOn, "Walking on a wooden floor.");
 			Switch("Metal croaks", &V::popOn, "Walking on a metal floor.");
 			Number("Creak and croak chance", &V::creakChance);

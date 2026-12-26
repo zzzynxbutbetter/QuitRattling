@@ -23,7 +23,7 @@ namespace Settings
 		};
 
 		constexpr Number kNumbers[] = { { "master", &Values::master }, { "foliage", &Values::foliage },
-			{ "snap", &Values::snap }, { "snapChance", &Values::snapChance }, { "pebble", &Values::pebble },
+			{ "snap", &Values::snap }, { "pebble", &Values::pebble },
 			{ "woodDebris", &Values::woodDebris }, { "metalDebris", &Values::metalDebris }, { "glass", &Values::glass },
 			{ "trash", &Values::trash }, { "meat", &Values::meat }, { "underChance", &Values::underChance },
 			{ "creakChance", &Values::creakChance },
