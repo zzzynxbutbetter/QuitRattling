@@ -21,7 +21,7 @@
   it), leaves above (on a trunk hit, or on entering a mesh without a trunk), and stick snap (underfoot). A mesh that doesn't rustle can still have a trunk hit.
 - **Pace volume:** the player's rustle, stick snaps and pebbles follow how fast they move
   (`Actors::PaceFactor`), like GunsAreHeavy's reference speed. The configured volume is a run at MAIM
-  Speed 9 (`SpeedMult` 100); faster is louder, up to 1.4x (but never past full volume). A walk (Caps
+  Speed 9 (`SpeedMult` 100); faster is louder, up to `fastVolume` (but never past full volume). A walk (Caps
   Lock) counts the same as running at MAIM 5 and gets `slowVolume`; below that it fades to nothing at
   MAIM 1. `SpeedMult` alone missed Caps Lock, so gait is read from speed divided by `SpeedMult`.
   Crouched, anything at or below the walk point is silent. NPCs are not paced.
@@ -42,7 +42,7 @@
   walking under leaves.
 - **Underfoot sounds land with the foot:** sticks (`snap`) and debris (`pebbles`, `wood`, `metal`,
   `glass`, `trash`) sound on a footstep while over such a mesh, not on entering it. Each step rolls
-  `underChance` (0.8) and plays one of the kinds there.
+  `underChance` (0.9) and plays one of the kinds there.
 - **Footsteps** are the actor's animation events whose tag starts with `Foot` (not `FootFX`) or is
   `JumpDown`, the names in the game's footstep records, read through the actor's event sink
   (`Footsteps`, 1.10.163 vtable slot). An actor that moves for a second without one gets steps counted

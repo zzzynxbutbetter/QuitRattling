@@ -32,33 +32,33 @@ namespace Settings
 	{
 		// Volumes, 0 to 1.
 		float   master = 1.0F;
-		Volumes cloth = All(0.15F);
-		Volumes gear = All(0.3F);
-		float   foliage = 0.45F;  // bush rustle
-		float   snap = 0.45F;
-		float   pebble = 0.45F;
-		float   woodDebris = 0.45F;
-		float   metalDebris = 0.45F;
-		float   glass = 0.45F;
-		float   trash = 0.45F;
-		float   meat = 0.45F;  // corpses
-		float   creak = 0.45F;  // wooden floors
-		float   underChance = 0.8F;  // of an underfoot sound on a footstep over debris or sticks
+		Volumes cloth = { 0.1F, 0.07F, 0.2F, 0.15F, 0.25F, 0.25F, 0.3F, 0.2F };
+		Volumes gear = { 0.2F, 0.25F, 0.5F, 0.2F, 0.3F, 0.6F, 0.75F, 0.25F };
+		float   foliage = 0.4F;  // bush rustle
+		float   snap = 0.4F;
+		float   pebble = 0.3F;
+		float   woodDebris = 0.2F;
+		float   metalDebris = 0.25F;
+		float   glass = 0.4F;
+		float   trash = 0.25F;
+		float   meat = 0.4F;  // corpses
+		float   creak = 0.25F;  // wooden floors
+		float   underChance = 0.9F;  // of an underfoot sound on a footstep over debris or sticks
 		float   drip = 0.7F;     // water running off after wading
 		float   squelch = 0.7F;  // wet footsteps, fading as they dry
-		float   leaves = 0.6F;
-		float   slide = 0.5F;
-		float   slideAngle = 110.0F;  // degrees of sudden turn that make the feet slide
+		float   leaves = 0.3F;
+		float   slide = 0.4F;
+		float   slideAngle = 80.0F;  // degrees of sudden turn that make the feet slide
 		float   impact = 1.0F;  // walls and tree trunks
-		float   npc = 0.8F;     // on top of the above, for everyone but the player
+		float   npc = 1.0F;     // on top of the above, for everyone but the player
 		float   npcPlants = 1.0F;  // their bush rustle and stick snaps, in place of foliage, snap and npc
 
 		// Share of the plant and pebble volume left when walking slowly, standing. Crouched is silent.
-		float slowVolume = 0.2F;
+		float slowVolume = 0.4F;
 		// Their volume when sprinting or at MAIM speed 11, against 1 at speed 9.
-		float fastVolume = 1.4F;
+		float fastVolume = 2.0F;
 
-		float npcDistance = 2000.0F;
+		float npcDistance = 2500.0F;
 		float npcCount = 8.0F;
 
 		bool clothOn = true;
@@ -78,7 +78,7 @@ namespace Settings
 		bool slideOn = true;
 		bool impactOn = true;
 		bool npcOn = true;
-		bool debug = true;
+		bool debug = false;
 	};
 
 	inline Values values;
