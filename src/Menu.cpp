@@ -76,8 +76,6 @@ namespace Menu
 			Number("Master volume", &V::master);
 
 			ImGui::Separator();
-			changed |= ImGui::Checkbox("Log every sound", &Settings::values.debug);
-			Reset("debug", &V::debug);
 			if (ImGui::Button("Reset everything")) {
 				Settings::values = defaults;
 				changed = true;
