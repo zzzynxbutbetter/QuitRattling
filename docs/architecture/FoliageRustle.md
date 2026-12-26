@@ -47,8 +47,8 @@
   and running have 12 steps of loose small pieces, to sit in litter too (`GLASS_HITS`,
   `GLASS_STEPS`): single hits spaced as in another game's ceramic-shard steps, each group cut to its
   sparse tail, two or three tails chained and pitched up. Rejected on the way: thinned or limited
-  dense crunches (clicky or still dense), all-pass smearing (phasing). Sprinting has 4 that sound
-  like a fall into glass (`GLASS_SPRINTS`), from before this change.
+  dense crunches (clicky or still dense), all-pass smearing (phasing). Sprinting has 4 short,
+  fuller bursts of the same pieces (`GLASS_SPRINTS`), cut nearer the front.
 - **Footsteps** are the actor's animation events whose tag starts with `Foot` (not `FootFX`) or is
   `JumpDown`, the names in the game's footstep records, read through the actor's event sink
   (`Footsteps`, 1.10.163 vtable slot). An actor that moves for a second without one gets steps counted

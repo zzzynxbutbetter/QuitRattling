@@ -114,17 +114,6 @@ METAL_POPS = [
     (_SHIP, 1, 1.2, "nth", 0), (_SHIP, 2, 1.2, "nth", 0), (_INDUSTRIAL, 0, 1.2, "nth", 0),
     (_INDUSTRIAL, 5, 1.2, "nth", 0), (_PRYDWEN, 3, 1.3, "nth", 0), (_PRYDWEN, 6, 1.3, "nth", 0),
 ]
-# Glass underfoot, chosen by ear: (crunch, delay, level, second crunch), a crunch being (which of
-# GLASS, seconds, how many stronger stretches to pass over). Steps for walking and running, then what
-# sounds more like something falling into glass, for sprinting.
-def _one(i, seconds):
-    return ((i, seconds), 0, 0, None)
-
-
-def _two(first, second, delay, level):
-    return (first, delay, level, second)
-
-
 # Walking over loose pieces: each step is the tails of two or three hit groups, chained. A hit is
 # (seconds, level, which of GLASS, sample of the break in it, speed); the spacing was measured from
 # another game's steps on ceramic shards.
@@ -159,7 +148,9 @@ GLASS_STEPS = [
 ]
 GLASS_TAIL = 0.55  # share of a group's sound dropped from its front, where it is dense
 GLASS_PITCH = 1.25  # smaller pieces
-GLASS_SPRINTS = [_one(3, 0.5), _one(4, 0.45), _one(5, 0.45), _two((4, 0.45), (0, 0.45, 1), 0.11, 0.8)]
+# Sprinting: single hit groups, keeping more of the dense front.
+GLASS_SPRINTS = (0, 4, 7, 11)  # which of GLASS_HITS
+GLASS_SPRINT_TAIL = 0.25
 # Wet gear. The drip is one baked sound: single drops, from a pour thinning to the last few.
 DRIP_SOURCES = ["amb\\water\\interior\\drip\\amb_water_drip_a", "amb\\water\\interior\\drip\\amb_int_spot_water_drip_ground_a_0"]
 POUR_SOURCE = "amb\\waterfall\\amb_waterfallsplatter_small"
@@ -250,7 +241,7 @@ def walk_fallbacks(out, archives):
     out["Squelch"] = under(SQUELCH_SOURCE)
     out["MetalPop"] = [under(prefix)[index] for prefix, index, *_ in METAL_POPS]
     # Of the glass component sounds only 06 to 12 suit; the picker can't flag part of a sound.
-    # Both glass sets are cut from those alone (see GLASS_STEPS).
+    # Both glass sets are made from those alone (see GLASS_HITS).
     out["GlassDebris"] = out["GlassSprint"] = GLASS
     leaves = out.pop("LeavesAbove")
     for name in LEAF_TAKES:
@@ -648,41 +639,6 @@ def release(piece):
     return piece
 
 
-def crunch(clip, seconds, skip=0):
-    """The stretch of a glass sound with the most breaking in it: many sharp rises, starting on one."""
-    step = RATE // 200
-    bright = high_pass(clip, 1500)
-    e = np.array([np.sqrt(np.mean(bright[i:i + step] ** 2)) for i in range(0, len(clip) - step, step)])
-    rises = np.maximum(np.diff(e, prepend=0), 0)
-    count = int(seconds * 200)
-    score = np.array([rises[i:i + count].sum() * (e[i] > 0.25 * e.max()) for i in range(max(len(e) - count // 2, 1))])
-    for _ in range(skip):
-        found = int(score.argmax())
-        score[max(found - count // 2, 0):found + count // 2] = 0
-    start = max(int(score.argmax()) * step - step, 0)
-    out = clip[start:start + int(seconds * RATE)].copy()
-    rise, fall = RATE // 500, len(out) * 2 // 5
-    out[:rise] *= np.linspace(0, 1, rise)
-    out[-fall:] *= np.cos(np.linspace(0, np.pi / 2, fall)) ** 2
-    return unit(out)
-
-
-def glass(clips, recipe):
-    """One crunch, or two laid a moment apart, pressed together so that the small breaks come up."""
-    first, delay, level, second = recipe
-    out = crunch(clips[first[0]], *first[1:])
-    if second:
-        other = crunch(clips[second[0]], *second[1:])
-        offset = int(delay * RATE)
-        both = np.zeros(max(len(out), offset + len(other)))
-        both[:len(out)] += out
-        both[offset:offset + len(other)] += level * other
-        out = unit(both)
-    out = unit(np.tanh(1.8 * out))
-    out = limit(out * min(0.7, 0.11 / np.sqrt(np.mean(out[:RATE // 5] ** 2))), 0)
-    return out * (PEAK / 0.63)  # the loudest of them then peaks as other debris does
-
-
 def glass_hits(clips, hits):
     """Separate hits laid out in time, brightened and pressed."""
     out = np.zeros(int(0.75 * RATE))
@@ -743,6 +699,15 @@ def glass_step(clips, parts):
     return out * (0.4 / np.abs(out).max())
 
 
+def glass_sprint(clips, group):
+    """A short, fuller burst of the same pieces."""
+    # Rounded as these were auditioned: where the cut falls shifts with even a small change.
+    hits = [(round(at, 3), round(level, 2), which, sample, round(speed, 3))
+            for at, level, which, sample, speed in GLASS_HITS[group]]
+    out = pitched(glass_tail(glass_hits(clips, hits), GLASS_SPRINT_TAIL), GLASS_PITCH)
+    return out * (0.45 / np.abs(out).max())
+
+
 def trim_start(clip):
     """Drop the silence before a sound, so it lands on the movement that triggers it."""
     first = np.nonzero(np.abs(clip) > 0.05 * np.abs(clip).max())[0][0]
@@ -775,10 +740,10 @@ def make_audio(out, archives, folder):
             if DRIP_STARTS[name]:
                 piece[:RATE // 20] *= np.linspace(0, 1, RATE // 20)
             made[name] = [piece]
-        elif name in ("GlassDebris", "GlassSprint"):
-            whole = [trim_start(c) * (PEAK / np.abs(c).max()) for c in clips]
-            made[name] = ([glass_step(clips, parts) for parts in GLASS_STEPS] if name == "GlassDebris"
-                          else [glass(whole, r) for r in GLASS_SPRINTS])
+        elif name == "GlassDebris":
+            made[name] = [glass_step(clips, parts) for parts in GLASS_STEPS]
+        elif name == "GlassSprint":
+            made[name] = [glass_sprint(clips, group) for group in GLASS_SPRINTS]
         elif name == "MetalPop":
             made[name] = [metal_pop(c, *recipe[2:], seconds)
                           for c, recipe, seconds in zip(clips, METAL_POPS, piece_lengths(len(METAL_POPS), 1))]
