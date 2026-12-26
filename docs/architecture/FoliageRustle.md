@@ -56,8 +56,10 @@
   in game). Corpse props are flagged `meat` in the picker; `skeleton`s aren't listed.
 - **Mutilated Dead Bodies** meshes (`mutilateddeadbodies\`) count as `meat` at run time, unlisted, if
   they lie low (bottom under 40 units, top under 100): hung and crucified displays stay silent.
-- **Commonwealth glass:** only the DLC debris meshes lie on floors. The base game's `BldGlassChunk`
-  pieces are upright shards for window frames, and no debris mesh of its uses a glass material.
+- **Commonwealth glass:** the base game has no loose glass debris mesh on floors (its
+  `BldGlassChunk` pieces are upright shards for window frames), but its floor overlays
+  (`bldfloorglassdebris01alpha`) paint it on, almost all indoors. Flag those on the picker's floor
+  textures page.
 - **Stick snaps, wood creaks and metal croaks** are one system, what gives a walker away: one volume
   (`snap`; NPCs `npcPlants`), the same NPC range, and files levelled to the same loudness
   (`MATCHED` in `build_plugin_data.py`). Three of each kind's files are 0.4 s, a single creak or

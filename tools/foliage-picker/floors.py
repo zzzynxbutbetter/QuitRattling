@@ -1,4 +1,4 @@
-"""The textures on flat pieces that lie about the world, so that debris painted on them can be spotted."""
+"""The textures on floors and flat pieces about the world, so that debris painted on them can be spotted."""
 import io
 import struct
 import zlib
@@ -9,6 +9,15 @@ from gamedata import masters, parse_nif, records, subrecords, zstring
 # A floor piece, in game units: low, and wide both ways (walls and posts are not).
 MAX_HEIGHT = 40
 MIN_SIDE = 48
+
+
+def is_floor(shape):
+    """A flat, wide part at its piece's origin: the floor of a piece that also has walls or a ceiling."""
+    if not shape["positions"]:
+        return False
+    x, y, z = zip(*shape["positions"])
+    return (max(z) - min(z) <= MAX_HEIGHT and abs(min(z)) <= MAX_HEIGHT
+            and min(max(x) - min(x), max(y) - min(y)) >= MIN_SIDE)
 
 
 def placements(path, load_order, cells):
@@ -57,8 +66,8 @@ def see_through(archives, name):
 
 
 def scan(data_dir, plugins, picker, find_file, fit_box):
-    """Every diffuse texture on a placed floor piece, most placed first."""
-    flat, scols, counts, cells = {}, {}, Counter(), {}
+    """Every diffuse texture on a placed floor, most placed first."""
+    statics, flat, scols, counts, cells = {}, set(), {}, Counter(), {}
     for plugin in plugins:
         path = data_dir / f"{plugin}.esm"
         if not path.exists():
@@ -83,8 +92,10 @@ def scan(data_dir, plugins, picker, find_file, fit_box):
             elif b"MODL" in values and b"OBND" in values:
                 x1, y1, z1, x2, y2, z2 = struct.unpack("<6h", values[b"OBND"][:12])
                 model = zstring(values[b"MODL"]).lower().replace("/", "\\")
-                if z2 - z1 <= MAX_HEIGHT and min(x2 - x1, y2 - y1) >= MIN_SIDE and not model.startswith("lod\\"):
-                    flat[key(form_id)] = model
+                if not model.startswith("lod\\"):
+                    statics[key(form_id)] = model
+                    if z2 - z1 <= MAX_HEIGHT and min(x2 - x1, y2 - y1) >= MIN_SIDE:
+                        flat.add(key(form_id))
         counts.update(placements(path, load_order, cells))
 
     # A part of a static collection lies wherever the collection is placed.
@@ -93,12 +104,12 @@ def scan(data_dir, plugins, picker, find_file, fit_box):
             counts[part, cell] += n * copies
 
     models = {}
-    for form, model in flat.items():
+    for form, model in statics.items():
         models.setdefault(model, []).append(form)
     where = {}
     for (form, cell), n in counts.items():
-        if form in flat:
-            where.setdefault(flat[form], Counter())[cell] += n
+        if form in statics:
+            where.setdefault(statics[form], Counter())[cell] += n
 
     print(f"floors: reading {len(where)} meshes ...", flush=True)
     textures = {}
@@ -108,6 +119,8 @@ def scan(data_dir, plugins, picker, find_file, fit_box):
             continue
         try:
             shapes = parse_nif(picker.archives.read(name))
+            if not any(form in flat for form in models[model]):
+                shapes = [s for s in shapes if is_floor(s)]  # ignore the walls and ceiling
             used = {picker.material_texture(s["material"]) or find_file(picker.archives, s["texture"] or "-", "textures")
                     for s in shapes} - {None}
             points = [(x, y) for s in shapes for x, y, z in s["positions"]]

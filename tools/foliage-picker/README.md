@@ -23,7 +23,8 @@ Needs Python 3 with Pillow, and `ffmpeg` on PATH. It opens `http://localhost:877
 
 ## Floor textures
 
-`http://localhost:8777/floors` shows each texture found on low, wide pieces placed in the world, so
+`http://localhost:8777/floors` shows each texture found on low, wide pieces placed in the world, and on the flat floors of taller
+pieces, so
 debris painted on floor overlays can be spotted by eye. Pick a brush and click a tile; right-click
 lists its meshes and `coc` commands for the indoor cells that have the most. A flag applies to every
 mesh using the texture and is saved to `data/floor_picks.json`, apart from the mesh flags;
