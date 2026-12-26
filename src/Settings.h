@@ -44,6 +44,7 @@ namespace Settings
 		float   meat = 0.4F;  // corpses
 		float   creak = 0.25F;  // wooden floors
 		float   creakChance = 0.15F;  // of a creak on each step on wood
+		float   creakGap = 2.0F;      // seconds, at least, between one actor's creaks
 		float   underChance = 0.9F;  // of an underfoot sound on a footstep over debris or sticks
 		float   drip = 0.7F;     // water running off after wading
 		float   squelch = 0.7F;  // wet footsteps, fading as they dry
@@ -52,7 +53,7 @@ namespace Settings
 		float   slideAngle = 80.0F;  // degrees of sudden turn that make the feet slide
 		float   impact = 1.0F;  // walls and tree trunks
 		float   npc = 1.0F;     // on top of the above, for everyone but the player
-		float   npcPlants = 1.0F;  // their bush rustle and stick snaps, in place of foliage, snap and npc
+		float   npcPlants = 1.0F;  // their bush rustle, stick snaps and wood creaks, in place of foliage, snap and npc
 
 		// Share of the plant and pebble volume left when walking slowly, standing. Crouched is silent.
 		float slowVolume = 0.4F;

@@ -127,11 +127,11 @@ namespace Impact
 		// Now and then a wooden floor gives underfoot.
 		void Creak(RE::Actor& a_actor, Actors::State& a_state)
 		{
-			if (!Settings::values.creakOn || a_state.inAir || a_state.speed < 15.0F || !Actors::IsPlayer(a_actor) ||
-				!REX::FModule::IsRuntimeOG()) {
+			a_state.creakCooldown -= a_state.frameTime;
+			if (!Settings::values.creakOn || a_state.inAir || a_state.speed < 15.0F || !REX::FModule::IsRuntimeOG()) {
 				return;
 			}
-			if (!a_state.stepped) {
+			if (!a_state.stepped || a_state.creakCooldown > 0.0F) {
 				return;
 			}
 			static std::minstd_rand engine{ std::random_device{}() };
@@ -145,9 +145,11 @@ namespace Impact
 			if (Cast(*a_actor.GetParentCell(), from, to).surface != Surface::kWood) {
 				return;
 			}
+			a_state.creakCooldown = Settings::values.creakGap;
+			// Another's has the volume of their stick snaps, as it gives them away too.
+			const auto volume = Actors::IsPlayer(a_actor) ? Settings::values.creak : Settings::values.npcPlants;
 			Sounds::Play(Sound::kWoodCreak, a_actor,
-				Actors::Scale(a_actor,
-					(a_state.sneaking ? 0.6F : 1.0F) * Actors::PaceFactor(a_actor, a_state) * Settings::values.creak));
+				(a_state.sneaking ? 0.6F : 1.0F) * Actors::PaceFactor(a_actor, a_state) * volume);
 		}
 
 		Sound SoundFor(Surface a_surface, float a_speed)

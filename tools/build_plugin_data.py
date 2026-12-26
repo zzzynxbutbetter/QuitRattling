@@ -34,7 +34,7 @@ NPC_OFFSET = 0x40  # an NPC descriptor's ID is the player's plus this
 FAR_OUTPUT = 0x000ABEF3  # for LEAF_TAKES
 # Others' FAR_NPC sounds get their own output model, a copy of the footsteps' with these distances.
 NEAR_TEMPLATE, NEAR_DISTANCES, NEAR_ID = "SOMMono01500", (300, 2000), 0x880
-FAR_NPC = ("RustleLight", "RustleHeavy", "StickSnap")  # what gives an NPC or animal away
+FAR_NPC = ("RustleLight", "RustleHeavy", "StickSnap", "WoodCreak")  # what gives an NPC or animal away
 
 RATE = 44100
 PEAK = 10 ** (-3 / 20)  # every one-shot file is levelled to this

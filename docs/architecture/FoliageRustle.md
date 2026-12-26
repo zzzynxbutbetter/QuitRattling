@@ -57,7 +57,8 @@
   pieces are upright shards for window frames, and no debris mesh of its uses a glass material.
 - **Wood creaks** follow the floor, not meshes: each footstep has a `creakChance` (0.15)
   chance, and then casts a ray downward and creaks if the material is wood.
-  `underChance` doesn't apply: they are meant to be occasional. Player only, 1.10.163 only (**verify**
+  After one, that actor's next waits `creakGap` (2 s).
+  `underChance` doesn't apply: they are meant to be occasional. NPCs creak too, 1.10.163 only (**verify**
   how often it is heard).
   Each clip is cut into up to three 0.45 s pieces, sped up 1.15x: whole, they sounded long and
   ominous.

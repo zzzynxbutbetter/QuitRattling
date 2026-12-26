@@ -27,6 +27,7 @@ namespace Settings
 			{ "woodDebris", &Values::woodDebris }, { "metalDebris", &Values::metalDebris }, { "glass", &Values::glass },
 			{ "trash", &Values::trash }, { "meat", &Values::meat }, { "creak", &Values::creak }, { "underChance", &Values::underChance },
 			{ "creakChance", &Values::creakChance },
+			{ "creakGap", &Values::creakGap },
 			{ "slideAngle", &Values::slideAngle }, { "leaves", &Values::leaves },
 			{ "drip", &Values::drip }, { "squelch", &Values::squelch },
 			{ "slide", &Values::slide }, { "impact", &Values::impact }, { "npc", &Values::npc },
@@ -87,7 +88,7 @@ namespace Settings
 		std::ofstream file(kPath, std::ios::trunc);
 		file << "# Quit Rattling settings, also editable in F4SE Menu Framework. Volumes are 0 to 1;\n"
 				"# switches are 0 or 1. npc scales the volumes for everyone but the player;\n"
-				"# npcPlants is instead the volume of their bush rustle and stick snaps.\n";
+				"# npcPlants is instead the volume of their bush rustle, stick snaps and wood creaks.\n";
 		for (const auto& [key, value] : kNumbers) {
 			file << key << '=' << values.*value << '\n';
 		}
