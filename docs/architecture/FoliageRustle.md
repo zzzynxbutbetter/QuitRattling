@@ -57,8 +57,8 @@
   pieces are upright shards for window frames, and no debris mesh of its uses a glass material.
 - **Stick snaps, wood creaks and metal croaks** are one system, what gives a walker away: one volume
   (`snap`; NPCs `npcPlants`), the same NPC range, and files levelled to the same loudness
-  (`MATCHED` in `build_plugin_data.py`). Creak and croak files are cut to lengths spread from 0.2 to
-  0.45 s (`MATCHED_LENGTHS`), so they don't all last the same. They differ in trigger. Snaps come from flagged meshes, as
+  (`MATCHED` in `build_plugin_data.py`). Three of each kind's files are 0.4 s, a single creak or
+  pop, and the rest are spread from 0.45 to 0.7 s (`SHORT_LENGTH`, `LONG_LENGTHS`). They differ in trigger. Snaps come from flagged meshes, as
   debris does, at `underChance` (0.9) a step with no gap. Creaks and croaks come from any wood or metal floor: each step
   has a `creakChance` (0.1) chance, then a ray downward picks the sound by material, and that actor's
   next waits `creakGap` (2 s).

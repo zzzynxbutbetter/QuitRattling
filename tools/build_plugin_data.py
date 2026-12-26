@@ -35,7 +35,8 @@ FAR_OUTPUT = 0x000ABEF3  # for LEAF_TAKES
 # Others' FAR_NPC sounds get their own output model, a copy of the footsteps' with these distances.
 NEAR_TEMPLATE, NEAR_DISTANCES, NEAR_ID = "SOMMono01500", (300, 2000), 0x880
 MATCHED = ("WoodCreak", "MetalPop")  # levelled to the stick snaps
-MATCHED_LENGTHS = (0.2, 0.45)  # seconds: their files are cut to lengths spread over this, for variety
+# Their files' lengths, seconds: a few short, a single creak or pop, and the rest spread over a range.
+SHORT_LENGTH, SHORT_COUNT, LONG_LENGTHS = 0.4, 3, (0.45, 0.7)
 FAR_NPC = ("RustleLight", "RustleHeavy", "StickSnap", "WoodCreak", "MetalPop")  # what gives an NPC or animal away
 
 RATE = 44100
@@ -340,18 +341,25 @@ def reverb(dry, random):
     return wet
 
 
-def creaks(clip):
-    """The liveliest short stretches of a long creak."""
+def creaks(clip, lengths=None):
+    """The liveliest short stretches of a long creak. With lengths, an iterator of seconds, each
+    stretch starts where the short one would and lasts that long."""
     clip = high_pass(resample(clip, CREAK_SPEED), 200)
     size, step = int(RATE * CREAK_SECONDS), RATE // 100
     energy = np.array([np.sum(clip[i:i + size] ** 2) for i in range(0, max(len(clip) - size, 1), step)])
     best, pieces = energy.max(), []
     while len(pieces) < CREAK_PIECES and energy.max() > 0.25 * best:
         at = int(energy.argmax())
-        piece = clip[at * step:at * step + size].copy()
-        rise, fall = min(RATE // 25, len(piece) // 4), len(piece) // 2
+        wanted = size if lengths is None else int(next(lengths) * RATE)
+        start = max(min(at * step, len(clip) - wanted), 0)  # earlier, if the recording runs out
+        piece = clip[start:start + wanted].copy()
+        rise = min(RATE // 25, len(piece) // 4)
         piece[:rise] *= np.sin(np.linspace(0, np.pi / 2, rise)) ** 2
-        piece[-fall:] *= np.cos(np.linspace(0, np.pi / 2, fall)) ** 2
+        if lengths is None:
+            fall = len(piece) // 2
+            piece[-fall:] *= np.cos(np.linspace(0, np.pi / 2, fall)) ** 2
+        else:
+            piece = release(piece)
         pieces.append(piece * (PEAK / np.abs(piece).max()))
         energy[max(at - size // step, 0):at + size // step] = 0  # no overlap with this one
     return pieces
@@ -525,23 +533,22 @@ def squelch(clip):
 
 
 def cut_hit(x, seconds, at=None):
-    """A short knock from `at`, or from the first strong moment, dying away."""
+    """A knock from `at`, or from the first strong moment, dying away."""
     if at is None:
         step = RATE // 200
         e = np.array([np.abs(x[i:i + step]).max() for i in range(0, len(x) - step, step)])
         at = int(np.argmax(e > 0.5 * e.max())) * step
     out = band(x[max(at - RATE // 200, 0):at + int(seconds * RATE)], 60, 16000)
-    rise, fall = RATE // 500, len(out) * 2 // 3
+    rise = RATE // 500
     out[:rise] *= np.linspace(0, 1, rise)
-    out[-fall:] *= np.cos(np.linspace(0, np.pi / 2, fall)) ** 2
-    return unit(out)
+    return unit(release(out))
 
 
-def metal_pop(clip, speed, how, argument):
+def metal_pop(clip, speed, how, argument, seconds):
     step = RATE // 100
     pitched = resample(clip, speed) if speed != 1 else clip
     if how == "attack":
-        out = cut_hit(pitched, argument)
+        out = cut_hit(pitched, seconds)
     else:
         # "sudden" finds the moment before the change of speed, as it was chosen that way.
         x = clip if how == "sudden" else pitched
@@ -550,13 +557,13 @@ def metal_pop(clip, speed, how, argument):
         score = e / (base + 0.02 * e.max())
         if how == "sudden":
             found = int(np.argmax(score[:max(len(e) - int(argument * 100), 1)]))
-            out = cut_hit(pitched, argument, at=found * step)
+            out = cut_hit(pitched, seconds, at=found * step)
         else:
             score = (score * (e > 0.12 * e.max()))[:max(len(e) - 45, 1)]
             for _ in range(argument + 1):
                 found = int(np.argmax(score))
                 score[max(found - 60, 0):found + 60] = 0
-            out = cut_hit(pitched, 0.45, at=found * step)
+            out = cut_hit(pitched, seconds, at=found * step)
     # Level by the start of the knock, without letting a sharp one pass the others' peak.
     return out * min(0.5, 0.09 / np.sqrt(np.mean(out[:RATE // 8] ** 2))) * (PEAK / 0.5)
 
@@ -581,16 +588,17 @@ def match(samples, target):
     return samples
 
 
-def vary_lengths(pieces, seed):
-    """Cut each to its own length, dying away, in no order that follows the files'."""
-    seconds = np.random.default_rng(seed).permutation(np.linspace(*MATCHED_LENGTHS, len(pieces)))
-    out = []
-    for piece, length in zip(pieces, seconds):
-        cut = piece[:int(length * RATE)].copy()
-        fall = len(cut) * 2 // 5
-        cut[-fall:] *= np.cos(np.linspace(0, np.pi / 2, fall)) ** 2
-        out.append(cut)
-    return out
+def piece_lengths(count, seed):
+    """A length for each file, in no order that follows the files'."""
+    lengths = [SHORT_LENGTH] * SHORT_COUNT + list(np.linspace(*LONG_LENGTHS, count - SHORT_COUNT))
+    return [float(s) for s in np.random.default_rng(seed).permutation(lengths)]
+
+
+def release(piece):
+    """Die away over the last part only, so that the length is heard."""
+    fall = len(piece) * 7 // 20
+    piece[-fall:] *= np.cos(np.linspace(0, np.pi / 2, fall)) ** 2
+    return piece
 
 
 def trim_start(clip):
@@ -626,13 +634,16 @@ def make_audio(out, archives, folder):
                 piece[:RATE // 20] *= np.linspace(0, 1, RATE // 20)
             made[name] = [piece]
         elif name == "MetalPop":
-            made[name] = [metal_pop(c, *recipe[2:]) for c, recipe in zip(clips, METAL_POPS)]
+            made[name] = [metal_pop(c, *recipe[2:], seconds)
+                          for c, recipe, seconds in zip(clips, METAL_POPS, piece_lengths(len(METAL_POPS), 1))]
         elif name == "Squelch":
             made[name] = [squelch(c) for c in clips]
         elif name in LEAF_TAKES:
             made[name] = [canopy(clips, LEAF_TAKES.index(name))]
         elif name == "WoodCreak":
-            made[name] = [piece for c in clips for piece in creaks(c)]
+            count = sum(len(creaks(c)) for c in clips)
+            lengths = iter(piece_lengths(count, 0))
+            made[name] = [piece for c in clips for piece in creaks(c, lengths)]
         elif name in SLIDES:
             layers = list(zip(clips, (level for _, level in SLIDES[name]["layers"])))
             pieces = [p for c in clips[len(layers):] for p in creaks(c)]
@@ -645,7 +656,7 @@ def make_audio(out, archives, folder):
             made[name] = [shape(trim_start(c)) * (PEAK / np.abs(c).max()) for c in clips]
         if name in MATCHED:  # these share a volume slider, so they must sound as loud as stick snaps do
             target = np.median([loudness(s) for s in snaps])
-            made[name] = [match(s, target) for s in vary_lengths(made[name], MATCHED.index(name))]
+            made[name] = [match(s, target) for s in made[name]]
         if name == "StickSnap":
             snaps = made[name]
         for i, samples in enumerate(made[name]):
