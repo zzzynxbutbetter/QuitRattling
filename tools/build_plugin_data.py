@@ -125,14 +125,40 @@ def _two(first, second, delay, level):
     return (first, delay, level, second)
 
 
-GLASS_STEPS = [
-    _one(0, 0.55), _one(1, 0.5), _one(2, 0.45), _one(6, 0.55),
-    _two((0, 0.5), (5, 0.45), 0.05, 0.7), _two((2, 0.45, 1), (6, 0.45), 0.08, 0.75),
-    _two((0, 0.45), (0, 0.4, 1), 0.09, 0.55), _two((1, 0.45), (1, 0.4, 1), 0.08, 0.55),
-    _two((2, 0.45), (2, 0.4, 1), 0.10, 0.55), _two((6, 0.5), (6, 0.4, 1), 0.09, 0.55),
-    _two((0, 0.45), (1, 0.4), 0.07, 0.7), _two((1, 0.45), (6, 0.4), 0.09, 0.65),
-    _two((2, 0.45), (0, 0.4, 1), 0.06, 0.7), _two((6, 0.45), (2, 0.4, 1), 0.11, 0.6),
+# Walking over loose pieces: each step is the tails of two or three hit groups, chained. A hit is
+# (seconds, level, which of GLASS, sample of the break in it, speed); the spacing was measured from
+# another game's steps on ceramic shards.
+GLASS_HITS = [
+    [(0, 0.86425, 5, 8624, 1.2045), (0.05, 0.87662, 6, 7128, 1.32915), (0.135, 0.53975, 5, 16016, 1.25381), (0.205, 0.56804, 4, 12848, 1.23729), (0.3, 0.50244, 4, 12848, 1.26367)],
+    [(0, 1, 6, 0, 1.22536), (0.07, 0.79199, 3, 13464, 1.28507), (0.19, 0.40355, 4, 6336, 1.3209)],
+    [(0, 1, 3, 5544, 1.33568), (0.065, 0.85141, 3, 7656, 1.15455), (0.15, 0.73424, 6, 3784, 1.28552)],
+    [(0, 1, 5, 5984, 1.36284), (0.07, 0.79199, 0, 12320, 1.15321), (0.19, 0.40355, 1, 13200, 1.35708)],
+    [(0, 1, 5, 16016, 1.30618), (0.045, 0.6618, 6, 3784, 1.3411), (0.09, 0.55122, 3, 13464, 1.38515), (0.245, 0.54473, 1, 2112, 1.30868)],
+    [(0, 1, 3, 5544, 1.27442), (0.045, 0.79134, 5, 13200, 1.20834), (0.115, 0.57682, 6, 12584, 1.27447), (0.2, 0.50712, 4, 4136, 1.33634)],
+    [(0, 0.78789, 5, 19800, 1.32032), (0.07, 1, 5, 8624, 1.18133), (0.115, 0.72987, 4, 176, 1.26847), (0.18, 0.52649, 5, 19800, 1.35671)],
+    [(0, 1, 6, 0, 1.34517), (0.045, 0.79134, 5, 3784, 1.24582), (0.115, 0.57682, 5, 19800, 1.26383), (0.2, 0.50712, 0, 12320, 1.23282)],
+    [(0, 1, 4, 6336, 1.39811), (0.045, 0.79134, 1, 9504, 1.22726), (0.115, 0.57682, 1, 7128, 1.19159), (0.2, 0.50712, 5, 16016, 1.29842)],
+    [(0, 1, 6, 12584, 1.21059), (0.07, 0.79199, 4, 176, 1.24816), (0.19, 0.40355, 4, 6336, 1.29459)],
+    [(0, 1, 1, 13200, 1.27954), (0.07, 0.79199, 0, 8712, 1.27593), (0.19, 0.40355, 1, 19360, 1.17816)],
+    [(0, 1, 4, 6336, 1.32961), (0.065, 0.74224, 0, 12320, 1.2667), (0.155, 0.57492, 1, 19360, 1.39172)],
 ]
+# (which hit group, seconds into the step)
+GLASS_STEPS = [
+    [(1, 0), (8, 0.142051)],
+    [(0, 0), (2, 0.127325)],
+    [(2, 0), (1, 0.114547)],
+    [(8, 0), (10, 0.127225)],
+    [(1, 0), (8, 0.121368)],
+    [(10, 0), (7, 0.121709)],
+    [(10, 0), (11, 0.145668), (0, 0.279075)],
+    [(9, 0), (3, 0.138279), (2, 0.263248)],
+    [(6, 0), (7, 0.135204), (11, 0.25713)],
+    [(8, 0), (2, 0.143195), (3, 0.279502)],
+    [(2, 0), (10, 0.145139), (9, 0.259232)],
+    [(10, 0), (7, 0.115853), (4, 0.25379)],
+]
+GLASS_TAIL = 0.55  # share of a group's sound dropped from its front, where it is dense
+GLASS_PITCH = 1.25  # smaller pieces
 GLASS_SPRINTS = [_one(3, 0.5), _one(4, 0.45), _one(5, 0.45), _two((4, 0.45), (0, 0.45, 1), 0.11, 0.8)]
 # Wet gear. The drip is one baked sound: single drops, from a pour thinning to the last few.
 DRIP_SOURCES = ["amb\\water\\interior\\drip\\amb_water_drip_a", "amb\\water\\interior\\drip\\amb_int_spot_water_drip_ground_a_0"]
@@ -657,6 +683,66 @@ def glass(clips, recipe):
     return out * (PEAK / 0.63)  # the loudest of them then peaks as other debris does
 
 
+def glass_hits(clips, hits):
+    """Separate hits laid out in time, brightened and pressed."""
+    out = np.zeros(int(0.75 * RATE))
+    for at, level, which, sample, speed in hits:
+        piece = clips[which][max(sample - int(0.006 * RATE), 0):][:int(0.13 * RATE)].copy()
+        rise = int(0.012 * RATE)
+        piece[:rise] *= 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, rise))
+        piece *= np.exp(-np.arange(len(piece)) / (0.045 * RATE))
+        piece = resample(piece / np.abs(piece).max(), speed)
+        start = int(min(at, 0.55) * RATE)
+        piece = piece[:len(out) - start]
+        out[start:start + len(piece)] += level * piece
+    size = len(out) + RATE // 10
+    frequency = np.fft.rfftfreq(size, 1 / RATE)
+    gain = 10 ** (7 * np.clip(np.log2(np.maximum(frequency, 1) / 2500) / 1.3, 0, 1) / 20)
+    gain *= (frequency / 600) ** 2 / (1 + (frequency / 600) ** 2)
+    out = np.fft.irfft(np.fft.rfft(out, size) * gain)[:len(out)]
+    out = np.tanh(2.2 * out / np.abs(out).max())
+    live = np.nonzero(np.abs(out) > 0.015)[0]
+    out = out[:min(live[-1] + RATE // 20, len(out))]
+    fade = RATE // 40
+    out[-fade:] *= np.linspace(1, 0, fade)
+    return out * (0.45 / np.abs(out).max())
+
+
+def glass_tail(sound, share):
+    """What is left of a sound after `share` of its energy, from a quiet moment, dying away."""
+    step = RATE // 200
+    e = np.array([np.sqrt(np.mean(sound[i:i + step] ** 2)) for i in range(0, len(sound) - step, step)])
+    past = int(np.searchsorted(np.cumsum(e ** 2) / np.sum(e ** 2), share))
+    last = max(min(past + 16, len(e) - 40), past + 1)
+    out = sound[(past + int(np.argmin(e[past:last]))) * step:].copy()
+    rise = int(0.006 * RATE)
+    out[:rise] *= np.linspace(0, 1, rise)
+    out *= np.exp(-np.arange(len(out)) / (0.11 * RATE))
+    live = np.nonzero(np.abs(out) > 0.008 * np.abs(out).max())[0]
+    out = out[:live[-1] + 1]
+    fall = int(0.03 * RATE)
+    out[-fall:] *= np.linspace(1, 0, fall)
+    return out * (0.35 / np.abs(out).max())
+
+
+def pitched(sound, speed):
+    """Faster and higher, resampled by ffmpeg."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(int(RATE * speed)), "-ac", "1", "-i", "-",
+                          "-ar", str(RATE), "-f", "f32le", "-"], input=sound.astype(np.float32).tobytes(),
+                         check=True, capture_output=True).stdout
+    return np.frombuffer(raw, np.float32).astype(np.float64)
+
+
+def glass_step(clips, parts):
+    """Glass pieces underfoot: tails of hit groups, each quieter than the one before."""
+    tails = [(int(at * RATE), level * pitched(glass_tail(glass_hits(clips, GLASS_HITS[n]), GLASS_TAIL), GLASS_PITCH))
+             for (n, at), level in zip(parts, (1.0, 0.75, 0.55))]
+    out = np.zeros(max(start + len(tail) for start, tail in tails))
+    for start, tail in tails:
+        out[start:start + len(tail)] += tail
+    return out * (0.4 / np.abs(out).max())
+
+
 def trim_start(clip):
     """Drop the silence before a sound, so it lands on the movement that triggers it."""
     first = np.nonzero(np.abs(clip) > 0.05 * np.abs(clip).max())[0][0]
@@ -691,7 +777,8 @@ def make_audio(out, archives, folder):
             made[name] = [piece]
         elif name in ("GlassDebris", "GlassSprint"):
             whole = [trim_start(c) * (PEAK / np.abs(c).max()) for c in clips]
-            made[name] = [glass(whole, r) for r in (GLASS_STEPS if name == "GlassDebris" else GLASS_SPRINTS)]
+            made[name] = ([glass_step(clips, parts) for parts in GLASS_STEPS] if name == "GlassDebris"
+                          else [glass(whole, r) for r in GLASS_SPRINTS])
         elif name == "MetalPop":
             made[name] = [metal_pop(c, *recipe[2:], seconds)
                           for c, recipe, seconds in zip(clips, METAL_POPS, piece_lengths(len(METAL_POPS), 1))]
