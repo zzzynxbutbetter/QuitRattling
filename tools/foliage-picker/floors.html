@@ -188,6 +188,11 @@ document.addEventListener("keydown", e => {
 
 (async () => {
   renderBrushes();
+  // Opened as a file, there is no server to list or draw anything.
+  if (location.protocol !== "http:") {
+    $("status").textContent = "Open http://localhost:8777/floors instead, with serve.py running.";
+    return;
+  }
   try {
     let mesh;
     [floors, picks, mesh] = await Promise.all([get("/api/floors"), get("/api/floorpicks"), get("/api/picks")]);
