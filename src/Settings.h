@@ -45,6 +45,7 @@ namespace Settings
 		float   creakChance = 0.1F;   // of a creak or croak on each step on wood or metal
 		float   creakGap = 2.0F;      // seconds, at least, between one actor's creaks and croaks
 		float   underChance = 0.9F;  // of an underfoot sound on a footstep over debris or sticks, snaps included
+		float   trashGlass = 0.25F;  // of a footstep's litter sound being glass instead
 		float   drip = 0.7F;     // water running off after wading
 		float   squelch = 0.7F;  // wet footsteps, fading as they dry
 		float   leaves = 0.3F;

@@ -26,8 +26,7 @@ namespace Foliage
 		constexpr std::size_t  kColumns = std::size(kUnder) - 1;
 		constexpr std::uint8_t kSticks = 1 << kColumns;
 		constexpr std::uint8_t kMetal = 1 << 2;
-		constexpr std::uint8_t kGlass = 1 << 3;
-		constexpr std::uint8_t kTrash = 1 << 4;
+		constexpr std::size_t  kGlassColumn = 3;
 		constexpr std::uint8_t kMeat = 1 << 5;
 
 		struct Mesh
@@ -298,9 +297,6 @@ namespace Foliage
 		// A mixed pile gives one of its sounds each time, and some steps none.
 		void PlayUnder(RE::Actor& a_actor, const Actors::State& a_state, std::uint8_t a_under, float a_pace)
 		{
-			if (a_under & kTrash) {  // there is glass among the litter
-				a_under |= kGlass;
-			}
 			std::array<const Under*, std::size(kUnder)> on{};
 			std::size_t                                 count = 0;
 			for (std::size_t i = 0; i < std::size(kUnder); ++i) {
@@ -315,7 +311,13 @@ namespace Foliage
 			if (std::uniform_real_distribution<float>(0.0F, 1.0F)(engine) >= Settings::values.underChance) {
 				return;
 			}
-			const auto& under = *on[engine() % count];
+			const auto* picked = on[engine() % count];
+			// There is some glass among the litter.
+			if (picked->sound == Sound::kTrash && Settings::values.glassOn &&
+				std::uniform_real_distribution<float>(0.0F, 1.0F)(engine) < Settings::values.trashGlass) {
+				picked = &kUnder[kGlassColumn];
+			}
+			const auto& under = *picked;
 			const auto  volume = (a_state.sneaking ? 0.6F : 1.0F) * a_pace;
 			// A sprint through glass sounds more like a fall into it.
 			const auto sound = under.sound == Sound::kGlassDebris &&

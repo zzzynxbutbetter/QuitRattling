@@ -124,6 +124,10 @@ namespace Menu
 			Sound("Metal debris", &V::metalDebrisOn, &V::metalDebris, "Stepping onto scrap metal.");
 			Sound("Glass", &V::glassOn, &V::glass, "Stepping onto broken glass.");
 			Sound("Trash", &V::trashOn, &V::trash, "Stepping onto litter.");
+			Number("Glass in trash", &V::trashGlass);
+			if (ImGui::IsItemHovered()) {
+				ImGui::SetTooltip("%s", "How often a footstep on litter crunches glass instead.");
+			}
 			Sound("Corpses", &V::meatOn, &V::meat, "Stepping on dead animals and ghouls. Dead robots and synths use Metal debris.");
 		}
 
