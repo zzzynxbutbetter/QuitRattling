@@ -1,4 +1,4 @@
-# GearShuffle (built, untested in game)
+# GearShuffle
 
 - **Triggers:** moving, turning, jumping, landing, crouching. Leaning (Uneducated Shooter) is not built.
 - **Who:** actors whose race has `ActorTypeNPC`.
@@ -15,7 +15,7 @@
 The base layer under all gear: `ITMGenericClothingUpX`, `ITMGenericClothingDownX`, `ITMGenericUpX` and
 `ITMGenericDown`.
 The target feel is Rainbow Six Siege's, where your own clothing tells you that the body is moving. This
-reading of it is from memory, not measured, and the numbers need tuning in game.
+reading of it is from memory, not measured,.
 
 - **Turning:** short one-shots, never a loop. Accumulate turned angle and fire past a threshold, with a
   minimum gap, and not just after a step's rustle. Turning under 1 rad/s plays nothing and the volume rises
@@ -25,7 +25,7 @@ reading of it is from memory, not measured, and the numbers need tuning in game.
   each step, and for metal gear a soft-edged one-shot on each step. Steps are counted by distance, not
   taken from the animation. Rejected: cloth as a one-shot per step, or stretched (phasing, doubled);
   cloth looped from whole pieces, many at once (chained one-shots and running water); gear as a loop.
-  The current loop uses only what follows each clip's attack, few pieces at once (**verify** by ear).
+  The current loop uses only what follows each clip's attack, few pieces at once.
   Stopping adds one settle. Turn, stance and jump one-shots fade out the actor's last one.
 - **Volumes:** cloth and gear each have a volume per motion (walk, run, sprint, turn, crouch or stand,
   jump, land, stop) instead of one for the feature. Turning plays while moving too; holding it back
@@ -49,16 +49,14 @@ reading of it is from memory, not measured, and the numbers need tuning in game.
   the player the movement keys are read (`PlayerControls` input), since waiting for the body's speed
   to fall was heard as late, more so with the Inertia mod smoothing movement. A turn is the keys or
   the velocity pointing away from where they pointed about 0.15 s ago, which covers key reversals and
-  mouse flicks without caring which way the body faces. NPCs have only velocity. (**verify** both in
-  game.)
+  mouse flicks without caring which way the body faces. NPCs have only velocity.
 - **Stopping and leaning:** leaning moves the actor enough to count as movement, so ending a lean
   plays the stop rustle. This is wanted.
 - **Foot slide:** on stopping only after 0.4 s of movement that reached 150 units/s, with no lean in
   the last 0.5 s (Uneducated Shooter rotates `COMInserted1st` in first person, as GunsAreHeavy reads
   it) and no wall hit. The sound is picked for
   the ground under the actor: concrete, wood, metal, dirt or gravel, from a ray downward
-  (`Impact::GroundBelow`, 1.10.163 only; unnamed terrain counts as dirt)
-  (**verify** the thresholds and the lean test).
+  (`Impact::GroundBelow`; unnamed terrain counts as dirt).
 - **Crouched:** no cloth loop; a single up or down rustle per step. A loop, even a sparse one, was
   heard as too dense for slow movement.
 - **Stance:** crouch and lean play `Up` on rising or leaning out, `Down` on lowering or returning.

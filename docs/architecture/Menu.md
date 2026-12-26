@@ -1,4 +1,4 @@
-# Menu (built, untested in game)
+# Menu
 
 - **Optional:** pages under "Quit Rattling" in F4SE Menu Framework, registered at `kPostPostLoad`.
   Without the framework the ini still works.

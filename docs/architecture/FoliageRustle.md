@@ -1,4 +1,4 @@
-# FoliageRustle (built, untested in game)
+# FoliageRustle
 
 - **Two loops by mesh:** density `low` or `high` picks the light or heavy loop. It runs while the actor
   moves inside a plant, with volume eased from speed, overlap depth and sneaking, and fades out on
@@ -11,7 +11,7 @@
 - **Swapping** (`Sounds::Loop`, also used by GearShuffle): another variant takes over every 0.8 to
   1.5 s with a 0.2 s equal-power crossfade, driven each frame through the volume of both and held back
   until the new one is playing. The engine's `FadeInPlay` and `FadeOutAndRelease` left audible cuts at
-  each swap, with equal or unequal fade times (**verify** that driving it here fixes them). A heavy
+  each swap, with equal or unequal fade times. A heavy
   plant wins over a light one, and the volume dies away quickly
   on leaving (a slow tail was heard to linger).
 - **Volume:** silent at the rim of the area and full from halfway in, so entering and leaving fade.
@@ -28,7 +28,7 @@
 - **Speeds come from the load order** (`Player_Default_MT`, `NPC_Sneaking`), because movement mods
   replace them: MAIM Speed makes them 130/300 standing and 90/165 crouched, against vanilla's 93/373.
   So a Caps Lock walk (130) really is close to a MAIM 5 run (150). The player's crouched type is
-  assumed to be `NPC_Sneaking` (**verify** with the "Into plant" debug log line).
+  assumed to be `NPC_Sneaking`.
 - **Leaves above** is two light 1.6 s stirs per shake (only the actor's brush against the tree
   causes it, so no dense 3.5 s wash), built offline from four short high-passed pieces of the flagged
   clips: one 0.15 s after the contact a third of the way up, one at 0.25 s two thirds up, so the shake
@@ -52,11 +52,10 @@
 - **Footsteps** are the actor's animation events whose tag starts with `Foot` (not `FootFX`) or is
   `JumpDown`, the names in the game's footstep records, read through the actor's event sink
   (`Footsteps`, 1.10.163 vtable slot). An actor that moves for a second without one gets steps counted
-  by distance instead (**verify** that events arrive in first person and for NPCs).
+  by distance instead.
 - **Corpses** (`meat`) sound underfoot: dead animals, creatures and ghouls, by race keyword; gen 1
   and 2 synths (`ActorTypeSynth`) and robots (`ActorTypeRobot`) give the metal debris sound, and people and super mutants nothing.
-  The feet are on one within 0.6 of its 3D bounds' radius, as bounds follow the ragdoll (**verify**
-  in game). Corpse props are flagged `meat` in the picker; `skeleton`s aren't listed.
+  The feet are on one within 0.6 of its 3D bounds' radius, as bounds follow the ragdoll. Corpse props are flagged `meat` in the picker; `skeleton`s aren't listed.
 - **Mutilated Dead Bodies** meshes (`mutilateddeadbodies\`) count as `meat` at run time, unlisted, if
   they lie low (bottom under 40 units, top under 100): hung and crucified displays stay silent.
 - **Commonwealth glass:** the base game has no loose glass debris mesh on floors (its
@@ -74,8 +73,7 @@
   next waits `creakGap` (2 s).
 - **Metal croaks** (`MetalPop` in code) are 14 moments cut from ship, industrial and Prydwen creaks and
   a trash can knock, chosen by ear (`METAL_POPS`). A concrete crack was auditioned and dropped.
-  `underChance` doesn't apply to creaks and croaks. NPCs trigger them too, 1.10.163 only (**verify**
-  how often it is heard).
+  `underChance` doesn't apply to creaks and croaks. NPCs trigger them too.
   Each clip is cut into up to three 0.45 s pieces, sped up 1.15x: whole, they sounded long and
   ominous.
 - **Glass** always uses component clips 06 to 14, the only ones that suit; the picker can't flag

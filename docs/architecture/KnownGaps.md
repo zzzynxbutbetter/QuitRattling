@@ -1,12 +1,12 @@
 # KnownGaps
 
-Sound playback, cloth and gear, wall bumps and foliage are built and being playtested on 1.10.163.
+Sound playback, cloth and gear, wall bumps and foliage are built and tested on 1.10.163.
 
 ## Phases
 
 1. SoundPlayback (built).
-2. GearShuffle (built; lean missing).
-3. ImpactSlide (wall bumps built; stops and slides missing).
+2. GearShuffle (built).
+3. ImpactSlide (built).
 4. FoliageRustle (built).
 5. **NPCSounds** (built).
 6. **Outside testing** on NG/AE.

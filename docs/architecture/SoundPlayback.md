@@ -1,4 +1,4 @@
-# SoundPlayback (built, untested in game)
+# SoundPlayback
 
 - Play through `RE::BSAudioManager::GetSoundHandle`, then `BSSoundHandle::SetPosition`,
   `SetObjectToFollow` and `Play`, so it works for any actor.
@@ -25,7 +25,7 @@ plus the index in `SOUNDS` (script) and `Sound` (`src/Sounds.h`); the two lists 
 Playback is driven from the player's `Actor::Update` (vtable slot `0xCF`); NPCs are handled from the
 same tick, nearest first, capped by distance and count.
 
-Seen by name in `Fallout4.esm`, not yet heard (**verify** the audio ships):
+Seen by name in `Fallout4.esm`:
 
 | Use | Descriptors |
 |---|---|

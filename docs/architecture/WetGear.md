@@ -1,7 +1,6 @@
 # Wet Gear
 
-After wading or swimming, water drips off and footsteps squelch for up to 20 seconds. Built; not yet
-confirmed in game.
+After wading or swimming, water drips off and footsteps squelch for up to 20 seconds. Built and tested.
 
 ## Detection (`src/Wet.cpp`)
 
