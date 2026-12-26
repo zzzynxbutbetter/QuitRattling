@@ -702,7 +702,7 @@ def glass_step(clips, parts):
 def glass_sprint(clips, group):
     """A short, fuller burst of the same pieces."""
     # Rounded as these were auditioned: where the cut falls shifts with even a small change.
-    hits = [(round(at, 3), round(level, 2), which, sample, round(speed, 3))
+    hits = [(round(at, 3), round(level, 2), which, sample, round(speed + 1e-5, 3))
             for at, level, which, sample, speed in GLASS_HITS[group]]
     out = pitched(glass_tail(glass_hits(clips, hits), GLASS_SPRINT_TAIL), GLASS_PITCH)
     return out * (0.45 / np.abs(out).max())
