@@ -123,6 +123,11 @@ namespace Menu
 				Number("Turn angle for a slide", &V::slideAngle, 180.0F, 60.0F, "%.0f");
 			}
 
+			if (Header("Wet gear")) {
+				Sound("Dripping", &V::dripOn, &V::drip, "Water running off after wading or swimming, for up to 20 seconds.");
+				Sound("Wet footsteps", &V::squelchOn, &V::squelch, "A squelch on each step, fading as the clothes dry.");
+			}
+
 			if (Header("Other characters")) {
 				Sound("NPC volume", &V::npcOn, &V::npc, "Sounds made by NPCs, on top of the volumes above.");
 				Number("NPC bushes and sticks", &V::npcPlants, 1.0F, 0.0F, "%.2f");

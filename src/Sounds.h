@@ -39,6 +39,10 @@ namespace Sounds
 		kTrash,
 		kMeat,  // corpses
 		kWoodCreak,
+		kDrip,  // water running off, by how deep it was; see Wet.cpp
+		kDripWaist,
+		kDripShallow,
+		kSquelch,  // a wet footstep
 		kLeaves,  // the first of kLeafTakes rustles from overhead
 		kTotal = kLeaves + 8
 	};

@@ -68,6 +68,12 @@ namespace Actors
 		float                      leavesHeight = 0.0F;
 		RE::NiPoint3               leavesBase;
 
+		// Wet gear.
+		float             deepest = 0.0F;  // the deepest water since last dry
+		float             dryTime = 0.0F;  // since leaving it
+		float             wetTime = 100.0F;  // position in the drip; dry past its end
+		RE::BSSoundHandle drip;
+
 		// How long the actor has been all but still. Wall and trunk hits wait for kStopTime of it, as
 		// physics steps can leave single frames without movement.
 		float                  slowTime = 0.0F;
@@ -76,10 +82,19 @@ namespace Actors
 
 		float seen = 0.0F;  // time since last updated, to forget actors that left
 
+		void StopDrip()
+		{
+			if (drip.IsValid()) {
+				drip.FadeOutAndRelease(300);
+				drip = {};
+			}
+		}
+
 		void StopLoops()
 		{
 			rustle.Stop();
 			clothLoop.Stop();
+			StopDrip();
 		}
 	};
 

@@ -27,6 +27,7 @@ namespace Settings
 			{ "woodDebris", &Values::woodDebris }, { "metalDebris", &Values::metalDebris }, { "glass", &Values::glass },
 			{ "trash", &Values::trash }, { "meat", &Values::meat }, { "creak", &Values::creak }, { "underChance", &Values::underChance },
 			{ "slideAngle", &Values::slideAngle }, { "leaves", &Values::leaves },
+			{ "drip", &Values::drip }, { "squelch", &Values::squelch },
 			{ "slide", &Values::slide }, { "impact", &Values::impact }, { "npc", &Values::npc },
 			{ "npcPlants", &Values::npcPlants },
 			{ "slowVolume", &Values::slowVolume }, { "fastVolume", &Values::fastVolume }, { "npcDistance", &Values::npcDistance },
@@ -35,6 +36,7 @@ namespace Settings
 			{ "foliageOn", &Values::foliageOn }, { "snapOn", &Values::snapOn }, { "pebbleOn", &Values::pebbleOn },
 			{ "woodDebrisOn", &Values::woodDebrisOn }, { "metalDebrisOn", &Values::metalDebrisOn },
 			{ "glassOn", &Values::glassOn }, { "trashOn", &Values::trashOn }, { "meatOn", &Values::meatOn }, { "creakOn", &Values::creakOn },
+			{ "dripOn", &Values::dripOn }, { "squelchOn", &Values::squelchOn },
 			{ "leavesOn", &Values::leavesOn }, { "slideOn", &Values::slideOn }, { "impactOn", &Values::impactOn },
 			{ "npcOn", &Values::npcOn }, { "debug", &Values::debug } };
 		// Written as clothWalk, clothRun and so on.

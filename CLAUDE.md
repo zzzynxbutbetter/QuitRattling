@@ -48,6 +48,7 @@ src/
   GearShuffle     — cloth movement and worn-gear rattle
   Foliage         — mesh list, nearby plant scan, rustle and trunk hits
   Impact          — wall bumps: ray, collision material
+  Wet             — dripping and wet footsteps after water
 tools/
   foliage-picker/       — web page to flag meshes and sounds into data/foliage_picks.json
   build_plugin_data.py  — picks to levelled audio, QuitRattling.esl, mesh list and ini in the MO2 mod folder

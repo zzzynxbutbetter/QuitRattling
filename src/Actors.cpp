@@ -5,6 +5,7 @@
 #include "GearShuffle.h"
 #include "Impact.h"
 #include "Settings.h"
+#include "Wet.h"
 
 namespace Actors
 {
@@ -173,6 +174,7 @@ namespace Actors
 			GearShuffle::Update(a_actor, state, turn);
 			Foliage::Update(a_actor, state);
 			Impact::Update(a_actor, state);
+			Wet::Update(a_actor, state);
 		}
 	}
 

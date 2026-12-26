@@ -97,6 +97,15 @@ SLIDES.update({"Sprint" + name: {**recipe, "seconds": SPRINT_SLIDE_SECONDS} for 
 SLIDE_VARIANTS = 6
 SLIDE_LEVEL = -26  # dB RMS
 CANOPY_LEVEL = -28  # dB RMS over the first second
+# Wet gear. The drip is one baked sound: single drops, from a pour thinning to the last few.
+DRIP_SOURCES = ["amb\\water\\interior\\drip\\amb_water_drip_a", "amb\\water\\interior\\drip\\amb_int_spot_water_drip_ground_a_0"]
+POUR_SOURCE = "amb\\waterfall\\amb_waterfallsplatter_small"
+SQUELCH_SOURCE = "fst\\player\\water\\fst_player_water_walk"
+DRIP_SECONDS = 20.0
+# Where in the drip each depth of water starts. Must match kOffsets in src/Wet.cpp.
+DRIP_STARTS = {"Drip": 0.0, "DripWaist": 5.0, "DripShallow": 12.0}
+# Both are this much louder than approved, so that the menu's default of 0.7 plays them as approved.
+WET_HEADROOM = 1 / 0.7
 # Baked-in space around it: when the first and last returns come back, how many there are and their
 # level against the dry sound.
 REVERB_FIRST = 0.11
@@ -111,7 +120,8 @@ SOUNDS = ["ClothUp", "ClothDown", "GearMetal", "RustleLight", "RustleHeavy",
           "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy", "ClothMove", "GearMove",
           "Pebbles", "SlideConcrete", "SlideWood", "SlideMetal", "SlideDirt", "SlideGravel",
           "SprintSlideConcrete", "SprintSlideWood", "SprintSlideMetal", "SprintSlideDirt", "SprintSlideGravel",
-          "WoodDebris", "MetalDebris", "GlassDebris", "Trash", "Meat", "WoodCreak"]
+          "WoodDebris", "MetalDebris", "GlassDebris", "Trash", "Meat", "WoodCreak",
+          "Drip", "DripWaist", "DripShallow", "Squelch"]
 # The game picks among a descriptor's files by itself, so each take of the leaves overhead has its
 # own, for the plugin to choose from.
 LEAF_TAKES = [f"LeavesAbove{i}" for i in range(1, 9)]
@@ -171,6 +181,10 @@ def walk_fallbacks(out, archives):
             out[name] += sorted(n for n in archives.files if n.startswith("sound\\fx\\" + recipe["creak"][0]))
     out["ClothMove"] = out["ClothUp"] + [f for f in out["ClothDown"] if f not in out["ClothUp"]]
     out["GearMove"] = out["GearMetal"]
+    under = lambda prefix: sorted(n for n in archives.files if n.startswith("sound\\fx\\" + prefix))
+    for name in DRIP_STARTS:
+        out[name] = [f for prefix in DRIP_SOURCES + [POUR_SOURCE] for f in under(prefix)]
+    out["Squelch"] = under(SQUELCH_SOURCE)
     # Of the glass component sounds only 06 to 14 suit; the picker can't flag part of a sound.
     out["GlassDebris"] = [f for f in out["GlassDebris"] if "components_glass_" not in f] + GLASS
     leaves = out.pop("LeavesAbove")
@@ -422,6 +436,77 @@ def audition(out, archives, folder):
     print(f"wrote {folder}")
 
 
+def band(x, low=0, high=20000):
+    size = len(x) + 4096
+    frequency = np.fft.rfftfreq(size, 1 / RATE)
+    gain = 1 / (1 + (frequency / high) ** 4)
+    if low:
+        gain *= (frequency / low) ** 4 / (1 + (frequency / low) ** 4)
+    return np.fft.irfft(np.fft.rfft(x, size) * gain, size)[:len(x)]
+
+
+def unit(x):
+    return x / max(np.abs(x).max(), 1e-9)
+
+
+def drip_drops(clips):
+    """The single drops in longer recordings of dripping."""
+    pool = []
+    step = int(RATE * 0.005)
+    for x in clips:
+        e = np.array([np.sqrt(np.mean(x[i:i + step] ** 2)) for i in range(0, len(x) - step, step)])
+        onsets, last = [], -99
+        for i in range(2, len(e)):
+            if e[i] > e.max() * 0.12 and e[i] > 2 * e[i - 2] and i - last > 12:
+                onsets.append(i)
+                last = i
+        for a, b in zip(onsets, onsets[1:] + [len(e)]):
+            drop = x[max(a * step - step, 0):min(b * step - step, a * step + int(0.22 * RATE))].copy()
+            if len(drop) < int(0.03 * RATE):
+                continue
+            rise, fall = int(0.002 * RATE), len(drop) // 2
+            drop[:rise] *= np.linspace(0, 1, rise)
+            drop[-fall:] *= np.linspace(1, 0, fall) ** 2
+            pool.append(unit(band(unit(band(drop, 200)), 200, 6500)))
+    return pool
+
+
+def drip(drops, pour):
+    """Water running off someone just out of it: a pour, then fewer and fewer drops."""
+    random = np.random.default_rng(5)
+    out = np.zeros(int((DRIP_SECONDS + 1) * RATE))
+
+    def add(x, at, gain):
+        first = int(at * RATE)
+        x = x[:max(len(out) - first, 0)]
+        out[first:first + len(x)] += gain * x
+
+    t = 0.0
+    while t < DRIP_SECONDS:
+        k = t / DRIP_SECONDS
+        rate = 55 * (0.5 / 55) ** (k ** 0.7)  # drops a second
+        drop = drops[random.integers(len(drops))]
+        add(drop, t, random.uniform(0.4, 1) * (0.55 - 0.25 * k))
+        t += random.exponential(1 / rate) * 0.8 + 0.2 / rate
+    size = int(6 * RATE)
+    stream = band(pour[:size], 400, 6500)
+    swell = np.exp(-np.arange(size) / RATE / 1.6)
+    swell[-RATE:] *= np.linspace(1, 0, RATE)
+    rise = int(0.15 * RATE)
+    swell[:rise] *= np.linspace(0, 1, rise)
+    add(unit(stream) * swell, 0, 0.35)
+    return unit(out * 0.35) * 0.55
+
+
+def squelch(clip):
+    clip = band(clip, 120, 3200)
+    first = np.argmax(np.abs(clip) > 0.1 * np.abs(clip).max())
+    out = clip[max(first - 200, 0):][:int(0.28 * RATE)].copy()
+    fall = len(out) // 2
+    out[-fall:] *= np.linspace(1, 0, fall) ** 2
+    return unit(out) * 0.3 * WET_HEADROOM
+
+
 def trim_start(clip):
     """Drop the silence before a sound, so it lands on the movement that triggers it."""
     first = np.nonzero(np.abs(clip) > 0.05 * np.abs(clip).max())[0][0]
@@ -447,6 +532,15 @@ def make_audio(out, archives, folder):
         clips = [c for c in clips if len(c) and np.abs(c).max() > 0]
         if not clips:
             made[name] = []
+        elif name in DRIP_STARTS:  # the last files are the pour's
+            count = sum(f.startswith("sound\\fx\\" + POUR_SOURCE) for f in out[name])
+            whole = drip(drip_drops(clips[:-count]), np.concatenate([unit(c) for c in clips[-count:]]))
+            piece = whole[int(DRIP_STARTS[name] * RATE):] * WET_HEADROOM
+            if DRIP_STARTS[name]:
+                piece[:RATE // 20] *= np.linspace(0, 1, RATE // 20)
+            made[name] = [piece]
+        elif name == "Squelch":
+            made[name] = [squelch(c) for c in clips]
         elif name in LEAF_TAKES:
             made[name] = [canopy(clips, LEAF_TAKES.index(name))]
         elif name == "WoodCreak":
@@ -518,9 +612,10 @@ def plugin(made, templates):
                 if kind == b"GNAM":  # vanilla order: CNAM, GNAM, then the files
                     body += paths
             looping = name in LOOPS
+            exact = looping or name in DRIP_STARTS  # a change of pitch would change how long it lasts
             body += subrecord(b"LNAM", bytes((0, 8 if looping else 0, 0, 0)))
             # Frequency shift and variance, priority, volume variance, attenuation.
-            body += subrecord(b"BNAM", struct.pack("<bBBBH", 0, 0 if looping else 5, 128, 0 if looping else 2, 0))
+            body += subrecord(b"BNAM", struct.pack("<bBBBH", 0, 0 if exact else 5, 128, 0 if exact else 2, 0))
             sounds.append(record(b"SNDR", 0x01000000 | (FIRST_ID + offset + index), body))
     content = b"".join(sounds)
     group = b"GRUP" + struct.pack("<I4sIII", 24 + len(content), b"SNDR", 0, 0, 0) + content

@@ -44,6 +44,8 @@ namespace Settings
 		float   meat = 0.45F;  // corpses
 		float   creak = 0.45F;  // wooden floors
 		float   underChance = 0.8F;  // of an underfoot sound on a footstep over debris or sticks
+		float   drip = 0.7F;     // water running off after wading
+		float   squelch = 0.7F;  // wet footsteps, fading as they dry
 		float   leaves = 0.6F;
 		float   slide = 0.5F;
 		float   slideAngle = 110.0F;  // degrees of sudden turn that make the feet slide
@@ -70,6 +72,8 @@ namespace Settings
 		bool trashOn = true;
 		bool meatOn = true;
 		bool creakOn = true;
+		bool dripOn = true;
+		bool squelchOn = true;
 		bool leavesOn = true;
 		bool slideOn = true;
 		bool impactOn = true;
