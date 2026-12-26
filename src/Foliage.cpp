@@ -26,6 +26,8 @@ namespace Foliage
 		constexpr std::size_t  kColumns = std::size(kUnder) - 1;
 		constexpr std::uint8_t kSticks = 1 << kColumns;
 		constexpr std::uint8_t kMetal = 1 << 2;
+		constexpr std::uint8_t kGlass = 1 << 3;
+		constexpr std::uint8_t kTrash = 1 << 4;
 		constexpr std::uint8_t kMeat = 1 << 5;
 
 		struct Mesh
@@ -296,6 +298,9 @@ namespace Foliage
 		// A mixed pile gives one of its sounds each time, and some steps none.
 		void PlayUnder(RE::Actor& a_actor, const Actors::State& a_state, std::uint8_t a_under, float a_pace)
 		{
+			if (a_under & kTrash) {  // there is glass among the litter
+				a_under |= kGlass;
+			}
 			std::array<const Under*, std::size(kUnder)> on{};
 			std::size_t                                 count = 0;
 			for (std::size_t i = 0; i < std::size(kUnder); ++i) {

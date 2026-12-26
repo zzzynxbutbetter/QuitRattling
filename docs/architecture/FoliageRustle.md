@@ -60,6 +60,8 @@
   `BldGlassChunk` pieces are upright shards for window frames), but its floor overlays
   (`bldfloorglassdebris01alpha`) paint it on, almost all indoors. Flag those on the picker's floor
   textures page.
+- **Trash also crunches glass:** the game marks little floor glass, so a footstep on a `trash` mesh
+  picks between trash and glass. Turning glass off leaves only trash.
 - **Stick snaps, wood creaks and metal croaks** are one system, what gives a walker away: one volume
   (`snap`; NPCs `npcPlants`), the same NPC range, and files levelled to the same loudness
   (`MATCHED` in `build_plugin_data.py`). Three of each kind's files are 0.4 s, a single creak or
