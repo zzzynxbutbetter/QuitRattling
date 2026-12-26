@@ -35,6 +35,7 @@ FAR_OUTPUT = 0x000ABEF3  # for LEAF_TAKES
 # Others' FAR_NPC sounds get their own output model, a copy of the footsteps' with these distances.
 NEAR_TEMPLATE, NEAR_DISTANCES, NEAR_ID = "SOMMono01500", (300, 2000), 0x880
 MATCHED = ("WoodCreak", "MetalPop")  # levelled to the stick snaps
+MATCHED_LENGTHS = (0.2, 0.45)  # seconds: their files are cut to lengths spread over this, for variety
 FAR_NPC = ("RustleLight", "RustleHeavy", "StickSnap", "WoodCreak", "MetalPop")  # what gives an NPC or animal away
 
 RATE = 44100
@@ -580,6 +581,18 @@ def match(samples, target):
     return samples
 
 
+def vary_lengths(pieces, seed):
+    """Cut each to its own length, dying away, in no order that follows the files'."""
+    seconds = np.random.default_rng(seed).permutation(np.linspace(*MATCHED_LENGTHS, len(pieces)))
+    out = []
+    for piece, length in zip(pieces, seconds):
+        cut = piece[:int(length * RATE)].copy()
+        fall = len(cut) * 2 // 5
+        cut[-fall:] *= np.cos(np.linspace(0, np.pi / 2, fall)) ** 2
+        out.append(cut)
+    return out
+
+
 def trim_start(clip):
     """Drop the silence before a sound, so it lands on the movement that triggers it."""
     first = np.nonzero(np.abs(clip) > 0.05 * np.abs(clip).max())[0][0]
@@ -632,7 +645,7 @@ def make_audio(out, archives, folder):
             made[name] = [shape(trim_start(c)) * (PEAK / np.abs(c).max()) for c in clips]
         if name in MATCHED:  # these share a volume slider, so they must sound as loud as stick snaps do
             target = np.median([loudness(s) for s in snaps])
-            made[name] = [match(s, target) for s in made[name]]
+            made[name] = [match(s, target) for s in vary_lengths(made[name], MATCHED.index(name))]
         if name == "StickSnap":
             snaps = made[name]
         for i, samples in enumerate(made[name]):
