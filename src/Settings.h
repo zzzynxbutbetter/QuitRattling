@@ -43,6 +43,7 @@ namespace Settings
 		float   trash = 0.25F;
 		float   meat = 0.4F;  // corpses
 		float   creak = 0.25F;  // wooden floors
+		float   creakChance = 0.15F;  // of a creak, about every 150 units walked on wood
 		float   underChance = 0.9F;  // of an underfoot sound on a footstep over debris or sticks
 		float   drip = 0.7F;     // water running off after wading
 		float   squelch = 0.7F;  // wet footsteps, fading as they dry

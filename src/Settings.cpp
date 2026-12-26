@@ -26,6 +26,7 @@ namespace Settings
 			{ "snap", &Values::snap }, { "pebble", &Values::pebble },
 			{ "woodDebris", &Values::woodDebris }, { "metalDebris", &Values::metalDebris }, { "glass", &Values::glass },
 			{ "trash", &Values::trash }, { "meat", &Values::meat }, { "creak", &Values::creak }, { "underChance", &Values::underChance },
+			{ "creakChance", &Values::creakChance },
 			{ "slideAngle", &Values::slideAngle }, { "leaves", &Values::leaves },
 			{ "drip", &Values::drip }, { "squelch", &Values::squelch },
 			{ "slide", &Values::slide }, { "impact", &Values::impact }, { "npc", &Values::npc },

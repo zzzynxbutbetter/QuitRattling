@@ -128,7 +128,6 @@ namespace Impact
 		void Creak(RE::Actor& a_actor, Actors::State& a_state)
 		{
 			constexpr float kStride = 150.0F;  // one chance this far
-			constexpr float kChance = 0.2F;
 
 			a_state.creakCooldown -= a_state.frameTime;
 			if (!Settings::values.creakOn || a_state.inAir || a_state.speed < 15.0F || !Actors::IsPlayer(a_actor) ||
@@ -141,7 +140,7 @@ namespace Impact
 			}
 			a_state.creakDistance = 0.0F;
 			static std::minstd_rand engine{ std::random_device{}() };
-			if (a_state.creakCooldown > 0.0F || std::uniform_real_distribution<float>(0.0F, 1.0F)(engine) > kChance) {
+			if (a_state.creakCooldown > 0.0F || std::uniform_real_distribution<float>(0.0F, 1.0F)(engine) >= Settings::values.creakChance) {
 				return;
 			}
 			auto from = a_state.position;
