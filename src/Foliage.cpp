@@ -312,11 +312,16 @@ namespace Foliage
 			}
 			const auto& under = *on[engine() % count];
 			const auto  volume = (a_state.sneaking ? 0.6F : 1.0F) * a_pace;
+			// A sprint through glass sounds more like a fall into it.
+			const auto sound = under.sound == Sound::kGlassDebris &&
+			                           static_cast<const RE::IMovementState&>(a_actor).DoGetSprinting() ?
+			                       Sound::kGlassSprint :
+			                       under.sound;
 			// Another's stick snap has its own volume, as it is what gives them away.
 			if (!Actors::IsPlayer(a_actor) && under.sound == Sound::kStickSnap) {
-				Sounds::Play(under.sound, a_actor, volume * Settings::values.npcPlants);
+				Sounds::Play(sound, a_actor, volume * Settings::values.npcPlants);
 			} else {
-				Play(a_actor, under.sound, volume * Settings::values.*under.volume);
+				Play(a_actor, sound, volume * Settings::values.*under.volume);
 			}
 		}
 

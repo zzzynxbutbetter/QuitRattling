@@ -43,6 +43,9 @@
 - **Underfoot sounds land with the foot:** sticks (`snap`) and debris (`pebbles`, `wood`, `metal`,
   `glass`, `trash`) sound on a footstep while over such a mesh, not on entering it. Each step rolls
   `underChance` (0.9) and plays one of the kinds there.
+- **Glass** has two sets cut from the game's glass component sounds 06 to 12, chosen by ear: 14
+  steps for walking and running, and 4 that sound like a fall into glass, for sprinting
+  (`GLASS_STEPS`, `GLASS_SPRINTS`). Lower-pitched mixes and components 13 and 14 were rejected.
 - **Footsteps** are the actor's animation events whose tag starts with `Foot` (not `FootFX`) or is
   `JumpDown`, the names in the game's footstep records, read through the actor's event sink
   (`Footsteps`, 1.10.163 vtable slot). An actor that moves for a second without one gets steps counted

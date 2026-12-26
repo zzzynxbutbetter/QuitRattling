@@ -57,7 +57,7 @@ CLOTH_STYLE = "tail"
 CANOPY_SECONDS = 1.6
 CANOPY_PIECES = 4
 CANOPY_HIGH_PASS = 500
-GLASS = [f"sound\\fx\\ui\\mods\\components\\glass\\ui_mods_components_glass_{i:02}.xwm" for i in range(6, 15)]
+GLASS = [f"sound\\fx\\ui\\mods\\components\\glass\\ui_mods_components_glass_{i:02}.xwm" for i in range(6, 13)]
 # Wood creaks are cut from long, slow ones: pieces of this length, sped up so they sound less ominous.
 CREAK_SECONDS = 0.45
 CREAK_SPEED = 1.15
@@ -114,6 +114,26 @@ METAL_POPS = [
     (_SHIP, 1, 1.2, "nth", 0), (_SHIP, 2, 1.2, "nth", 0), (_INDUSTRIAL, 0, 1.2, "nth", 0),
     (_INDUSTRIAL, 5, 1.2, "nth", 0), (_PRYDWEN, 3, 1.3, "nth", 0), (_PRYDWEN, 6, 1.3, "nth", 0),
 ]
+# Glass underfoot, chosen by ear: (crunch, delay, level, second crunch), a crunch being (which of
+# GLASS, seconds, how many stronger stretches to pass over). Steps for walking and running, then what
+# sounds more like something falling into glass, for sprinting.
+def _one(i, seconds):
+    return ((i, seconds), 0, 0, None)
+
+
+def _two(first, second, delay, level):
+    return (first, delay, level, second)
+
+
+GLASS_STEPS = [
+    _one(0, 0.55), _one(1, 0.5), _one(2, 0.45), _one(6, 0.55),
+    _two((0, 0.5), (5, 0.45), 0.05, 0.7), _two((2, 0.45, 1), (6, 0.45), 0.08, 0.75),
+    _two((0, 0.45), (0, 0.4, 1), 0.09, 0.55), _two((1, 0.45), (1, 0.4, 1), 0.08, 0.55),
+    _two((2, 0.45), (2, 0.4, 1), 0.10, 0.55), _two((6, 0.5), (6, 0.4, 1), 0.09, 0.55),
+    _two((0, 0.45), (1, 0.4), 0.07, 0.7), _two((1, 0.45), (6, 0.4), 0.09, 0.65),
+    _two((2, 0.45), (0, 0.4, 1), 0.06, 0.7), _two((6, 0.45), (2, 0.4, 1), 0.11, 0.6),
+]
+GLASS_SPRINTS = [_one(3, 0.5), _one(4, 0.45), _one(5, 0.45), _two((4, 0.45), (0, 0.45, 1), 0.11, 0.8)]
 # Wet gear. The drip is one baked sound: single drops, from a pour thinning to the last few.
 DRIP_SOURCES = ["amb\\water\\interior\\drip\\amb_water_drip_a", "amb\\water\\interior\\drip\\amb_int_spot_water_drip_ground_a_0"]
 POUR_SOURCE = "amb\\waterfall\\amb_waterfallsplatter_small"
@@ -137,7 +157,7 @@ SOUNDS = ["ClothUp", "ClothDown", "GearMetal", "RustleLight", "RustleHeavy",
           "HitWoodRun", "HitWoodSprint", "HitMetalLight", "HitMetalHeavy", "ClothMove", "GearMove",
           "Pebbles", "SlideConcrete", "SlideWood", "SlideMetal", "SlideDirt", "SlideGravel",
           "SprintSlideConcrete", "SprintSlideWood", "SprintSlideMetal", "SprintSlideDirt", "SprintSlideGravel",
-          "WoodDebris", "MetalDebris", "GlassDebris", "Trash", "Meat", "WoodCreak", "MetalPop",
+          "WoodDebris", "MetalDebris", "GlassDebris", "Trash", "Meat", "WoodCreak", "MetalPop", "GlassSprint",
           "Drip", "DripWaist", "DripShallow", "Squelch"]
 # The game picks among a descriptor's files by itself, so each take of the leaves overhead has its
 # own, for the plugin to choose from.
@@ -203,8 +223,9 @@ def walk_fallbacks(out, archives):
         out[name] = [f for prefix in DRIP_SOURCES + [POUR_SOURCE] for f in under(prefix)]
     out["Squelch"] = under(SQUELCH_SOURCE)
     out["MetalPop"] = [under(prefix)[index] for prefix, index, *_ in METAL_POPS]
-    # Of the glass component sounds only 06 to 14 suit; the picker can't flag part of a sound.
-    out["GlassDebris"] = [f for f in out["GlassDebris"] if "components_glass_" not in f] + GLASS
+    # Of the glass component sounds only 06 to 12 suit; the picker can't flag part of a sound.
+    # Both glass sets are cut from those alone (see GLASS_STEPS).
+    out["GlassDebris"] = out["GlassSprint"] = GLASS
     leaves = out.pop("LeavesAbove")
     for name in LEAF_TAKES:
         out[name] = leaves
@@ -601,6 +622,41 @@ def release(piece):
     return piece
 
 
+def crunch(clip, seconds, skip=0):
+    """The stretch of a glass sound with the most breaking in it: many sharp rises, starting on one."""
+    step = RATE // 200
+    bright = high_pass(clip, 1500)
+    e = np.array([np.sqrt(np.mean(bright[i:i + step] ** 2)) for i in range(0, len(clip) - step, step)])
+    rises = np.maximum(np.diff(e, prepend=0), 0)
+    count = int(seconds * 200)
+    score = np.array([rises[i:i + count].sum() * (e[i] > 0.25 * e.max()) for i in range(max(len(e) - count // 2, 1))])
+    for _ in range(skip):
+        found = int(score.argmax())
+        score[max(found - count // 2, 0):found + count // 2] = 0
+    start = max(int(score.argmax()) * step - step, 0)
+    out = clip[start:start + int(seconds * RATE)].copy()
+    rise, fall = RATE // 500, len(out) * 2 // 5
+    out[:rise] *= np.linspace(0, 1, rise)
+    out[-fall:] *= np.cos(np.linspace(0, np.pi / 2, fall)) ** 2
+    return unit(out)
+
+
+def glass(clips, recipe):
+    """One crunch, or two laid a moment apart, pressed together so that the small breaks come up."""
+    first, delay, level, second = recipe
+    out = crunch(clips[first[0]], *first[1:])
+    if second:
+        other = crunch(clips[second[0]], *second[1:])
+        offset = int(delay * RATE)
+        both = np.zeros(max(len(out), offset + len(other)))
+        both[:len(out)] += out
+        both[offset:offset + len(other)] += level * other
+        out = unit(both)
+    out = unit(np.tanh(1.8 * out))
+    out = limit(out * min(0.7, 0.11 / np.sqrt(np.mean(out[:RATE // 5] ** 2))), 0)
+    return out * (PEAK / 0.63)  # the loudest of them then peaks as other debris does
+
+
 def trim_start(clip):
     """Drop the silence before a sound, so it lands on the movement that triggers it."""
     first = np.nonzero(np.abs(clip) > 0.05 * np.abs(clip).max())[0][0]
@@ -633,6 +689,9 @@ def make_audio(out, archives, folder):
             if DRIP_STARTS[name]:
                 piece[:RATE // 20] *= np.linspace(0, 1, RATE // 20)
             made[name] = [piece]
+        elif name in ("GlassDebris", "GlassSprint"):
+            whole = [trim_start(c) * (PEAK / np.abs(c).max()) for c in clips]
+            made[name] = [glass(whole, r) for r in (GLASS_STEPS if name == "GlassDebris" else GLASS_SPRINTS)]
         elif name == "MetalPop":
             made[name] = [metal_pop(c, *recipe[2:], seconds)
                           for c, recipe, seconds in zip(clips, METAL_POPS, piece_lengths(len(METAL_POPS), 1))]

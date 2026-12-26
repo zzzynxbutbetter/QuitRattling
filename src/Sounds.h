@@ -40,6 +40,7 @@ namespace Sounds
 		kMeat,  // corpses
 		kWoodCreak,
 		kMetalPop,  // metal floors
+		kGlassSprint,  // glass at a sprint
 		kDrip,  // water running off, by how deep it was; see Wet.cpp
 		kDripWaist,
 		kDripShallow,
