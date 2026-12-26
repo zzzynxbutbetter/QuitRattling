@@ -18,7 +18,8 @@ A debug overlay, to be ported from GunsAreHeavy.
 ## Ideas to explore
 
 - **Wet from rain:** the WetGear effect after standing out in rain, not only after water.
-- **Brushing:** a soft scrape when moving along a wall or through a doorway.
+- **Brushing (dropped):** a scrape along walls and doorways. It would be easily mistaken for the
+  cloth ruffle, muddying the mix.
 
 ## Risks
 
