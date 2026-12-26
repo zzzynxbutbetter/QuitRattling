@@ -129,7 +129,6 @@ namespace Impact
 		{
 			const auto& settings = Settings::values;
 			a_state.creakCooldown -= a_state.frameTime;
-			a_state.popCooldown -= a_state.frameTime;
 			if (!a_state.stepped || a_state.inAir || a_state.speed < 15.0F || !REX::FModule::IsRuntimeOG()) {
 				return;
 			}
@@ -137,9 +136,8 @@ namespace Impact
 			const auto roll = [](float a_chance) {
 				return std::uniform_real_distribution<float>(0.0F, 1.0F)(engine) < a_chance;
 			};
-			const bool wood = settings.creakOn && a_state.creakCooldown <= 0.0F && roll(settings.creakChance);
-			const bool metal = settings.popOn && a_state.popCooldown <= 0.0F && roll(settings.popChance);
-			if (!wood && !metal) {
+			// Creaks and croaks share the chance and the gap.
+			if (a_state.creakCooldown > 0.0F || !(settings.creakOn || settings.popOn) || !roll(settings.creakChance)) {
 				return;
 			}
 			auto from = a_state.position;
@@ -147,13 +145,13 @@ namespace Impact
 			auto to = a_state.position;
 			to.z -= 40.0F;
 			const auto surface = Cast(*a_actor.GetParentCell(), from, to).surface;
-			const bool creak = wood && surface == Surface::kWood;
-			if (!creak && !(metal && surface == Surface::kMetal)) {
+			const bool creak = settings.creakOn && surface == Surface::kWood;
+			if (!creak && !(settings.popOn && surface == Surface::kMetal)) {
 				return;
 			}
-			(creak ? a_state.creakCooldown : a_state.popCooldown) = creak ? settings.creakGap : settings.popGap;
+			a_state.creakCooldown = settings.creakGap;
 			// Another's has the volume of their stick snaps, as it gives them away too.
-			const auto volume = !Actors::IsPlayer(a_actor) ? settings.npcPlants : creak ? settings.creak : settings.pop;
+			const auto volume = Actors::IsPlayer(a_actor) ? settings.snap : settings.npcPlants;
 			Sounds::Play(creak ? Sound::kWoodCreak : Sound::kMetalPop, a_actor,
 				(a_state.sneaking ? 0.6F : 1.0F) * Actors::PaceFactor(a_actor, a_state) * volume);
 		}

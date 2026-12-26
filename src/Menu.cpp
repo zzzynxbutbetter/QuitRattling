@@ -34,6 +34,15 @@ namespace Menu
 			Reset(a_label, a_value);
 		}
 
+		void Switch(const char* a_label, bool Settings::Values::*a_on, const char* a_tip)
+		{
+			changed |= ImGui::Checkbox(a_label, &(Settings::values.*a_on));
+			if (ImGui::IsItemHovered()) {
+				ImGui::SetTooltip("%s", a_tip);
+			}
+			Reset(a_label, a_on);
+		}
+
 		// A switch and the volume it governs, on one row.
 		void Sound(const char* a_label, bool Settings::Values::*a_on, float Settings::Values::*a_volume, const char* a_tip)
 		{
@@ -100,7 +109,7 @@ namespace Menu
 			if (ImGui::IsItemHovered()) {
 				ImGui::SetTooltip("%s",
 					"Share of bush, stick and pebble volume left when walking (Caps Lock, or MAIM speed 5). It fades "
-					"to nothing below that and rises to the sliders above at speed 9. Crouched walking is silent.");
+					"to nothing below that and rises to each sound's slider at speed 9. Crouched walking is silent.");
 			}
 		}
 
@@ -108,28 +117,35 @@ namespace Menu
 		{
 			Number("Chance per footstep", &V::underChance);
 			if (ImGui::IsItemHovered()) {
-				ImGui::SetTooltip("%s", "How often a footstep on sticks or debris makes a sound. Wood creaks are rare by design.");
+				ImGui::SetTooltip("%s", "How often a footstep on debris makes a sound.");
 			}
-			Sound("Stick snaps", &V::snapOn, &V::snap, "Stepping on dry wood and brush.");
 			Sound("Pebbles", &V::pebbleOn, &V::pebble, "Stepping onto loose rock and rubble.");
 			Sound("Wood debris", &V::woodDebrisOn, &V::woodDebris, "Stepping onto planks and broken wood.");
 			Sound("Metal debris", &V::metalDebrisOn, &V::metalDebris, "Stepping onto scrap metal.");
 			Sound("Glass", &V::glassOn, &V::glass, "Stepping onto broken glass.");
 			Sound("Trash", &V::trashOn, &V::trash, "Stepping onto litter.");
 			Sound("Corpses", &V::meatOn, &V::meat, "Stepping on dead animals and ghouls. Dead robots and synths use Metal debris.");
-			Sound("Wood creaks", &V::creakOn, &V::creak, "Now and then, walking on a wooden floor.");
-			Number("Wood creak frequency", &V::creakChance);
+		}
+
+		// Stick snaps on brush, creaks on wooden floors and croaks on metal ones: what gives a walker away.
+		void __stdcall Giveaways()
+		{
+			Number("Volume", &V::snap);
 			if (ImGui::IsItemHovered()) {
-				ImGui::SetTooltip("%s",
-					"Chance of a creak on each step on wood.");
+				ImGui::SetTooltip("%s", "Your stick snaps, wood creaks and metal croaks. NPCs' are on Other characters.");
 			}
-			Number("Seconds between creaks", &V::creakGap, 10.0F, 0.0F, "%.1f");
-			Sound("Metal pops", &V::popOn, &V::pop, "Now and then, walking on a metal floor.");
-			Number("Metal pop frequency", &V::popChance);
+			Switch("Stick snaps", &V::snapOn, "Stepping on dry wood and brush.");
+			Number("Stick snap chance", &V::snapChance);
 			if (ImGui::IsItemHovered()) {
-				ImGui::SetTooltip("%s", "Chance of a pop on each step on metal.");
+				ImGui::SetTooltip("%s", "Chance of a snap on each step on sticks.");
 			}
-			Number("Seconds between pops", &V::popGap, 10.0F, 0.0F, "%.1f");
+			Switch("Wood creaks", &V::creakOn, "Walking on a wooden floor.");
+			Switch("Metal croaks", &V::popOn, "Walking on a metal floor.");
+			Number("Creak and croak chance", &V::creakChance);
+			if (ImGui::IsItemHovered()) {
+				ImGui::SetTooltip("%s", "Chance of one on each step on wood or metal.");
+			}
+			Number("Seconds between creaks and croaks", &V::creakGap, 10.0F, 0.0F, "%.1f");
 		}
 
 		void __stdcall Impacts()
@@ -148,7 +164,7 @@ namespace Menu
 		void __stdcall Others()
 		{
 			Sound("NPC volume", &V::npcOn, &V::npc, "Sounds made by NPCs, on top of the volumes above.");
-			Number("NPC bushes, sticks, creaks and pops", &V::npcPlants, 1.0F, 0.0F, "%.2f");
+			Number("NPC bushes, sticks, creaks and croaks", &V::npcPlants, 1.0F, 0.0F, "%.2f");
 			Number("NPC distance", &V::npcDistance, 3500.0F, 500.0F, "%.0f");
 			Number("NPC count", &V::npcCount, 20.0F, 1.0F, "%.0f");
 		}
@@ -174,6 +190,7 @@ namespace Menu
 		F4SEMenuFramework::AddSectionItem("Metal gear", MetalGear);
 		F4SEMenuFramework::AddSectionItem("World sounds", World);
 		F4SEMenuFramework::AddSectionItem("Underfoot", Underfoot);
+		F4SEMenuFramework::AddSectionItem("Snaps, creaks and croaks", Giveaways);
 		F4SEMenuFramework::AddSectionItem("Impacts and footing", Impacts);
 		F4SEMenuFramework::AddSectionItem("Wet gear", WetGear);
 		F4SEMenuFramework::AddSectionItem("Other characters", Others);

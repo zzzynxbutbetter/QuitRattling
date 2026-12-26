@@ -42,7 +42,7 @@
   walking under leaves.
 - **Underfoot sounds land with the foot:** sticks (`snap`) and debris (`pebbles`, `wood`, `metal`,
   `glass`, `trash`) sound on a footstep while over such a mesh, not on entering it. Each step rolls
-  `underChance` (0.9) and plays one of the kinds there.
+  `underChance` (0.9), sticks `snapChance`, and plays one of the kinds there.
 - **Footsteps** are the actor's animation events whose tag starts with `Foot` (not `FootFX`) or is
   `JumpDown`, the names in the game's footstep records, read through the actor's event sink
   (`Footsteps`, 1.10.163 vtable slot). An actor that moves for a second without one gets steps counted
@@ -55,14 +55,15 @@
   they lie low (bottom under 40 units, top under 100): hung and crucified displays stay silent.
 - **Commonwealth glass:** only the DLC debris meshes lie on floors. The base game's `BldGlassChunk`
   pieces are upright shards for window frames, and no debris mesh of its uses a glass material.
-- **Metal pops** work as wood creaks do, on metal floors, with their own `pop`, `popChance` (0.15) and
-  `popGap` (2 s). The 14 sounds are moments cut from ship, industrial and Prydwen creaks and a trash
-  can knock, chosen by ear (`METAL_POPS` in `build_plugin_data.py`). A concrete crack was auditioned
-  and dropped.
-- **Wood creaks** follow the floor, not meshes: each footstep has a `creakChance` (0.15)
-  chance, and then casts a ray downward and creaks if the material is wood.
-  After one, that actor's next waits `creakGap` (2 s).
-  `underChance` doesn't apply: they are meant to be occasional. NPCs creak too, 1.10.163 only (**verify**
+- **Stick snaps, wood creaks and metal croaks** are one system, what gives a walker away: one volume
+  (`snap`; NPCs `npcPlants`), the same NPC range, and files levelled to the same loudness
+  (`MATCHED` in `build_plugin_data.py`). They differ in trigger. Snaps come from flagged meshes, at
+  `snapChance` (0.9) a step with no gap. Creaks and croaks come from any wood or metal floor: each step
+  has a `creakChance` (0.1) chance, then a ray downward picks the sound by material, and that actor's
+  next waits `creakGap` (2 s).
+- **Metal croaks** (`MetalPop` in code) are 14 moments cut from ship, industrial and Prydwen creaks and
+  a trash can knock, chosen by ear (`METAL_POPS`). A concrete crack was auditioned and dropped.
+  `underChance` applies to neither. NPCs trigger them too, 1.10.163 only (**verify**
   how often it is heard).
   Each clip is cut into up to three 0.45 s pieces, sped up 1.15x: whole, they sounded long and
   ominous.

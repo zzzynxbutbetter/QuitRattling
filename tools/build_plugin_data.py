@@ -34,6 +34,7 @@ NPC_OFFSET = 0x40  # an NPC descriptor's ID is the player's plus this
 FAR_OUTPUT = 0x000ABEF3  # for LEAF_TAKES
 # Others' FAR_NPC sounds get their own output model, a copy of the footsteps' with these distances.
 NEAR_TEMPLATE, NEAR_DISTANCES, NEAR_ID = "SOMMono01500", (300, 2000), 0x880
+MATCHED = ("WoodCreak", "MetalPop")  # levelled to the stick snaps
 FAR_NPC = ("RustleLight", "RustleHeavy", "StickSnap", "WoodCreak", "MetalPop")  # what gives an NPC or animal away
 
 RATE = 44100
@@ -559,6 +560,26 @@ def metal_pop(clip, speed, how, argument):
     return out * min(0.5, 0.09 / np.sqrt(np.mean(out[:RATE // 8] ** 2))) * (PEAK / 0.5)
 
 
+def loudness(x):
+    """Roughly how loud a short sound seems: its loudest tenth of a second, with the weighting of the
+    loudness standard (lows cut, highs lifted)."""
+    spectrum = np.fft.rfft(x, len(x) + RATE // 10)
+    frequency = np.fft.rfftfreq(len(x) + RATE // 10, 1 / RATE)
+    low = (frequency / 100) ** 2 / (1 + (frequency / 100) ** 2)
+    high = 1 + 0.58 / (1 + (1500 / np.maximum(frequency, 1)) ** 2)
+    power = np.fft.irfft(spectrum * low * high) ** 2
+    window = RATE // 10
+    total = np.concatenate(([0], np.cumsum(power)))
+    return np.sqrt((total[window:] - total[:-window]).max() / window)
+
+
+def match(samples, target):
+    """As loud as `target`, holding any peak that would clip."""
+    for _ in range(3):  # limiting takes a little loudness back
+        samples = limit(samples, 20 * np.log10(target / loudness(samples)))
+    return samples
+
+
 def trim_start(clip):
     """Drop the silence before a sound, so it lands on the movement that triggers it."""
     first = np.nonzero(np.abs(clip) > 0.05 * np.abs(clip).max())[0][0]
@@ -609,6 +630,11 @@ def make_audio(out, archives, folder):
         else:
             shape = soften if name == "GearMove" else (lambda c: c)
             made[name] = [shape(trim_start(c)) * (PEAK / np.abs(c).max()) for c in clips]
+        if name in MATCHED:  # these share a volume slider, so they must sound as loud as stick snaps do
+            target = np.median([loudness(s) for s in snaps])
+            made[name] = [match(s, target) for s in made[name]]
+        if name == "StickSnap":
+            snaps = made[name]
         for i, samples in enumerate(made[name]):
             write_wav(folder / f"{name}_{i}.wav", samples)
         made[name] = [f"{name}_{i}.wav" for i in range(len(made[name]))]
