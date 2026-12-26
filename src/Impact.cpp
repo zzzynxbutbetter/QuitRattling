@@ -127,20 +127,15 @@ namespace Impact
 		// Now and then a wooden floor gives underfoot.
 		void Creak(RE::Actor& a_actor, Actors::State& a_state)
 		{
-			constexpr float kStride = 150.0F;  // one chance this far
-
-			a_state.creakCooldown -= a_state.frameTime;
 			if (!Settings::values.creakOn || a_state.inAir || a_state.speed < 15.0F || !Actors::IsPlayer(a_actor) ||
 				!REX::FModule::IsRuntimeOG()) {
 				return;
 			}
-			a_state.creakDistance += a_state.moved;
-			if (a_state.creakDistance < kStride || !a_state.stepped) {
+			if (!a_state.stepped) {
 				return;
 			}
-			a_state.creakDistance = 0.0F;
 			static std::minstd_rand engine{ std::random_device{}() };
-			if (a_state.creakCooldown > 0.0F || std::uniform_real_distribution<float>(0.0F, 1.0F)(engine) >= Settings::values.creakChance) {
+			if (std::uniform_real_distribution<float>(0.0F, 1.0F)(engine) >= Settings::values.creakChance) {
 				return;
 			}
 			auto from = a_state.position;
@@ -150,7 +145,6 @@ namespace Impact
 			if (Cast(*a_actor.GetParentCell(), from, to).surface != Surface::kWood) {
 				return;
 			}
-			a_state.creakCooldown = 4.0F;
 			Sounds::Play(Sound::kWoodCreak, a_actor,
 				Actors::Scale(a_actor,
 					(a_state.sneaking ? 0.6F : 1.0F) * Actors::PaceFactor(a_actor, a_state) * Settings::values.creak));

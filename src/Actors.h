@@ -58,8 +58,6 @@ namespace Actors
 		std::vector<std::uint32_t> touching;
 		Sounds::Loop               rustle;
 		float                      hitCooldown = 0.0F;
-		float                      creakCooldown = 0.0F;
-		float                      creakDistance = 0.0F;
 		float                      leavesCooldown = 0.0F;
 		std::size_t                leavesPlayed = 2;  // of the shake's two sounds
 		float                      leavesAge = 0.0F;

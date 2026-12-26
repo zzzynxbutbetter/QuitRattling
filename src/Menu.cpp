@@ -121,7 +121,7 @@ namespace Menu
 			Number("Wood creak frequency", &V::creakChance);
 			if (ImGui::IsItemHovered()) {
 				ImGui::SetTooltip("%s",
-					"Chance of a creak each few steps on wood. There is never more than one in 4 seconds.");
+					"Chance of a creak on each step on wood.");
 			}
 		}
 
