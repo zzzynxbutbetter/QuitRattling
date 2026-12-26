@@ -792,23 +792,6 @@ def plugin(made, templates):
 UNDERFOOT = ("pebbles", "wood", "metal", "glass", "trash", "meat")
 
 
-def with_floors(picks):
-    """The mesh picks plus the pieces whose texture was flagged on the floor textures page."""
-    path = PICKS.with_name("floor_picks.json")
-    meshes = {model: dict(pick) for model, pick in picks["meshes"].items()}
-    for entry in (json.loads(path.read_text("utf-8")).values() if path.exists() else []):
-        for model, size in entry["meshes"].items():
-            flags = [key for key in UNDERFOOT if entry.get(key)]
-            if not flags:
-                continue
-            pick = meshes.setdefault(model, {"density": "none", "forms": size["forms"]})
-            if "radius" not in pick and "length" not in pick:
-                pick["shape"] = "box"
-                pick.update({key: size[key] for key in ("boxX", "boxY", "length", "width", "angle")})
-            pick.update(dict.fromkeys(flags, True))
-    return {**picks, "meshes": meshes}
-
-
 def mesh_list(picks):
     lines = ["# model\tdensity\ttrunk\toverhead\tsnap\tshape\tradius\ttrunkRadius\theight\tboxX\tboxY\tlength\twidth\tangle\tpebbles\twood\tmetal\tglass\ttrash\tmeat"]
     for model, pick in sorted(picks["meshes"].items()):
@@ -844,7 +827,7 @@ def main():
     plugins.mkdir(parents=True, exist_ok=True)
     made = make_audio(out, archives, target / "Sound" / "FX" / "QuitRattling")
     (target / "QuitRattling.esl").write_bytes(plugin(made, template_fields(data_dir)))
-    (plugins / "QuitRattling_meshes.tsv").write_text(mesh_list(with_floors(picks)), "utf-8", newline="\n")
+    (plugins / "QuitRattling_meshes.tsv").write_text(mesh_list(picks), "utf-8", newline="\n")
     if not (plugins / "QuitRattling.ini").exists():  # keep the user's edits
         shutil.copy(REPO / "data" / "QuitRattling.ini", plugins / "QuitRattling.ini")
     print(f"wrote {target}")

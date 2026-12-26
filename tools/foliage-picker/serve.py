@@ -21,14 +21,12 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-import floors
 from gamedata import Archives, masters, parse_nif, records, subrecords, zstring
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 CACHE = REPO / "build" / "foliage-picker"
 PICKS = REPO / "data" / "foliage_picks.json"
-FLOOR_PICKS = REPO / "data" / "floor_picks.json"
 PLUGINS = ["Fallout4", "DLCRobot", "DLCworkshop01", "DLCCoast", "DLCworkshop02",
            "DLCworkshop03", "DLCNukaWorld"]
 VEGETATION = re.compile(r"(^|\\)landscape\\(plants|trees|grass|forest|vines)\\"
@@ -200,7 +198,6 @@ class Picker:
         self.archives = Archives(paths)
         self.catalog = build_catalog(data_dir, self.archives)
         self.lock = threading.Lock()
-        self.floor_lock = threading.Lock()
         print("measuring meshes ...", flush=True)
         for mesh in self.catalog["meshes"]:
             try:
@@ -210,16 +207,6 @@ class Picker:
                 print(f"{mesh['model']}: {e!r}", file=sys.stderr, flush=True)
                 mesh.update(dimensions([]))
         print(f"{len(self.catalog['meshes'])} meshes, {len(self.catalog['sounds'])} sounds", flush=True)
-
-    def floors(self):
-        """Scanned on first use and kept in the cache; delete floors.json there to scan again."""
-        with self.floor_lock:
-            target = CACHE / "floors.json"
-            if not target.exists():
-                found = floors.scan(game_data_dir(), PLUGINS, self, find_file, fit_box)
-                CACHE.mkdir(parents=True, exist_ok=True)
-                target.write_text(json.dumps(found), "utf-8")
-            return json.loads(target.read_text("utf-8"))
 
     def cached(self, name, suffix, make):
         CACHE.mkdir(parents=True, exist_ok=True)
@@ -302,12 +289,6 @@ def handler_for(picker, port):
                     self.json({"error": "forbidden"}, 403)
                 elif url.path == "/":
                     self.reply((HERE / "index.html").read_bytes(), "text/html; charset=utf-8")
-                elif url.path == "/floors":
-                    self.reply((HERE / "floors.html").read_bytes(), "text/html; charset=utf-8")
-                elif url.path == "/api/floors":
-                    self.json(picker.floors())
-                elif url.path == "/api/floorpicks":
-                    self.json(json.loads(FLOOR_PICKS.read_text("utf-8")) if FLOOR_PICKS.exists() else {})
                 elif url.path == "/api/catalog":
                     self.json(picker.catalog)
                 elif url.path == "/api/picks":
@@ -326,15 +307,14 @@ def handler_for(picker, port):
 
         def do_POST(self):
             # JSON-only and same-host, so another web page can't write the picks file.
-            target = {"/api/picks": PICKS, "/api/floorpicks": FLOOR_PICKS}.get(self.path)
-            if (self.headers.get("Host") not in hosts or not target
+            if (self.headers.get("Host") not in hosts or self.path != "/api/picks"
                     or self.headers.get("Content-Type") != "application/json"):
                 return self.json({"error": "forbidden"}, 403)
             picks = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-            target.parent.mkdir(exist_ok=True)
-            temp = target.with_suffix(".tmp")
+            PICKS.parent.mkdir(exist_ok=True)
+            temp = PICKS.with_suffix(".tmp")
             temp.write_text(json.dumps(picks, indent=2, sort_keys=True) + "\n", "utf-8")
-            temp.replace(target)
+            temp.replace(PICKS)
             self.json({"ok": True})
 
     return Handler

@@ -58,8 +58,8 @@
   they lie low (bottom under 40 units, top under 100): hung and crucified displays stay silent.
 - **Commonwealth glass:** the base game has no loose glass debris mesh on floors (its
   `BldGlassChunk` pieces are upright shards for window frames), but its floor overlays
-  (`bldfloorglassdebris01alpha`) paint it on, almost all indoors. Flag those on the picker's floor
-  textures page.
+  (`bldfloorglassdebris01alpha`) paint it on, almost all indoors. A page for flagging floor
+  textures was built and dropped for the simpler rule below.
 - **Trash also crunches glass:** the game marks little floor glass, so a footstep on a `trash` mesh
   picks between trash and glass. Turning glass off leaves only trash.
 - **Stick snaps, wood creaks and metal croaks** are one system, what gives a walker away: one volume
