@@ -11,8 +11,8 @@ there; see [NG and AE](#ng-and-ae).
 
 ## Download
 
-Players: get the mod, its feature list, requirements and install notes on Nexus Mods (link to
-follow). This repository is for modders and contributors; tagged builds are also on the
+Players: get the mod, its feature list, requirements and install notes on
+[Nexus Mods](https://www.nexusmods.com/fallout4/mods/113251). This repository is for modders and contributors; tagged builds are also on the
 [Releases](https://github.com/zzzynxbutbetter/QuitRattling/releases) page.
 
 ## NG and AE
